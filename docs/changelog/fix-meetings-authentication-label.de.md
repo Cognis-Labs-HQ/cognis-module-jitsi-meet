@@ -13,3 +13,4 @@ Modulreferenzen, Manifestbeschriftungen sowie dynamisch ausgewählte Verwaltungs
 ## Commits
 
 - [feedcc1c](https://github.com/Cognis-Labs-HQ/cognis-module-jitsi-meet/commit/feedcc1cd007336610fa8c1be6287c6589544f58)
+- [6def8a20](https://github.com/Cognis-Labs-HQ/cognis-module-jitsi-meet/commit/6def8a20517aaae24d4a5be2749982b7ad46be79)
