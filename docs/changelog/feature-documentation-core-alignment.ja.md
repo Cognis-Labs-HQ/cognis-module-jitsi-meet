@@ -40,3 +40,4 @@ Info、使用例、技術情報を、マニフェストで宣言する完全な�
 - [ca93a87](https://github.com/Cognis-Labs-HQ/cognis-module-jitsi-meet/commit/ca93a87d1c4e5505d0a4a801005a6310af3379ce)
 - [8382029](https://github.com/Cognis-Labs-HQ/cognis-module-jitsi-meet/commit/8382029d0258921530aa700ef36376cc9b9ec67e)
 - [dbdb01c](https://github.com/Cognis-Labs-HQ/cognis-module-jitsi-meet/commit/dbdb01cecb0c610b196273a13193f760bcf29a00)
+- [94871e7](https://github.com/Cognis-Labs-HQ/cognis-module-jitsi-meet/commit/94871e73b7f23159e66da7865d00987d6ad45791)
