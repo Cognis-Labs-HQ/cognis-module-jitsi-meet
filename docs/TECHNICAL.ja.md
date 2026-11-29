@@ -1,10 +1,21 @@
 # 技術情報
 
-Jitsi Meet の公開インターフェース、設定、ライフサイクルを説明します。
+Jitsi Meetは保存対象と一時的な会議の記録、認可された会議表示、会話への関連付け、任意のWhiteboard連携を管理します。会議自体はJitsiサーバー、IDとアクセス規則はCognisが提供します。
 
 ## インターフェース
 
 Jitsi Meet は、参加者選択、Messages チャット、セッション引き継ぎ、範囲を限定した共有、任意の同期 Whiteboard を備えた Cognis ミーティングルームを提供します。外部サービスは ctx 経由で解決し、API、ブラウザーリソース、保存処理はモジュールが所有します。
+
+### インストール済みコマンドの構文
+
+```text
+cognisctl modules:jitsi-meet:ping
+cognisctl modules:jitsi-meet:meetings
+cognisctl modules:jitsi-meet:meetings:upcoming
+cognisctl modules:jitsi-meet:participants <meeting-id>
+```
+
+ログイン後の一覧は `/meetings`、選択した会議は `/meeting` を使い、通常のユーザー役割が必要です。リンク共有での表示はShare契約でアクセスを確認します。
 
 ## 設定
 
@@ -130,8 +141,6 @@ Jitsi はミーティングの UUID を `resourceId`、`meeting` を `resourceTy
 
 会議の管理操作の説明では、表示中の終了または削除ボタンを強調します。チュートリアルのセクション内で利用可能な最初の対象を選び、対象がない場合はステップを飛ばします。
 
-ホスト共通の待ち行列でフローティング操作を提供します。初回は次へ・完了のみで中止やスキップはなく、再実行では最後の表示ステップより前にスキップを使えます。最初の表示ステップの後から再開始できます。内容の更新後も完了を維持します。明示的な highlightNext は説明ステップの呼吸するようなアニメーションだけを有効にし、動きを減らす設定では停止します。各段階は表示順に沿って異なる実操作を強調します。ガイドは現在の画面に結び付き、空や省略可能な状態を扱い、移動や所有者解除で後処理を行います。
-
 会議ガイドは最初に参加者パネル全体を強調し、参加者を選ぶ段階では参加可能なユーザーの欄を示します。
 
 会議チャットが利用できない場合、そのステップは手順と総数から除外します。
@@ -139,16 +148,6 @@ Jitsi はミーティングの UUID を `resourceId`、`meeting` を `resourceTy
 準備ガイドはロビーが表示され、会議の埋め込みが有効でない場合にのみ利用できます。会議への直接リンクではロビー専用の対象を案内しません。通話を退出するとロビーのガイドが再び利用可能になります。通話ガイドはモジュールのルート領域を共通の境界とし、会議の表示条件を別に確認するため、会議枠、共有操作、任意のチャットを対象にできます。無効または非表示のチャットは経路とステップ数から除外します。
 
 参加者一覧が空でも単独の会議を妨げません。一覧が空の場合も参加者検索を残し、再描画時に事前確認の結果で開始ボタンを更新できるようにします。事前確認に成功すれば参加者未選択で作成でき、失敗時は引き続き開始できません。準備ガイドは参加者なしでの開始と、参加後のリンク共有を説明します。
-
-## セキュリティ
-
-会議の操作では認証済みアカウントと保存済み参加者を確認します。共有会議にもトークンとパスワードの条件が適用され、画面上の操作だけで権限は得られません。設定と管理用の復旧操作は管理者確認を維持し、ログに会議のパスワード、認証トークン、私的なチャットを含めません。
-
-## リファレンス
-
-- [manifest.json](https://github.com/Cognis-Labs-HQ/cognis-module-jitsi-meet/blob/HEAD/manifest.json)
-- [bootstrap.js](https://github.com/Cognis-Labs-HQ/cognis-module-jitsi-meet/blob/HEAD/bootstrap.js)
-- [Cognis](https://github.com/Cognis-Labs-HQ/Cognis/blob/HEAD/src/docs/modules/external/TECHNICAL.en.md)
 
 ### 削除されたミーティングとキャンバス参照の回復
 
@@ -160,6 +159,14 @@ Jitsi はミーティングの UUID を `resourceId`、`meeting` を `resourceTy
 
 キャンバスの参照元の確保は承認後、直列化された状態更新内で行います。メンバー同期や保存が失敗すると新しい確保を解除し、既存の関連付けは維持します。通常の会議作成では一時通話を作成せず、通話の復元には既存の会話のVoIPルートを使用します。後続に置き換えられた会議予定の応答は破棄します。直接ページは独立したコントローラーではなくホストのライフサイクルシグナルを使用します。
 
-### 名前の検証
+## セキュリティ
 
-`npm test` はローカルの構文木検出器で、bootstrap、スクリプト、テスト、フィクスチャを含むバインディング名を検証します。構文解析エラーがある場合、検証は失敗します。回帰検証用フィクスチャは、宣言、引数、プライベートメンバー、TypeScript の型アサーション、有効な型専用名を検証します。共通方針は[ホストの命名標準](https://github.com/Cognis-Labs-HQ/Cognis/blob/HEAD/src/docs/standard/TECHNICAL.ja.md#バインディング名)を参照してください。 `args`、`db`、LDAP の `dn` などの一般用語は独立した名前に使用できます。上流の型やメソッドを含む複合名では `DatabaseExecutor`、`createDatabaseExecutor`、`baseDistinguishedName` などと省略語を展開し、所有する API の宣言、エクスポート、呼び出し元は同じ正規名に統一します。名前を変えるだけのエクスポート別名は検証に失敗します。 測定単位（`ms`、`sec`、`px`、`rad`、`deg`）は `INVITE_EXPIRY_MS` や `widthPx` などの複合名でも短縮形を維持し、他の複合省略語は引き続き展開します。
+会議の操作では認証済みアカウントと保存済み参加者を確認します。共有会議にもトークンとパスワードの条件が適用され、画面上の操作だけで権限は得られません。設定と管理用の復旧操作は管理者確認を維持し、ログに会議のパスワード、認証トークン、私的なチャットを含めません。
+
+## リファレンス
+
+- [manifest.json](https://github.com/Cognis-Labs-HQ/cognis-module-jitsi-meet/blob/HEAD/manifest.json)
+- [bootstrap.js](https://github.com/Cognis-Labs-HQ/cognis-module-jitsi-meet/blob/HEAD/bootstrap.js)
+- [Cognis](https://github.com/Cognis-Labs-HQ/Cognis/blob/HEAD/src/docs/modules/external/TECHNICAL.en.md)
+
+- [ホストのモジュール・文書標準](https://github.com/Cognis-Labs-HQ/Cognis/blob/HEAD/src/docs/standard/TECHNICAL.ja.md)

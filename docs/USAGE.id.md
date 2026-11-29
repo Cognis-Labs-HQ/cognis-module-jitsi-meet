@@ -8,28 +8,23 @@ Administrator harus mengonfigurasi server Jitsi yang dapat dijangkau dan mengakt
 
 ## Contoh
 
-Buka Meetings, pilih peserta bila diperlukan, lalu tunggu pemeriksaan koneksi. Pilih Start untuk masuk, kemudian gunakan kontrol berbagi untuk mengundang orang lain.
+1. Sebagai administrator, buka pengaturan Jitsi Meet, masukkan alamat HTTP(S) instansinya, jalankan uji aktivasi lalu aktifkan modul. Mengganti instansi yang sudah tersimpan menghapus data pertemuan milik modul ini; pertimbangkan akibatnya sebelum menyimpan pengganti.
+2. Buka Pertemuan. Pilih peserta untuk pertemuan tersimpan atau kosongkan pilihan untuk pertemuan mandiri. Tunggu pemeriksaan koneksi sebelum memilih Mulai.
+3. Bergabung dengan izin peramban yang diminta. Gunakan aksi berbagi untuk mengundang orang lain; tamu harus memenuhi persyaratan kata sandi dan akses tautan.
+4. Jika tersedia, buka Whiteboard dari pertemuan aktif. Penyelenggara dapat membukanya langsung; peserta lain mungkin memerlukan persetujuan. Berbagi layar mencegah pembukaan papan. Tamu tautan mengikuti keadaan papan penyelenggara.
+5. Keluar setelah selesai. Pertemuan tersimpan beserta percakapannya dapat dibuka kembali; pertemuan sementara dibersihkan saat diakhiri.
 
-- Di Administrasi → Modul, konfigurasikan URL instans Jitsi HTTP(S), jalankan uji aktivasi dan aktifkan Jitsi Meet. Administrasi → Meetings menampilkan rapat aktif dan mendatang.
-- Buka Meetings, pilih peserta dan mulai atau gabung ke ruang. Operasi yang bergantung profil memerlukan nama profil yang terlihat. Keanggotaan aktif yang ada tetap dapat ditemukan melalui identitas akun terautentikasi jika nama profil tidak tersedia.
-- Tarik peserta yang tersedia ke rapat berjalan untuk meminta persetujuan Share. Penolakan mengembalikan peserta ke daftar tersedia dan menampilkan toast.
-- Pilih Whiteboard untuk membuka kanvas rapat, atau Tutup Whiteboard untuk menutupnya. Berbagi layar menonaktifkan kontrol dengan tooltip penjelasan. Tamu tautan mengikuti keadaan penyelenggara tanpa kontrol terlihat.
+Administrator dapat memeriksa catatan di Administration → Pertemuan. Gunakan filter bermasalah untuk menyelidiki referensi yang bertentangan. Akhiri pertemuan aktif sebelum menghapus catatannya.
 
-Pemanggil browser memperoleh integrasi VoIP dari konteks yang telah diinisialisasi host:
+Perintah terpasang membantu memeriksa koneksi dan pertemuan:
 
-```js
-const startCall = uiCtx.capabilities.get("voip:startCall");
-const action = await startCall({
-    source: "messages",
-    room: { id: roomId, kind: "group" },
-    users: members,
-    supportedActions: ["component"],
-});
+```sh
+cognisctl modules:jitsi-meet:ping
+cognisctl modules:jitsi-meet:meetings
+cognisctl modules:jitsi-meet:meetings:upcoming
 ```
 
-Tindakan yang dikembalikan menjelaskan komponen Meetings; pemanggil membukanya melalui kontrak halaman komponen host.
-
-Alur memperkenalkan rapat dan peserta yang disiapkan tanpa bergabung atau membuat rapat. Sesi online terautentikasi diperlukan.
+Perintah peserta juga memerlukan ID pertemuan yang dipilih; sintaks lengkap tersedia di referensi teknis.
 
 ## Hasil yang Diharapkan
 

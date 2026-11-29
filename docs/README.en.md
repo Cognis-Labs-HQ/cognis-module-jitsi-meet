@@ -4,7 +4,10 @@ Join and host video meetings from Cognis.
 
 ## What You Can Do
 
-Start a meeting, invite participants, share its link and use meeting chat. A configured Whiteboard integration adds a shared canvas.
+- Start a retained meeting with selected participants or a standalone meeting without a participant list.
+- Join, leave, reopen retained meetings and share meeting links with guests.
+- Use the linked conversation and, when configured, an authorized shared Whiteboard.
+- Administrators can inspect active, upcoming and troubled meeting records and recover conflicting references.
 
 ## Before You Start
 

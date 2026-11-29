@@ -8,28 +8,23 @@ An administrator must configure a reachable Jitsi server and enable Meetings. Al
 
 ## Examples
 
-Open Meetings, optionally choose participants and wait for the connection check. Select Start to enter the meeting, then use its sharing control to invite others.
+1. As an administrator, open Jitsi Meet Settings, enter the HTTP(S) address of your Jitsi instance, run its enablement check and enable the module. Changing an existing instance clears this module's saved meeting data, so review that consequence before saving a replacement.
+2. Open Meetings. Choose participants for a retained meeting, or leave the selection empty for a standalone meeting. Wait for the connection check before choosing Start.
+3. Join with the requested browser permissions. Use the meeting's sharing action to invite others; guests must satisfy the link's password and access requirements.
+4. If Whiteboard is available, choose it from the active meeting. The organizer can open it directly; other participants may need approval. Screen sharing prevents opening a board. Link guests follow the organizer's board state.
+5. Leave when finished. The retained meeting and its conversation can be reopened; disposable meetings are cleaned up when ended.
 
-- In Administration → Modules, configure an HTTP(S) Jitsi instance URL, run the enablement test and enable Jitsi Meet. Administration → Meetings lists active and upcoming meetings.
-- Open Meetings, select participants and start or join a room. A visible profile handle is required for profile-dependent operations. Existing active membership remains discoverable through the authenticated account identity if its profile handle becomes unavailable.
-- Drop an available participant into a running meeting to request Share approval. A decline restores the participant to the available list and shows a toast.
-- Select Whiteboard to open the meeting canvas, or Close Whiteboard to close it. Screen sharing disables that control with an explanatory tooltip. Link-share guests follow the organizer’s state without a visible control.
+Administrators can inspect all saved records under Administration → Meetings. Use the troubled-meetings filter to investigate conflicting references. Terminate active meetings before deleting their stored record.
 
-Browser callers obtain the module’s VoIP integration from the host-initialized context:
+Installed commands support connection and meeting inspection:
 
-```js
-const startCall = uiCtx.capabilities.get("voip:startCall");
-const action = await startCall({
-    source: "messages",
-    room: { id: roomId, kind: "group" },
-    users: members,
-    supportedActions: ["component"],
-});
+```sh
+cognisctl modules:jitsi-meet:ping
+cognisctl modules:jitsi-meet:meetings
+cognisctl modules:jitsi-meet:meetings:upcoming
 ```
 
-The returned action describes a Meetings component; the caller launches it through the host component-page contract.
-
-The play introduces meetings and staged participants without joining or creating a meeting. It requires an authenticated online session.
+The participants command also takes the selected meeting ID; its complete syntax is in Technical.
 
 ## Expected Results
 

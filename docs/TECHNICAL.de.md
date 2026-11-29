@@ -1,14 +1,23 @@
 # Technische Referenz
 
-Öffentliche Schnittstellen, Konfiguration und Lebenszyklus von Jitsi Meet.
+Jitsi Meet verwaltet gespeicherte und temporäre Meetings, autorisierte Konferenzen, Unterhaltungsverknüpfungen und optionale Whiteboards. Der Jitsi-Server liefert die Konferenz, Cognis Identität und Zugriffsregeln.
 
 ## Schnittstellen
 
 Jitsi Meet bietet Cognis-Meetingräume mit Teilnehmerauswahl, Messages-Chat, Sitzungsübernahme, eingeschränkten Freigaben und einem optionalen synchronisierten Whiteboard. Externe Dienste werden über ctx aufgelöst; API, Browserressourcen und Speicherung gehören dem Modul.
 
-## Konfiguration
+### Syntax installierter Befehle
 
-Das Modulmanifest deklariert Einstellungen und Abhängigkeiten. Konfigurieren Sie nur das zuständige Modul oder seinen deklarierten Authentifizierungsadapter über die Administration. Aktivierte und deaktivierte Einstiegspunkte folgen dem Manifest.
+```text
+cognisctl modules:jitsi-meet:ping
+cognisctl modules:jitsi-meet:meetings
+cognisctl modules:jitsi-meet:meetings:upcoming
+cognisctl modules:jitsi-meet:participants <meeting-id>
+```
+
+Angemeldete Nutzer verwenden `/meetings` für die Übersicht und `/meeting` für eine ausgewählte Konferenz. Diese Routen verlangen die normale Nutzerrolle; Linkfreigaben lösen den Zugriff über den Share-Vertrag auf.
+
+## Konfiguration
 
 ### Konfiguration und API-Zugriff
 
@@ -84,8 +93,6 @@ API-Registrierung liegt in `api/index.js`, Domänenhandler in `api/routes/<domai
 
 Der Browsertest nutzt ein installiertes Chromium über CDP ohne Playwright: `CHROMIUM_EXECUTABLE_PATH=/path/to/chromium npm --prefix <checkout> run test:browser`. Hashes mit `npm run manifest:hashes` erneuern und mit `npm run check:manifest` prüfen. Release-Metadaten liegen in `docs/changelog/` und sind nicht Teil der Paket-Hashes.
 
-Das Marketplace-Banner kombiniert Cognis mit der Anbieteridentität in einem mittigen, gegen Beschneiden geschützten Layout; das vorhandene Anbieter-Icon bleibt erhalten.
-
 ### Meeting-Verwaltung und Wiederherstellung
 
 Administration → Meetings bietet die Filter Aktiv, Alle Meetings und Probleme. Die ausschließlich für Administratoren verfügbare Liste liest bestehende Datensätze ohne Schema-Initialisierung und markiert doppelte Teilnehmergruppen und URLs sowie gemeinsam referenzierte Chaträume und Zeichenflächen. Passwörter werden nicht ausgegeben. Beenden setzt die Cognis-Präsenz zurück und schließt das Meeting für verbundene Cognis-Clients; unabhängig verbundene Jitsi-Konferenzen werden nicht administriert. Aktive Meetings müssen vor dem Löschen beendet werden. Löschen entfernt Meeting-Datensätze und Freigaben sowie Chaträume oder Zeichenflächen, wenn kein anderes Meeting darauf verweist. Bei Bereinigungsfehlern bleibt der Datensatz für einen erneuten Versuch erhalten; bereits fehlende Ressourcen verhindern die Bereinigung nicht. Das Löschen doppelter Referenzen leert zwischengespeicherte Eindeutigkeitsfehler, damit die normale Schema-Initialisierung erneut erfolgen kann. Andere Routen erzwingen weiterhin das reguläre Schema. Bei fehlgeschlagener Meeting-Abfrage wird die automatische Aktualisierung mit einer Fehlermeldung angehalten.
@@ -136,13 +143,9 @@ Die Browser-Capability `meetings:createMeeting({ participants, scheduledAt, sign
 
 ### Geführtes Tutorial
 
-Anbietertests prüfen den öffentlichen Vertrag, alle vier Übersetzungen, Verfügbarkeitsregeln, Fehlerbereinigung und die Ablehnung nicht unterstützter Host-Versionen.
-
 Die Abdeckung umfasst Vorbereitung, Anruf-, Chat- und Freigabesteuerung sowie administrative Prüfung von Besprechungen, Beenden und Löschen.
 
 Erklärungen zum Besprechungslebenszyklus heben die angezeigte Beenden- oder Löschen-Schaltfläche hervor. Der erste nutzbare Treffer wird im Tutorial-Abschnitt gewählt; ohne passenden Treffer wird der Schritt übersprungen.
-
-Der gemeinsame Host stellt schwebende Aktionen über seine Warteschlange bereit. Erstbesuche bieten Weiter/Fertig ohne Abbrechen oder Überspringen; Wiederholungen bieten Überspringen vor dem letzten sichtbaren Schritt. Neustart erscheint nach dem ersten sichtbaren Schritt. Abschlüsse bleiben nach Inhaltsänderungen gültig. Ausdrückliche highlightNext-Angaben aktivieren nur die Atemanimation für Erklärungen; reduzierte Bewegung deaktiviert sie. Jeder Schritt hebt ein anderes reales Bedienelement in UI-Reihenfolge hervor. Anleitungen bleiben an die aktuelle Ansicht gebunden, behandeln leere und optionale Zustände und räumen bei Navigation oder Besitzerentfernung auf.
 
 Die Besprechungsanleitung hebt zuerst den gesamten Teilnehmerbereich und bei der Auswahl den Abschnitt verfügbare Teilnehmer hervor.
 
@@ -162,6 +165,4 @@ Konferenzaktionen bewahren authentifizierte Konto- und gespeicherte Teilnehmerpr
 - [bootstrap.js](https://github.com/Cognis-Labs-HQ/cognis-module-jitsi-meet/blob/HEAD/bootstrap.js)
 - [Cognis](https://github.com/Cognis-Labs-HQ/Cognis/blob/HEAD/src/docs/modules/external/TECHNICAL.en.md)
 
-### Namensprüfung
-
-`npm test` prüft Bindungsnamen mit dem lokalen Syntaxbaumdetektor einschließlich Bootstrap, Skripten, Tests und Testdaten. Syntaxfehler lassen die Prüfung fehlschlagen. Die Regressionstestfälle decken Deklarationen, Parameter, private Mitglieder, TypeScript-Typzusicherungen und zulässige reine Typnamen ab. Die gemeinsamen Regeln beschreibt der [Namensstandard des Hosts](https://github.com/Cognis-Labs-HQ/Cognis/blob/HEAD/src/docs/standard/TECHNICAL.de.md#bindungsnamen). Übliche Begriffe wie `args`, `db` und LDAP-`dn` sind als eigenständige Namen zulässig. Zusammengesetzte Bezeichner einschließlich übernommener Typen und Methoden schreiben Wörter aus, etwa `DatabaseExecutor`, `createDatabaseExecutor` und `baseDistinguishedName`; eigene APIs verwenden denselben kanonischen Namen in Deklarationen, Exporten und Aufrufern. Reine Umbenennungsaliase für Exporte lassen die Prüfung fehlschlagen. Maßeinheiten (`ms`, `sec`, `px`, `rad`, `deg`) bleiben in zusammengesetzten Namen wie `INVITE_EXPIRY_MS` und `widthPx` abgekürzt; andere Kurzformen werden weiterhin ausgeschrieben.
+- [Host-Standards für Module und Dokumentation](https://github.com/Cognis-Labs-HQ/Cognis/blob/HEAD/src/docs/standard/TECHNICAL.de.md)

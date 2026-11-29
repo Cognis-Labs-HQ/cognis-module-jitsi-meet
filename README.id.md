@@ -4,7 +4,10 @@ Ikuti atau selenggarakan rapat video dari Cognis.
 
 ## Yang Dapat Anda Lakukan
 
-Mulai rapat, undang peserta, bagikan tautan, dan gunakan obrolan. Integrasi Whiteboard yang dikonfigurasi menambahkan kanvas bersama.
+- Mulai pertemuan tersimpan dengan peserta pilihan atau pertemuan mandiri tanpa daftar peserta.
+- Bergabung, keluar, membuka kembali pertemuan tersimpan, dan membagikan tautan kepada tamu.
+- Gunakan percakapan terkait dan Whiteboard bersama yang dikonfigurasi serta diizinkan.
+- Administrator dapat memeriksa pertemuan aktif, mendatang, dan bermasalah serta memulihkan referensi yang bertentangan.
 
 ## Sebelum Memulai
 

@@ -8,28 +8,23 @@ Ein Administrator muss einen erreichbaren Jitsi-Server einrichten und Meetings a
 
 ## Beispiele
 
-Öffnen Sie Meetings, wählen Sie optional Teilnehmer und warten Sie auf die Verbindungsprüfung. Wählen Sie Start und laden Sie anschließend weitere Personen über die Freigabe ein.
+1. Als Administrator die Jitsi-Einstellungen öffnen, die HTTP(S)-Adresse der Instanz eintragen, den Aktivierungstest ausführen und das Modul aktivieren. Das Ändern einer bestehenden Instanz löscht gespeicherte Meetingdaten dieses Moduls; diese Folge vor dem Speichern prüfen.
+2. Meetings öffnen. Teilnehmer für ein gespeichertes Meeting wählen oder für ein eigenständiges Meeting keine Teilnehmer auswählen. Vor Start auf den Verbindungstest warten.
+3. Mit den angeforderten Browserberechtigungen beitreten. Über die Freigabe weitere Personen einladen; Gäste müssen Passwort und Zugriffsbedingungen des Links erfüllen.
+4. Falls Whiteboard verfügbar ist, im laufenden Meeting öffnen. Organisatoren öffnen direkt; andere Teilnehmer benötigen gegebenenfalls Zustimmung. Bildschirmfreigabe verhindert das Öffnen. Linkgäste folgen dem Whiteboard-Zustand des Organisators.
+5. Abschließend verlassen. Gespeicherte Meetings und ihre Unterhaltung lassen sich erneut öffnen; temporäre Meetings werden beim Beenden bereinigt.
 
-- Unter Administration → Module eine HTTP(S)-Jitsi-Instanz konfigurieren, den Aktivierungstest ausführen und Jitsi Meet aktivieren. Administration → Meetings zeigt aktive und bevorstehende Meetings.
-- Meetings öffnen, Teilnehmer auswählen und einen Raum starten oder betreten. Profilabhängige Operationen benötigen einen sichtbaren Profilnamen. Bestehende aktive Mitgliedschaft bleibt über die authentifizierte Kontoidentität auffindbar, wenn der Profilname nicht verfügbar ist.
-- Einen verfügbaren Teilnehmer in ein laufendes Meeting ziehen, um Share-Zustimmung anzufordern. Eine Ablehnung stellt den Teilnehmer in der verfügbaren Liste wieder her und zeigt einen Toast.
-- Whiteboard öffnet die Meeting-Canvas; Whiteboard schließen schließt sie. Bildschirmfreigabe deaktiviert den Schalter mit erklärendem Tooltip. Link-Gäste folgen dem Zustand des Organisators ohne sichtbaren Schalter.
+Administratoren prüfen gespeicherte Datensätze unter Administration → Meetings. Der Problemfilter hilft bei widersprüchlichen Verweisen. Aktive Meetings vor dem Löschen ihres Datensatzes beenden.
 
-Browser-Aufrufer beziehen die VoIP-Integration über den vom Host initialisierten Kontext:
+Installierte Befehle unterstützen Verbindungs- und Meetingprüfung:
 
-```js
-const startCall = uiCtx.capabilities.get("voip:startCall");
-const action = await startCall({
-    source: "messages",
-    room: { id: roomId, kind: "group" },
-    users: members,
-    supportedActions: ["component"],
-});
+```sh
+cognisctl modules:jitsi-meet:ping
+cognisctl modules:jitsi-meet:meetings
+cognisctl modules:jitsi-meet:meetings:upcoming
 ```
 
-Die zurückgegebene Aktion beschreibt eine Meetings-Komponente, die der Aufrufer über den Component-Page-Vertrag des Hosts startet.
-
-Der Ablauf erklärt Besprechungen und vorgemerkte Teilnehmer, ohne eine Besprechung zu betreten oder zu erstellen. Er erfordert eine authentifizierte Online-Sitzung.
+Der Teilnehmerbefehl benötigt außerdem die Meeting-ID; die vollständige Syntax steht in der technischen Referenz.
 
 ## Erwartete Ergebnisse
 

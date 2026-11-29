@@ -4,7 +4,10 @@ Nehmen Sie in Cognis an Videokonferenzen teil oder veranstalten Sie eigene.
 
 ## Möglichkeiten
 
-Starten Sie eine Konferenz, laden Sie Teilnehmer ein, teilen Sie ihren Link und nutzen Sie den Chat. Eine eingerichtete Whiteboard-Integration ergänzt eine gemeinsame Zeichenfläche.
+- Ein gespeichertes Meeting mit ausgewählten Teilnehmern oder ein eigenständiges ohne Teilnehmerliste starten.
+- Beitreten, verlassen, gespeicherte Meetings erneut öffnen und Links mit Gästen teilen.
+- Die verknüpfte Unterhaltung und ein eingerichtetes, freigegebenes Whiteboard nutzen.
+- Administratoren können aktive, geplante und problematische Meetingdatensätze prüfen und widersprüchliche Verweise bereinigen.
 
 ## Vor dem Start
 

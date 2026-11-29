@@ -1,6 +1,6 @@
 # Technical Reference
 
-Public interfaces, configuration and lifecycle of Jitsi Meet.
+Jitsi Meet owns retained and disposable meeting records, authorized conference mounts, conversation bindings and optional Whiteboard coordination. The Jitsi server supplies the conference; Cognis supplies identity and access policy.
 
 ## Interfaces
 
@@ -10,9 +10,18 @@ Jitsi Meet provides Cognis meeting rooms with participant selection, Messages ch
 
 The browser capability `meetings:createMeeting({ participants, scheduledAt, signal })` returns `{ meetingId, navigationUrl }`. Its provider owns the HTTP request and destination, and executes `jitsi-meet:creation:create` through the host `ui:scopedActions` contract. Consumers discover this optional capability instead of constructing module endpoints. Authentication and validation remain at the existing API boundary. Aborted or removed providers cannot perform further actions.
 
-## Configuration
+### Installed command syntax
 
-The module manifest declares its supported settings and dependencies. Configure only the owning module or its declared authentication adapter through Administration; enabled and disabled entrypoints follow the manifest.
+```text
+cognisctl modules:jitsi-meet:ping
+cognisctl modules:jitsi-meet:meetings
+cognisctl modules:jitsi-meet:meetings:upcoming
+cognisctl modules:jitsi-meet:participants <meeting-id>
+```
+
+Signed-in pages use `/meetings` for the collection and `/meeting` for a selected conference. These routes require the normal user role; link-share rendering resolves access through the Share contract.
+
+## Configuration
 
 ### Configuration and API Access
 
@@ -124,13 +133,9 @@ Meeting discovery stops polling after a network failure and catches timer reject
 
 Presence and state timer callbacks belong to a tracking generation and meeting identity. Switching meetings or restarting tracking for the same meeting retires the previous generation. Late failures and already queued callbacks from retired generations cannot stop the current heartbeat or state timers or send requests for the new session. A failure from the current generation still stops both timers, and page/offline cleanup invalidates its generation.
 
-Provider tests check the public contract, all four translations, availability rules, rollback and rejection of unsupported host versions.
-
 Coverage includes meeting preparation, live call/chat/sharing controls, and administrator-only inspection and termination/deletion review.
 
 Meeting lifecycle explanations highlight the displayed Terminate or Delete control. The first usable target is selected inside the tutorial section and the step is skipped when no matching control is available.
-
-The shared host provides queued floating actions. First visits offer Next/Finish without Cancel or Skip; replays offer Skip before the last visible step. Restart Tutorial appears after the first visible step. Completion survives content updates. Explicit highlightNext flags enable only a breathing animation for explanatory steps; reduced motion disables it. Each stage highlights a distinct rendered control in UI order. Guides stay bound to the current view, handle empty and optional states, and release their resources on navigation or owner removal.
 
 The meeting guide highlights the full Participants panel first and the Available Participants section at its participant-selection stage.
 
@@ -139,16 +144,6 @@ The meeting-chat stage is omitted from the path and count while chat is unavaila
 The preparation guide is available only while the lobby is rendered and no meeting embed is active. Direct meeting links do not offer lobby-only targets. Leaving the call restores the lobby guide. The live guide uses the module route root as its shared boundary, with a separate visible-meeting condition, so the frame wrapper, sharing actions and optional chat remain reachable. Disabled or hidden chat is excluded from the path and count.
 
 An empty participant directory must not block a standalone meeting. Keep the participant finder mounted when the directory is empty so repeated renders can update the Start button after preflight. A successful preflight permits creation without selected participants; failed preflight still prevents starting. The preparation tutorial explains choosing Start without participants and sharing the link after joining.
-
-## Security
-
-Meeting operations retain authenticated account and stored participant checks. Shared meetings retain their token/password requirements; a browser control never grants meeting authority. Configuration and administrative recovery retain administrator guards. Logs omit room passwords, authentication tokens and private chat payloads.
-
-## Reference
-
-- [manifest.json](https://github.com/Cognis-Labs-HQ/cognis-module-jitsi-meet/blob/HEAD/manifest.json)
-- [bootstrap.js](https://github.com/Cognis-Labs-HQ/cognis-module-jitsi-meet/blob/HEAD/bootstrap.js)
-- [Cognis](https://github.com/Cognis-Labs-HQ/Cognis/blob/HEAD/src/docs/modules/external/TECHNICAL.en.md)
 
 ### Recovery of deleted meeting and canvas references
 
@@ -160,6 +155,14 @@ References use the host’s collapsible section composer, matching Components. E
 
 Canvas source claims occur only after approval and inside the serialized state update. Membership or persistence failures release newly claimed canvases while preserving existing mapped claims. General meeting creation cannot provision disposable calls; recovery of conversation calls uses the existing conversation’s VoIP route. Superseded upcoming polls are ignored. Direct pages consume the host lifecycle signal instead of creating independent controllers.
 
-### Naming validation
+## Security
 
-`npm test` checks binding names with the local syntax-tree detector, including bootstrap, scripts, tests and fixtures. Parsing errors fail validation. The detector regression fixtures cover declarations, parameters, private members, TypeScript assertions and legitimate type-only names. See the [host naming standard](https://github.com/Cognis-Labs-HQ/Cognis/blob/HEAD/src/docs/standard/TECHNICAL.en.md#binding-names) for the shared policy. Conventional vocabulary such as `args`, `db` and LDAP `dn` is accepted as standalone names. Composite identifiers, including upstream types and methods, use expanded words such as `DatabaseExecutor`, `createDatabaseExecutor` and `baseDistinguishedName`; owned APIs use one canonical name across declarations, exports and callers. Naming-only export aliases fail validation. Measurement-unit tokens (`ms`, `sec`, `px`, `rad`, `deg`) stay abbreviated within composites, such as `INVITE_EXPIRY_MS` and `widthPx`; other composite abbreviations still expand.
+Meeting operations retain authenticated account and stored participant checks. Shared meetings retain their token/password requirements; a browser control never grants meeting authority. Configuration and administrative recovery retain administrator guards. Logs omit room passwords, authentication tokens and private chat payloads.
+
+## Reference
+
+- [manifest.json](https://github.com/Cognis-Labs-HQ/cognis-module-jitsi-meet/blob/HEAD/manifest.json)
+- [bootstrap.js](https://github.com/Cognis-Labs-HQ/cognis-module-jitsi-meet/blob/HEAD/bootstrap.js)
+- [Cognis](https://github.com/Cognis-Labs-HQ/Cognis/blob/HEAD/src/docs/modules/external/TECHNICAL.en.md)
+
+- [Host module and documentation standards](https://github.com/Cognis-Labs-HQ/Cognis/blob/HEAD/src/docs/standard/TECHNICAL.en.md)
