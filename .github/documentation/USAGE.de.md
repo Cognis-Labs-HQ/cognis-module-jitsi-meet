@@ -1,19 +1,19 @@
-# Dokumentationsverträge
+# USAGE-Autorenvorlage
 
-Dokumentation trennt Einführung, praktische Abläufe und technische Referenz, damit Leser die passende Detailtiefe wählen können.
+[[AUTHOR:USAGE:introduction]] Autorenvorlage für praktische Nutzer- und Betriebsabläufe. Diese Einleitung durch die Ziele der Beispiele und erforderliche Vorkenntnisse ersetzen; vor Veröffentlichung jede markierte Anweisung ausfüllen.
 
 ## Voraussetzungen
 
-Beschreiben Sie hier den komponentenspezifischen Vertrag. Ersetzen Sie diese Anweisung durch unterstütztes Verhalten und konkrete Beispiele.
+[[AUTHOR:USAGE:prerequisites]] Rolle, gespeicherte Einstellungen, Werkzeuge und Eingaben für die Beispiele nennen. Lernaktionen von Administratoreinrichtung unterscheiden und angeben, ob die installierte CLI benötigt wird.
 
 ## Beispiele
 
-Beschreiben Sie hier den komponentenspezifischen Vertrag. Ersetzen Sie diese Anweisung durch unterstütztes Verhalten und konkrete Beispiele.
+[[AUTHOR:USAGE:examples]] Nummerierte Schritte mit echten Bedienelementen oder ausführbare installierte Befehle mit konkreten Beispieleingaben liefern. Namen und Argumente gegen die Registrierung prüfen. Speichernde, veröffentlichende und löschende Schritte erklären.
 
 ## Erwartete Ergebnisse
 
-Beschreiben Sie hier den komponentenspezifischen Vertrag. Ersetzen Sie diese Anweisung durch unterstütztes Verhalten und konkrete Beispiele.
+[[AUTHOR:USAGE:results]] Das beobachtbare Ergebnis jedes Beispiels zeigen: Rückgabefelder, sichtbare Einträge oder gespeicherte Änderungen. Abschlussprüfung erläutern und Vorschau von gespeichertem Ergebnis unterscheiden.
 
 ## Fehlerbehebung
 
-Beschreiben Sie hier den komponentenspezifischen Vertrag. Ersetzen Sie diese Anweisung durch unterstütztes Verhalten und konkrete Beispiele.
+[[AUTHOR:USAGE:troubleshooting]] Reale Eingabe-, Berechtigungs-, Konfigurations- und Verbindungsfehler dieser Beispiele behandeln. Unterstützte Wiederherstellung nennen und Nutzerarbeit erhalten; keine Fehlercodes oder Befehle erfinden.

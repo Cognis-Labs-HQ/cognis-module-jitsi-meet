@@ -1,19 +1,19 @@
-# Kontrak Dokumentasi
+# Templat Penulisan README
 
-Dokumentasi memisahkan pengenalan, prosedur praktis, dan referensi teknis agar pembaca dapat memilih kedalaman yang diperlukan.
+[[AUTHOR:README:introduction]] Kerangka penulisan untuk pembaca nonteknis. Ganti pengantar ini dengan tujuan komponen dan penggunanya dalam bahasa sederhana; isi setiap petunjuk bertanda sebelum diterbitkan.
 
 ## Yang Dapat Anda Lakukan
 
-Jelaskan kontrak khusus komponen untuk bagian ini. Ganti petunjuk ini dengan perilaku yang didukung dan contoh nyata.
+[[AUTHOR:README:user-tasks]] Sebutkan tugas nyata yang dapat dilakukan pengguna dan manfaatnya. Periksa kontrol yang tersedia; hindari rincian implementasi, daftar endpoint, dan contoh kode.
 
 ## Sebelum Memulai
 
-Jelaskan kontrak khusus komponen untuk bagian ini. Ganti petunjuk ini dengan perilaku yang didukung dan contoh nyata.
+[[AUTHOR:README:access]] Jelaskan siapa yang dapat memakai fitur, izin akun yang diperlukan, serta layanan yang harus diaktifkan administrator. Cantumkan hanya prasyarat yang relevan dengan tugas pengguna tersebut.
 
 ## Langkah Awal
 
-Jelaskan kontrak khusus komponen untuk bagian ini. Ganti petunjuk ini dengan perilaku yang didukung dan contoh nyata.
+[[AUTHOR:README:first-steps]] Berikan jalur tersingkat dari halaman atau menu sebenarnya menuju hasil awal yang berguna. Sebutkan kontrol yang terlihat; tempatkan prosedur panjang dan perintah di Penggunaan.
 
 ## Pelajari Lebih Lanjut
 
-Jelaskan kontrak khusus komponen untuk bagian ini. Ganti petunjuk ini dengan perilaku yang didukung dan contoh nyata.
+[[AUTHOR:README:further-reading]] Tautkan [Penggunaan](USAGE.id.md) untuk langkah praktis dan [Teknis](TECHNICAL.id.md) untuk integrasi. Jelaskan kapan setiap tampilan berguna bagi pembaca komponen ini.

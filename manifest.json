@@ -2,7 +2,7 @@
     "id": "jitsi-meet",
     "uuid": "f055f2e5-227a-5fb4-b934-5397ec32cf2d",
     "name": "module.jitsi.meet.name",
-    "version": "1.6.21",
+    "version": "1.6.22",
     "class": "extension",
     "coreApiVersion": "v1",
     "capabilities": [
@@ -94,55 +94,55 @@
     "files": [
         {
             "path": ".github/copilot-instructions.md",
-            "sha256": "776db5a0a2924e28c08c624c587989852048286f9301fe2daed5ba0727bd9f08"
+            "sha256": "8dae426e65360e898e985194fb5fdfb4f365f9c6f7b331444977f9d93c466b74"
         },
         {
             "path": ".github/documentation/README.de.md",
-            "sha256": "9ced77ead11de03917382ab2d44d0c0d7611fc371ae28a509227194a3f8e319e"
+            "sha256": "cda70f5bddd9fde56183b1ce06a42122a560df1a71860a7b786f0a3bf5f2d7e2"
         },
         {
             "path": ".github/documentation/README.en.md",
-            "sha256": "bccb1879a5de687e54104dae8adba4eb97451272c9ee7d15f75fdf28084eee71"
+            "sha256": "423742b235b77691ac44591ed944c8a708fe373477e4f725881044b4f9a3a188"
         },
         {
             "path": ".github/documentation/README.id.md",
-            "sha256": "800eb7b1ee7b5925722922bbecfceaba88b1fc2be48a0471bfaefbdf6b7a0481"
+            "sha256": "7c4c7799cf8c1caf5c7c1c87a90d7c2364d7c4475cc1b695d4a90fffbe022386"
         },
         {
             "path": ".github/documentation/README.ja.md",
-            "sha256": "fa24cbd5ca781be60579250773e70d043eec29bc263d28de1573e31bbe166762"
+            "sha256": "52ec2f1fa362131701c2e72871676337bb1aa06cdc3279aaf242a756f9865980"
         },
         {
             "path": ".github/documentation/TECHNICAL.de.md",
-            "sha256": "2383dd22f6f74046c99aedbf4bcf26cf88fa20893daa88ac1b39dbbe2750a093"
+            "sha256": "658000c968689be71935468a030b6e8af0516733a290bd2b2e96d59d16666567"
         },
         {
             "path": ".github/documentation/TECHNICAL.en.md",
-            "sha256": "48d3b3716a3d7a5a9cfe99fb47921f8d07b0a2fc5f4b22431b500ebcc119fcc5"
+            "sha256": "d4cb0b92bc8126cbeea9797b42b1715204f2e40a648f6db5e8927ff752102e5d"
         },
         {
             "path": ".github/documentation/TECHNICAL.id.md",
-            "sha256": "34452d63834da7fbbed77f0422fe16a75bce72089c4e7b54c49e43832d292a64"
+            "sha256": "0c3d6adff39097303329b520042374fce36f6de160c19c53b1930134e36a2e10"
         },
         {
             "path": ".github/documentation/TECHNICAL.ja.md",
-            "sha256": "c64a3ebf0075a7690712036c11f5b221d4a291069f541658c539a8b4cd97355c"
+            "sha256": "25bb263cc8c55594bea1881ba9b010b48b2d319a664ff4c4702501513da0ab1e"
         },
         {
             "path": ".github/documentation/USAGE.de.md",
-            "sha256": "ac9dc57a2ec4b553f079f772d5e8fda355892601eb5ff71760f1d24a54c2d241"
+            "sha256": "5bbdccbdb263f323a05d44308687a6789a3ef785feef859b1aa1e77e520ee586"
         },
         {
             "path": ".github/documentation/USAGE.en.md",
-            "sha256": "88bb00be11c76f155a391fad795558d50d5b48f65ff562db0f642752c5061627"
+            "sha256": "b6b6c47b1d5e1ef1d3278916268dd6cecf03d7c02f26de8ad53de0bf5ffc3858"
         },
         {
             "path": ".github/documentation/USAGE.id.md",
-            "sha256": "4c9bfcb82cfeee1a2c1b4c94bb0e73e62668b520abf895148c355a4ef1bc2b36"
+            "sha256": "64e0bba236a8134e865a303abbac411b867b437fe1c0987cd7493784f8f87f89"
         },
         {
             "path": ".github/documentation/USAGE.ja.md",
-            "sha256": "5043892b03a3e087fdfe417b90d4958c3046f08165e461d17d088248c2c964e6"
+            "sha256": "99fa498d8d85fd98cc2aaa81b4ae81559ca9682df08585c68f4c563e7f618bbd"
         },
         {
             "path": ".github/workflows/ci.yml",
@@ -394,7 +394,11 @@
         },
         {
             "path": "api/tests/documentation-layout.test.js",
-            "sha256": "47099d8fee13cc8ebd0f219f4d9ca7a36706a48606e39e9f22a38b9e66ec103e"
+            "sha256": "e126cfaee7b60f56d8540ed40c59956ad3350fd6e80f3b40b397bc8174bf6bcc"
+        },
+        {
+            "path": "api/tests/fixtures/authoring-markers.json",
+            "sha256": "20e91353e78ec7f824b9f1896537e296d9bf82f9461aa1c2360aaa2a86e578de"
         },
         {
             "path": "api/tests/fixtures/documentation-content.json",
@@ -586,11 +590,11 @@
         },
         {
             "path": "package-lock.json",
-            "sha256": "a6294158cac7f0dc40fbd32135c2ff530ab99c821a36b52a674d0e341d50a4ec"
+            "sha256": "26ef3e38acd11f60cd11e71ade37ecce992756e0ef387a09bec696340a259907"
         },
         {
             "path": "package.json",
-            "sha256": "a9326e1eb82f803d657bd56103c93490b58adbad0771c24c94897b6a5ba42d68"
+            "sha256": "d9954b5779b3bab502c8a1568c6396f2fb4b6a9affeafebabd136488a85f9e13"
         },
         {
             "path": "routes.json",
@@ -618,7 +622,7 @@
         },
         {
             "path": "scripts/reuse/documentation/validate.js",
-            "sha256": "65ff780303eac72989389f736d6e764afb283364807a58b39f3de0dcf86e851c"
+            "sha256": "f9914713575844b79e197c5c9a89afd1cc9908bcdcfef9e79b52e73ad0b8be7c"
         },
         {
             "path": "scripts/update-manifest-hashes.js",

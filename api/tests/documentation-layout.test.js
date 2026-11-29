@@ -20,6 +20,7 @@ import {
 } from "../../scripts/reuse/documentation/validate.js";
 import structure from "../../scripts/reuse/documentation/structure.json" with { type: "json" };
 import { markdown } from "./fixtures/documentation.js";
+import authoringMarkers from "./fixtures/authoring-markers.json" with { type: "json" };
 
 const root = resolve(import.meta.dirname, "../..");
 
@@ -154,23 +155,55 @@ test("the installed module publishes a complete strictly validated bundle", () =
     assert.deepEqual(validateBundle(root), []);
 });
 
-test("every authoring template uses the role headings and requires real content", () => {
-    for (const language of languages)
+test("authoring scaffolds identify their role and give distinct section guidance", () => {
+    for (const language of languages) {
+        const guidance = new Set();
         for (const [kind, name] of Object.entries(documents)) {
             const text = readFileSync(
                 resolve(root, `.github/documentation/${name}.${language}.md`),
                 "utf8",
             );
+            assert.ok(
+                text.split("\n", 1)[0].includes(name),
+                "The title identifies the document role",
+            );
+            assert.ok(text.includes(`[[AUTHOR:${name}:introduction]]`));
             assert.deepEqual(
                 [...text.matchAll(/^## (.+)$/gm)].map((match) => match[1]),
                 structure[language][kind],
             );
-            assert.ok(
-                validateMarkdown(text, kind, language).includes(
-                    "Unfilled documentation template",
-                ),
-            );
+            const sections = text.split(/^## .+$/m).slice(1);
+            const slots = new Set();
+            for (const section of sections) {
+                const prompt = section
+                    .trim()
+                    .match(/^\[\[AUTHOR:([A-Z]+):([a-z-]+)\]\]\s+([\s\S]+)$/);
+                assert.ok(
+                    prompt,
+                    "Every section has a visible authoring prompt",
+                );
+                assert.equal(
+                    prompt[1],
+                    name,
+                    "Prompts belong to the named document type",
+                );
+                assert.ok(
+                    !slots.has(prompt[2]),
+                    "Each section names a distinct slot",
+                );
+                slots.add(prompt[2]);
+                const instruction = prompt[3].replace(/\s+/g, " ").trim();
+                assert.ok(
+                    !guidance.has(instruction),
+                    "Generic repeated guidance cannot replace role-specific instructions",
+                );
+                guidance.add(instruction);
+            }
+            assert.deepEqual(validateMarkdown(text, kind, language), [
+                "Unfilled documentation template",
+            ]);
         }
+    }
 });
 
 test("bundle validation rejects missing locales, case variants, foreign pointers and undeclared manuals", (context) => {
@@ -275,5 +308,22 @@ test("changelog link labels use concise commit references", () => {
         const text = readFileSync(resolve(directory, name), "utf8");
         for (const match of text.matchAll(/\[([^\]\n]+)\](?=\()/g))
             assert.doesNotMatch(match[1], /[a-f0-9]{40,}/i, name);
+    }
+});
+
+test("published documents reject authoring prompts in prose, examples and comments", () => {
+    for (const language of languages) {
+        for (const kind of Object.keys(documents)) {
+            for (const marker of authoringMarkers) {
+                assert.ok(
+                    validateMarkdown(
+                        markdown(kind, language) + "\n" + marker + "\n",
+                        kind,
+                        language,
+                    ).includes("Unfilled documentation template"),
+                    `${language} ${kind}: ${marker}`,
+                );
+            }
+        }
     }
 });

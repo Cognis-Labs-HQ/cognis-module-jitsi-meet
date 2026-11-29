@@ -56,6 +56,7 @@ export function validateMarkdown(markdown, kind, language) {
             issues.push("Empty section");
     }
     if (
+        /\[\[AUTHOR:/.test(markdown) ||
         /Describe the component-specific contract|Ersetzen Sie diese Anweisung|Ganti petunjuk ini|この指示を/.test(
             prose,
         ) ||
