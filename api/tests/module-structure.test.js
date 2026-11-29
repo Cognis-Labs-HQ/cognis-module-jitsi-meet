@@ -45,3 +45,25 @@ test("module locale keys use period-delimited segments", async () => {
             assert.match(match[1], /^module(?:\.[a-z0-9]+)+$/);
     }
 });
+
+test("declared routes use explicit path and access descriptors", async () => {
+    const routes = JSON.parse(
+        await readFile(new URL("../../routes.json", import.meta.url), "utf8"),
+    );
+    assert.ok(Array.isArray(routes));
+    for (const route of routes) {
+        assert.ok(route && typeof route === "object" && !Array.isArray(route));
+        assert.equal(typeof route.path, "string");
+        assert.ok(route.path.startsWith("/"));
+        assert.ok(
+            route.access &&
+                typeof route.access === "object" &&
+                !Array.isArray(route.access),
+        );
+        assert.ok(
+            route.access.public === true ||
+                (typeof route.access.minRole === "string" &&
+                    route.access.minRole.length > 0),
+        );
+    }
+});
