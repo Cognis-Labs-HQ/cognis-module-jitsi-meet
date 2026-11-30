@@ -2,8 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { resolve, relative } from "node:path";
-import { sourceFiles } from "../../tooling/reuse/source-files.js";
-import { ambiguousNameIssues } from "../../tooling/reuse/ambiguous-names.js";
+import { sourceFiles } from "../reuse/source-files.js";
+import { ambiguousNameIssues } from "../reuse/ambiguous-names.js";
 
 const root = resolve(import.meta.dirname, "../..");
 const fixtures = JSON.parse(

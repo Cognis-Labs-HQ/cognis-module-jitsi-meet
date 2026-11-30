@@ -2,7 +2,7 @@
     "id": "jitsi-meet",
     "uuid": "f055f2e5-227a-5fb4-b934-5397ec32cf2d",
     "name": "module.jitsi.meet.name",
-    "version": "1.6.23",
+    "version": "1.6.24",
     "class": "extension",
     "coreApiVersion": "v1",
     "capabilities": [
@@ -417,10 +417,6 @@
             "sha256": "d7983a08a0f425a16cb97f506d4ff81b111791d67ca30f74c90952b5155faf90"
         },
         {
-            "path": "api/tests/logging-boundary.test.js",
-            "sha256": "4932d2e7198cff80da061f3bbe79511f7839cce31277101256bd0712028962ae"
-        },
-        {
             "path": "api/tests/manifest-targets.test.js",
             "sha256": "ead5d55842241939d629b43556cb20f87590b6a6c4b8cd5ae3c3dd4a8f188dd6"
         },
@@ -590,11 +586,11 @@
         },
         {
             "path": "package-lock.json",
-            "sha256": "6f318b41dc778d5c3bdc9b6774efb3dabda1efbad2ec6fa5f0bb74e2b06b4262"
+            "sha256": "7653807ce5b6805a39eae0c708a22814ed62a62c411a913c93a45d0ce40a0362"
         },
         {
             "path": "package.json",
-            "sha256": "901dedeaf274efe191683d104968d925f1993fbb1c08526fb6922ea99129f725"
+            "sha256": "0ce0a4874ab10c89994017a38b62429f0dbfa955b0d45942f7dbacffeba5af1b"
         },
         {
             "path": "routes.json",
@@ -651,6 +647,18 @@
         {
             "path": "tooling/scripts/lint-readable.mjs",
             "sha256": "80f7244d65958e44a5690ac68dff61c884326132d8fd8ec8abae2c4e31f11af0"
+        },
+        {
+            "path": "tooling/tests/ambiguous-names.check.js",
+            "sha256": "90a9fb3da826889e7579c4293eb59f8a7454c95241348cdd71d9946d1cda63a5"
+        },
+        {
+            "path": "tooling/tests/fixtures/naming-cases.json",
+            "sha256": "262bd84ff7483a61a4cba4162e2567d68466fff68ee6b3b1cae263a0cc332289"
+        },
+        {
+            "path": "tooling/tests/logging-boundary.check.js",
+            "sha256": "1e60ecad9baa2b3976c922a1e3e2005bfa7ad3d062f81cd8da50e8673e8bc051"
         },
         {
             "path": "ui/admin-meetings-section.js",
@@ -833,10 +841,6 @@
             "sha256": "df25096c8a10b1880bf7e78e36972038e52ea7234a7ef3bf60de2af7dd217166"
         },
         {
-            "path": "ui/tests/ambiguous-names.test.js",
-            "sha256": "82aefaaefafa5916288c7ad02d60be1de85c0b371f7cf3fcf19a8c8271f92924"
-        },
-        {
             "path": "ui/tests/creation-provider.test.js",
             "sha256": "5c117f6034b6aff776a6d618cc1d9981d8a97f960e50d041ab34a6185605431d"
         },
@@ -847,10 +851,6 @@
         {
             "path": "ui/tests/empty-participants.test.js",
             "sha256": "8111ca5c36e85f01a623890af6f0ebcd3082abe1a6bb6348e92d32faad208f2d"
-        },
-        {
-            "path": "ui/tests/fixtures/naming-cases.json",
-            "sha256": "262bd84ff7483a61a4cba4162e2567d68466fff68ee6b3b1cae263a0cc332289"
         },
         {
             "path": "ui/tests/fixtures/scoped-provider-host.js",
