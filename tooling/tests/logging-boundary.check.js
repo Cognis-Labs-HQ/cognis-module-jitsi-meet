@@ -1,4 +1,4 @@
-import { sourceFiles } from "../../tooling/reuse/source-files.js";
+import { sourceFiles } from "../reuse/source-files.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
