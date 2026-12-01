@@ -13,3 +13,4 @@
 ## コミット
 
 - [ea6b331](https://github.com/Cognis-Labs-HQ/cognis-module-jitsi-meet/commit/ea6b331722d3b7f709431a9b30c4e6cb1e517ee5)
+- [b72e380](https://github.com/Cognis-Labs-HQ/cognis-module-jitsi-meet/commit/b72e380cb712fe4c6d814a6c8fc367c5fe3ced22)

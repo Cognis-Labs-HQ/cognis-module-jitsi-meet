@@ -90,7 +90,7 @@ export function registerJitsiUiResourcesRoute({
                     : buildJitsiUiResourcesPayload(messagesUiResources),
             });
         } catch (error) {
-            log?.("error", "Failed to build Jitsi UI resources payload.", {
+            log?.("error", "jitsi_ui_resources_build_failed", {
                 component: "module:jitsi-meet",
                 operation: "build_ui_resources_payload",
                 error: error instanceof Error ? error.message : String(error),

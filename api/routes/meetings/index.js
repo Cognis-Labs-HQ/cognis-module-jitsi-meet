@@ -20,7 +20,7 @@ export function registerMeetingRoutes({
     sendError,
     log,
     checkHttpLiveness,
-    LIVELINESS_TIMEOUT_MS,
+    LIVELINESS_TIMEOUT_MS: LIVELINESS_TIMEOUT_MS,
     resolveShareGuestMeetingAccess,
 }) {
     const parseDateTime = (value) => {
@@ -260,13 +260,19 @@ export function registerMeetingRoutes({
                 profileIdentity,
                 claims.sub,
             ).catch((error) => {
-                log?.("error", "Persisted meeting profile resolution failed.", {
-                    component: "jitsi-meet-module",
-                    operation: "list_persisted_meetings",
-                    accountId: claims.sub,
-                    error:
-                        error instanceof Error ? error.message : String(error),
-                });
+                log?.(
+                    "error",
+                    "jitsi_persisted_meeting_profile_resolution_failed",
+                    {
+                        component: "jitsi-meet-module",
+                        operation: "list_persisted_meetings",
+                        accountId: claims.sub,
+                        error:
+                            error instanceof Error
+                                ? error.message
+                                : String(error),
+                    },
+                );
                 return "";
             });
             const [meetings, activeMeetings] = await Promise.all([
@@ -332,7 +338,7 @@ export function registerMeetingRoutes({
             ).catch((error) => {
                 log?.(
                     "error",
-                    "Active meeting discovery is continuing with account identity because the requester profile could not be resolved.",
+                    "jitsi_active_meeting_requester_profile_resolution_failed",
                     {
                         component: "jitsi-meet-module",
                         operation: "list_active_meetings",
@@ -506,7 +512,6 @@ export function registerMeetingRoutes({
 
         const resolved = await resolveMeetingPayloadOrReject({
             body,
-            profileStore,
             store,
             claims,
             res,
@@ -576,7 +581,7 @@ export function registerMeetingRoutes({
                 profileStore,
                 store,
                 claims,
-                res,
+                res: res,
                 listClassroomParticipantHandles,
                 profileStore,
                 requesterAccountId: claims.sub,
@@ -609,7 +614,7 @@ export function registerMeetingRoutes({
                 profileStore,
                 store,
                 claims,
-                res,
+                res: res,
                 listClassroomParticipantHandles,
                 profileStore,
                 requesterAccountId: claims.sub,
@@ -656,7 +661,7 @@ export function registerMeetingRoutes({
                 profileStore,
                 store,
                 claims,
-                res,
+                res: res,
                 listClassroomParticipantHandles,
                 profileStore,
                 requesterAccountId: claims.sub,
@@ -690,7 +695,7 @@ export function registerMeetingRoutes({
                 profileStore,
                 store,
                 claims,
-                res,
+                res: res,
                 listClassroomParticipantHandles,
                 profileStore,
                 requesterAccountId: claims.sub,
@@ -742,7 +747,7 @@ export function registerMeetingRoutes({
                 profileStore,
                 store,
                 claims,
-                res,
+                res: res,
                 listClassroomParticipantHandles,
                 profileStore,
                 requesterAccountId: claims.sub,
@@ -830,7 +835,7 @@ export function registerMeetingRoutes({
                 profileStore,
                 store,
                 claims,
-                res,
+                res: res,
                 listClassroomParticipantHandles,
                 profileStore,
                 requesterAccountId: claims.sub,

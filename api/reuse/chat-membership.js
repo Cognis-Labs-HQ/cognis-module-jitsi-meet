@@ -12,7 +12,7 @@ export async function restoreMeetingChatMembership({
             userAccountId,
         });
     } catch (error) {
-        log?.("error", "Meeting chat membership restore failed.", {
+        log?.("error", "jitsi_meeting_chat_membership_restore_failed", {
             component: "jitsi-meet-module",
             operation: "restore_joining_participant_chat",
             meetingId: meeting.id,
@@ -40,7 +40,7 @@ export async function rollbackMeetingChatMembership({
             userAccountId,
         });
     } catch (error) {
-        log?.("error", "Meeting chat membership rollback failed.", {
+        log?.("error", "jitsi_meeting_chat_membership_rollback_failed", {
             component: "jitsi-meet-module",
             operation: "rollback_active_meeting_participant_chat",
             meetingId: meeting.id,

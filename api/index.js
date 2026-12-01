@@ -87,7 +87,7 @@ export function registerUi(ctx) {
         providesCapabilities: ["jitsi-meet:tutorials"],
     });
     const moduleUiRoot = path.join(ctx.moduleRoot, "ui");
-    ctx.registerStaticDir("", moduleUiRoot);
+    ctx.registerStaticDirectory("", moduleUiRoot);
     ctx.registerNavbarPlugin({
         scriptUrl: "/static/modules/jitsi-meet/navbar.js",
         access: { minRole: "user" },
@@ -152,7 +152,7 @@ export function registerApiRoutes(router, ctx) {
     if (typeof requireAuth !== "function") {
         throw new Error("Jitsi Meet requires the auth:requireAuth capability.");
     }
-    const dbExecutor = ctx.getCapability("db:executor");
+    const databaseExecutor = ctx.getCapability("db:executor");
     const generatePassphrase = ctx.getCapability("reuse:generatePassphrase");
     const requestShareApproval = ctx.getCapability("share:requestApproval");
     if (typeof requestShareApproval !== "function") {
@@ -282,7 +282,7 @@ export function registerApiRoutes(router, ctx) {
     }
 
     if (
-        !dbExecutor ||
+        !databaseExecutor ||
         !profileStore ||
         typeof generatePassphrase !== "function"
     ) {
@@ -295,35 +295,35 @@ export function registerApiRoutes(router, ctx) {
             );
         router.get(
             "/api/v1/modules/jitsi-meet/admin/meetings",
-            async (_req, res) => {
+            async (_request, res) => {
                 unavailablePayload(res);
             },
         );
         router.get(
             "/api/v1/modules/jitsi-meet/admin/meetings/upcoming",
-            async (_req, res) => {
+            async (_request, res) => {
                 unavailablePayload(res);
             },
         );
         router.get(
             "/api/v1/modules/jitsi-meet/participants",
-            async (_req, res) => {
+            async (_request, res) => {
                 sendJson(res, 200, { data: [] });
             },
         );
         router.get(
             "/api/v1/modules/jitsi-meet/meetings/active",
-            async (_req, res) => {
+            async (_request, res) => {
                 sendJson(res, 200, { data: [] });
             },
         );
         router.get(
             "/api/v1/modules/jitsi-meet/meetings/persisted",
-            async (_req, res) => {
+            async (_request, res) => {
                 sendJson(res, 200, { data: [] });
             },
         );
-        router.get("/api/v1/modules/jitsi-meet/ping", async (_req, res) => {
+        router.get("/api/v1/modules/jitsi-meet/ping", async (_request, res) => {
             sendJson(res, 200, {
                 data: {
                     ready: false,
@@ -354,7 +354,7 @@ export function registerApiRoutes(router, ctx) {
             "/api/v1/modules/jitsi-meet/meetings/auth-complete",
             "/api/v1/modules/jitsi-meet/meetings/state",
         ]) {
-            router.post(routePath, async (_req, res) => {
+            router.post(routePath, async (_request, res) => {
                 unavailablePayload(res);
             });
         }
@@ -430,14 +430,20 @@ export function registerApiRoutes(router, ctx) {
                     },
                 );
             } catch (error) {
-                ctx.log?.("error", "Deleted user meeting cleanup failed.", {
-                    component: "jitsi-meet-module",
-                    operation: "delete_user_meeting_resources",
-                    accountId,
-                    participantHandle,
-                    error:
-                        error instanceof Error ? error.message : String(error),
-                });
+                ctx.log?.(
+                    "error",
+                    "jitsi_deleted_user_meeting_cleanup_failed",
+                    {
+                        component: "jitsi-meet-module",
+                        operation: "delete_user_meeting_resources",
+                        accountId,
+                        participantHandle,
+                        error:
+                            error instanceof Error
+                                ? error.message
+                                : String(error),
+                    },
+                );
                 throw error;
             }
             ctx.log?.("info", "Deleted user meeting activity.", {
@@ -563,7 +569,7 @@ export function registerApiRoutes(router, ctx) {
             if (!recipientProfile?.accountId) {
                 log?.(
                     "error",
-                    "Failed to resolve meeting notification recipient.",
+                    "jitsi_meeting_notification_recipient_resolution_failed",
                     {
                         component: "jitsi-meet-module",
                         operation: "resolve_meeting_notification_recipient",
@@ -611,7 +617,7 @@ export function registerApiRoutes(router, ctx) {
                     metadata,
                 });
             } catch (error) {
-                log?.("error", "Failed to dispatch meeting notification.", {
+                log?.("error", "jitsi_meeting_notification_dispatch_failed", {
                     component: "jitsi-meet-module",
                     operation: "dispatch_meeting_notification",
                     recipientUsername: recipient.username,
@@ -715,7 +721,7 @@ export function registerApiRoutes(router, ctx) {
                 if (!approved && !declined) {
                     log?.(
                         "error",
-                        "Share approval returned an invalid decision; participant addition is rejected.",
+                        "jitsi_meeting_share_approval_decision_invalid",
                         {
                             component: "jitsi-meet-module",
                             operation:
@@ -727,20 +733,13 @@ export function registerApiRoutes(router, ctx) {
                 }
                 return { approved, failOpen: false };
             } catch (error) {
-                log?.(
-                    "error",
-                    "Share approval failed; participant addition is rejected.",
-                    {
-                        component: "jitsi-meet-module",
-                        operation:
-                            "approve_active_meeting_participant_addition",
-                        meetingId,
-                        error:
-                            error instanceof Error
-                                ? error.message
-                                : String(error),
-                    },
-                );
+                log?.("error", "jitsi_meeting_share_approval_failed", {
+                    component: "jitsi-meet-module",
+                    operation: "approve_active_meeting_participant_addition",
+                    meetingId,
+                    error:
+                        error instanceof Error ? error.message : String(error),
+                });
                 return { approved: false, failOpen: false };
             }
         },
@@ -762,7 +761,7 @@ export function registerApiRoutes(router, ctx) {
                     result.stageResults["delete-token"]?.[0]?.revoked === true
                 );
             } catch (error) {
-                log?.("error", "Kicked guest link invalidation failed.", {
+                log?.("error", "jitsi_kicked_guest_link_invalidation_failed", {
                     component: "jitsi-meet-module",
                     operation: "invalidate_kicked_guest_share",
                     meetingId,
@@ -804,7 +803,7 @@ export function registerApiRoutes(router, ctx) {
                     approved: result === true || result?.approved === true,
                 };
             } catch (error) {
-                log?.("error", "Whiteboard consensus request failed.", {
+                log?.("error", "jitsi_whiteboard_consensus_request_failed", {
                     component: "jitsi-meet-module",
                     operation: "request_whiteboard_open_approval",
                     meetingId,
@@ -825,7 +824,7 @@ export function registerApiRoutes(router, ctx) {
         listCalendarEvents,
         listPersistedMeetings: () =>
             listPersistedMeetings({
-                db: dbExecutor,
+                db: databaseExecutor,
                 getMeetingById: (id) => store.getMeetingById(id),
                 listParticipants: (id) => store.listParticipants(id),
                 listOriginalParticipants: (id) =>
@@ -855,13 +854,13 @@ export function registerApiRoutes(router, ctx) {
         sendError,
         log,
         checkHttpLiveness,
-        LIVELINESS_TIMEOUT_MS,
+        LIVELINESS_TIMEOUT_MS: LIVELINESS_TIMEOUT_MS,
         resolveShareGuestMeetingAccess,
     });
 
     registerAdminMeetingRoutes({
         router,
-        maintenance: registerMeetingMaintenance(ctx, dbExecutor),
+        maintenance: registerMeetingMaintenance(ctx, databaseExecutor),
         log,
         readJson,
         sendError,

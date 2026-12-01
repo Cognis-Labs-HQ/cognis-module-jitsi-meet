@@ -51,9 +51,9 @@ test("guest credentials and grants expire or revoke without account fallback", a
 
 test("account identities including share-prefixed subjects stay sessions", async () => {
     const { request, state } = createRuntime();
-    for (const sub of ["ordinary-account", "share:ordinary-account"]) {
+    for (const subject of ["ordinary-account", "share:ordinary-account"]) {
         const session = {
-            sub,
+            sub: subject,
             purpose: "session",
             role: "user",
             setupPending: false,

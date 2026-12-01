@@ -29,7 +29,7 @@ export function registerPersistedMeetingRoutes({
                 profileStore,
                 store,
                 claims,
-                res,
+                res: res,
             });
             if (!resolved) return;
             const activeMeetingIds = new Set(
@@ -129,7 +129,7 @@ export function registerPersistedMeetingRoutes({
                     );
                 }
             } catch (error) {
-                log?.("error", "Persisted meeting departure failed.", {
+                log?.("error", "jitsi_persisted_meeting_departure_failed", {
                     component: "jitsi-meet-module",
                     operation: "leave_persisted_meeting",
                     meetingId: resolved.meeting.id,

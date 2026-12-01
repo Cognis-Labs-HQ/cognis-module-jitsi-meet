@@ -25,18 +25,14 @@ export async function deleteReferencedMeetingResource({
         return true;
     } catch (error) {
         if (!isMissingResourceError(error)) throw error;
-        log?.(
-            "error",
-            "Referenced meeting resource was already absent; cleanup is continuing.",
-            {
-                component: "jitsi-meet-module",
-                operation: "delete_missing_meeting_resource",
-                meetingId,
-                resourceType,
-                resourceId,
-                error: error instanceof Error ? error.message : String(error),
-            },
-        );
+        log?.("error", "jitsi_meeting_cleanup_resource_absent", {
+            component: "jitsi-meet-module",
+            operation: "delete_missing_meeting_resource",
+            meetingId,
+            resourceType,
+            resourceId,
+            error: error instanceof Error ? error.message : String(error),
+        });
         return false;
     }
 }

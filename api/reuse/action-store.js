@@ -77,7 +77,7 @@ export function registerJitsiActionStore(ctx, store) {
                 }
                 return values[0];
             } catch (error) {
-                ctx.log?.("error", "Jitsi action failed.", {
+                ctx.log?.("error", "jitsi_action_failed", {
                     operation: flowId,
                     errorName: error?.name,
                 });

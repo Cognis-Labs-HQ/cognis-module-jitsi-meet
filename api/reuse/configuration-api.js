@@ -39,7 +39,7 @@ async function registerStoredJitsiOrigin({
             await store.getConfig(),
         );
     } catch (error) {
-        log?.("error", "Failed to register stored Jitsi CSP origin.", {
+        log?.("error", "jitsi_stored_csp_origin_registration_failed", {
             component: "jitsi-meet-module",
             operation: "register_stored_jitsi_origin",
             error: error instanceof Error ? error.message : String(error),
@@ -52,11 +52,11 @@ export function registerJitsiConfigurationApi(
     ctx,
     { enabled = false } = {},
 ) {
-    const dbExecutor = ctx.getCapability("db:executor");
+    const databaseExecutor = ctx.getCapability("db:executor");
     const requireAuth = ctx.getCapability("auth:requireAuth");
     const profileIdentity = ctx.getCapability("social:profile:identity");
     const dependenciesAvailable =
-        dbExecutor &&
+        databaseExecutor &&
         typeof requireAuth === "function" &&
         typeof profileIdentity?.normalizeHandleKey === "function" &&
         typeof profileIdentity?.normalizeHandleKeys === "function";
@@ -85,7 +85,7 @@ export function registerJitsiConfigurationApi(
 
     const log = ctx.getCapability("logging:log") ?? ctx.log;
     const rawStore = resolveStore(
-        dbExecutor,
+        databaseExecutor,
         log,
         ctx.getCapability("reuse:generatePassphrase"),
         profileIdentity,

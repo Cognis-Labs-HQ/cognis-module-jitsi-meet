@@ -267,7 +267,7 @@ export function registerMeetingLifecycleRoutes({
                     throw error;
                 log?.(
                     "error",
-                    "Meeting creation requires existing-record recovery.",
+                    "jitsi_meeting_creation_existing_record_recovery_required",
                     {
                         component: "jitsi-meet-module",
                         operation: "create_meeting",
@@ -294,7 +294,7 @@ export function registerMeetingLifecycleRoutes({
                     reuseExisting: false,
                     roomId: meeting.chatRoomId,
                 }).catch((error) => {
-                    log?.("error", "Jitsi meeting chat creation failed.", {
+                    log?.("error", "jitsi_meeting_chat_creation_failed", {
                         component: "jitsi-meet-module",
                         operation: "create_meeting_chat",
                         meetingId: meeting.id,
@@ -361,7 +361,7 @@ export function registerMeetingLifecycleRoutes({
                 profileStore,
                 store,
                 claims,
-                res,
+                res: res,
                 listClassroomParticipantHandles,
                 requesterAccountId: claims.sub,
             });
@@ -458,7 +458,7 @@ export function registerMeetingLifecycleRoutes({
                 profileStore,
                 store,
                 claims,
-                res,
+                res: res,
                 listClassroomParticipantHandles,
                 requesterAccountId: claims.sub,
             });
@@ -474,7 +474,7 @@ export function registerMeetingLifecycleRoutes({
                     .catch((error) => {
                         log?.(
                             "error",
-                            "Meeting chat membership removal failed.",
+                            "jitsi_meeting_chat_membership_removal_failed",
                             {
                                 component: "jitsi-meet-module",
                                 operation:
@@ -600,7 +600,7 @@ export function registerMeetingLifecycleRoutes({
                 profileStore,
                 store,
                 claims,
-                res,
+                res: res,
                 listClassroomParticipantHandles,
                 requesterAccountId: claims.sub,
             });
@@ -821,7 +821,7 @@ export function registerMeetingLifecycleRoutes({
                 profileStore,
                 store,
                 claims,
-                res,
+                res: res,
                 listClassroomParticipantHandles,
                 requesterAccountId: claims.sub,
             });
