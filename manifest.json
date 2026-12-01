@@ -421,7 +421,7 @@
         },
         {
             "path": "api/tests/index.test.js",
-            "sha256": "a0227da29dd398f37d1e5413489b1df8a5f0386a98c890e59caa19119bb299f5"
+            "sha256": "7cc7f52fa9bfd04895c6d5db7e7fe9ea44b166a48dd8c7cf73823db9b7b87a99"
         },
         {
             "path": "api/tests/manifest-targets.test.js",
