@@ -10,7 +10,7 @@ Run `npm install` before exploration or development. Use `rg` rather than recurs
 
 Every new external module MUST start from [cognis-module-template](https://github.com/Cognis-Labs-HQ/cognis-module-template), using GitHub's template creation or a fork. Do not invent a parallel skeleton. Replace template identity, namespace, publisher, repository links, artwork and examples before publishing. Generate a new UUID once for the new product; never ship the template UUID or replace an established module UUID. Remove `template: true` from derived products. Record the template revision used in contributor guidance and review later template updates rather than blindly copying product code.
 
-Read [Cognis external-module contracts](https://github.com/Cognis-Labs-HQ/Cognis/blob/master/src/docs/modules/external.en.md) and the owning capability documentation. The template supplies the contributor skeleton; the installed host's public contracts determine runtime compatibility.
+Read [Cognis external-module contracts](https://github.com/Cognis-Labs-HQ/Cognis/blob/HEAD/src/docs/modules/external/TECHNICAL.en.md) and the owning capability documentation. The template supplies the contributor skeleton; the installed host's public contracts determine runtime compatibility.
 
 ## External module contract
 
@@ -26,7 +26,7 @@ After the final file change, run `npm run manifest:hashes`. The digest inventory
 
 Never import Cognis internals, sibling components, database drivers, auth implementations, gateways, adapters, or private package implementations. Pass authentication, authorization, persistence, request, logging, and UI behavior into handlers through a `ctx`-derived context. Route handlers validate and orchestrate; the owning capability executes provider-specific work. Browser consumers use gateway-owned UI clients rather than calling another gateway's API endpoints directly.
 
-Create meaningful orchestration as named flows with stable, ordered stage IDs. Extend a flow with removable stages instead of branching on a known component or editing its internals. A module may create a flow only when it owns that operation. Register everything through the scoped context so the host can track it. Preserve published stage IDs when updating an existing flow; apply the casing convention to new identifiers without adding aliases.
+Create meaningful orchestration as named flows with stable, ordered stage IDs. Extend a flow with removable stages instead of branching on a known component or editing its internals. A module may create a flow only when it owns that operation. Register everything through the scoped context so the host can track it.
 
 Register owned cleanup with `ctx.registerDisposer` when using host registrations that return a disposer, including health checks and keyring-data ownership. Return a disposer from `bootstrapModule` or export `teardownModule(ctx)` for resources scoped registration cannot remove. Export `uninstallModule(ctx, { deleteContent })` when the module persists content outside its checkout; preserve content unless `deleteContent` is true. When persisting account-owned data, contribute cleanup through the host deprovision flow and applicable keyring ownership contract, preserving unrelated shared content. Test install, enable-disable-enable, and uninstall paths. No route, static directory, UI contribution, capability, flow, stage, timer, listener, socket, or runtime script may survive teardown.
 
@@ -34,26 +34,26 @@ Register owned cleanup with `ctx.registerDisposer` when using host registrations
 
 Use the following concern paths, creating optional directories only when the module provides that concern:
 
-| Path                                      | Ownership                                                                    |
-| ----------------------------------------- | ---------------------------------------------------------------------------- |
-| `bootstrap.js`                            | Sole server integration and lifecycle orchestration                          |
-| `api/index.js`                            | API registration and ctx-derived dependency wiring                           |
-| `api/routes/<domain>/index.js`            | Thin domain-specific HTTP handlers                                           |
-| `api/<feature>/`                          | Feature-owned server implementation                                          |
-| `api/reuse/`                              | Server abstractions consumed by multiple features                            |
-| `ui/index.js` or `ui/app/<page>/index.js` | Browser mount/unmount entrypoints                                            |
-| `ui/<feature>/`                           | Feature-owned browser behavior                                               |
-| `ui/styles/`                              | All module CSS; shared primitives in `ui/styles/reuse/`                      |
-| `ui/templates/`                           | Reusable HTML/markup templates; `ui/index.html` may be a declared page shell |
-| `ui/languages/<locale>/strings.xml`       | Module translations                                                          |
-| `api/tests/`, `ui/tests/`, `cli/tests/`   | Layer-owned public-contract tests                                            |
-| `tests/`                                  | Cross-layer lifecycle and content-graph tests only                           |
-| `cli/index.js`                            | Host operational command registration                                        |
-| `docs/index.<locale>.md`                  | Integration overview; focused contracts may use descriptive names            |
-| `docs/changelog/<branch>.<locale>.md`     | Host-discovered release provenance                                           |
-| `data/<domain>/`                          | Provider datasets and schemas                                                |
-| `assets/`                                 | Artwork, SVG icons and screenshots                                           |
-| `scripts/`, `tooling/`                    | Local validation, generation and build tools                                 |
+| Path                                                                              | Ownership                                                                    |
+| --------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| `bootstrap.js`                                                                    | Sole server integration and lifecycle orchestration                          |
+| `api/index.js`                                                                    | API registration and ctx-derived dependency wiring                           |
+| `api/routes/<domain>/index.js`                                                    | Thin domain-specific HTTP handlers                                           |
+| `api/<feature>/`                                                                  | Feature-owned server implementation                                          |
+| `api/reuse/`                                                                      | Server abstractions consumed by multiple features                            |
+| `ui/index.js` or `ui/app/<page>/index.js`                                         | Browser mount/unmount entrypoints                                            |
+| `ui/<feature>/`                                                                   | Feature-owned browser behavior                                               |
+| `ui/styles/`                                                                      | All module CSS; shared primitives in `ui/styles/reuse/`                      |
+| `ui/templates/`                                                                   | Reusable HTML/markup templates; `ui/index.html` may be a declared page shell |
+| `ui/languages/<locale>/strings.xml`                                               | Module translations                                                          |
+| `api/tests/`, `ui/tests/`, `cli/tests/`                                           | Layer-owned public-contract tests                                            |
+| `tests/`                                                                          | Cross-layer lifecycle and content-graph tests only                           |
+| `cli/index.js`                                                                    | Host operational command registration                                        |
+| `docs/README.<locale>.md`, `docs/USAGE.<locale>.md`, `docs/TECHNICAL.<locale>.md` | Integration overview; focused contracts may use descriptive names            |
+| `docs/changelog/<branch>.<locale>.md`                                             | Host-discovered release provenance                                           |
+| `data/<domain>/`                                                                  | Provider datasets and schemas                                                |
+| `assets/`                                                                         | Artwork, SVG icons and screenshots                                           |
+| `scripts/`, `tooling/`                                                            | Local validation, generation and build tools                                 |
 
 Keep route URLs stable when moving handler files. Use generic names inside a domain directory; do not retain forwarding-only old-path entrypoints. Do not place CSS beside browser scripts or HTTP handlers in a flat `*-routes.js` API root. Add executable structure checks to reject deviations and test imported entrypoints and stylesheet dependencies after relocation.
 
@@ -61,7 +61,7 @@ Npm scripts are local to the checkout, not installed global commands. Run `npm -
 
 Put genuinely reusable layer-local code in `reuse/`; do not create `shared`, `utils`, `helpers`, or `common` directories. Promote a reusable abstraction when adjacent work reveals duplicated, parameterizable behavior, but keep feature-specific code beside its feature. Avoid redundant filenames when the containing directory already supplies the context.
 
-Preserve blank lines between declarations, functions and methods. Do not compress code or raise size guards to hide growth. Keep source files at or below 1000 lines. Prefer cohesive modules, early returns, and descriptive names over dense expressions. Avoid ambiguous one- or two-letter names except conventional coordinates, counters, row/column names, `_`, and `id`. Comments explain non-obvious intent, constraints, or alternate control flow—not syntax or edit history. Do not add compatibility shims for obsolete contracts or tests whose only purpose is asserting that deleted legacy artifacts remain absent.
+Preserve blank lines between declarations, functions and methods. Do not compress code or raise size guards to hide growth. Keep source files at or below 1000 lines. Prefer cohesive modules, early returns, and descriptive names over dense expressions. Use descriptive bindings and reject opaque shorthand and numbered placeholders using `tooling/reuse/ambiguous-name-words.json`. Conventional developer terms such as `args`, `db`, LDAP `dn`, HTTP `req`/`res`, `env`, `opts` and `params` are accepted as standalone names. Measurement units such as `ms`, `sec`, `px`, `rad` and `deg` remain abbreviated inside composites (`INVITE_EXPIRY_MS`, `widthPx`); never mechanically expand them. The `measurementUnits` glossary map records these exceptions. Composite bindings, constants, owned types and methods must expand other abbreviations, including code inherited from upstream: `db` and `this.db`, but `databaseType`, `DatabaseExecutor`, `createDatabaseExecutor` and `baseDistinguishedName`. Canonical dependency/platform names keep their external contracts. The glossary defines the complete vocabulary and meanings. Other short exceptions are unused, unexported `_`, `id`, and numeric `i`/`j`/`k` counters with matching arithmetic updates. Coordinate and dimension locals use descriptive names. Preserve public payload keys, type identities and established protocol/product names. Rename owned API declarations, exports, imports and callers consistently to one canonical name; naming-only import/export aliases fail validation. Use canonical third-party import names without mechanical expansion aliases. The syntax-tree tests scan the entire checkout, including bootstrap, scripts, tests and fixtures, without baselines or file-specific exceptions; parse failures fail validation. Comments explain non-obvious intent, constraints, or alternate control flow—not syntax or edit history. Do not add compatibility shims for obsolete contracts or tests whose only purpose is asserting that deleted legacy artifacts remain absent.
 
 ## Browser providers
 
@@ -91,8 +91,6 @@ Floating action menus must use the host’s queued `ui:floatingMenus` contract o
 
 Every new feature or UI change warrants a review of existing tutorials in the same change. Add or revise affected steps, targets, conditions, branches, localized text and coverage documentation; remove misleading instructions and verify actual progression rather than relying on selectors or source assertions alone. A UI change is incomplete until its tutorial coverage is reviewed and updated where needed.
 
-Validate tutorial targets in populated and empty rendered views; repeated sections need distinct owner-defined semantic markers. Highlight the region described by the step, fit compact action groups to their buttons, and exclude absent optional controls from counts. Gate language-module guides through Study’s public `isEnrolled(language)` contract; navigating to a language does not prove manual enrollment. Begin after enrollment rather than asking already enrolled users to enroll again. Explain useful actions and outcomes rather than internal safeguards. Test click-driven branches whose owners prevent native defaults, as well as Next bypass, Back, Restart and popup teardown.
-
 ## API, persistence, configuration, and security
 
 Validate, bound, sanitize, and normalize at API boundaries. Authenticate and authorize before business logic, use least privilege and secure defaults, and return stable public errors without internal details. Do not impose an arbitrary result limit when the caller did not request one; validate an explicit limit without silently clamping or substituting it.
@@ -105,24 +103,31 @@ Declare hard dependencies sparingly and prefer capability requirements or soft d
 
 Translation namespaces are independent of immutable module IDs: use periods between every word, including tutorial keys, and keep namespace validation strict. Match each XML file’s existing sibling indentation and preserve translation values when formatting. Renaming translation keys must not rename tutorial owners or IDs, module IDs, UUIDs or capabilities.
 
+## Documentation bundles
+
+Declare exactly documentation.readme, documentation.usage and documentation.technical in the manifest, pointing to docs/README.en.md, docs/USAGE.en.md and docs/TECHNICAL.en.md. Supply all three roles in en, de, id and ja with exact uppercase basenames and lowercase locale suffixes and .md extension. Root localized README files describe the marketplace entry; the manifest declares the versioned Docs bundle.
+
+Follow the exact role/language headings in scripts/reuse/documentation/structure.json and the [host documentation standard](https://github.com/Cognis-Labs-HQ/Cognis/blob/HEAD/src/docs/standard/TECHNICAL.en.md). README is non-technical purpose/access/first steps; USAGE contains concrete procedures, prerequisites, outcomes and troubleshooting; TECHNICAL describes current interfaces, configuration, behavior, security and source references. No journal entries, release comparisons, placeholders or duplicated technical paragraphs. Source-file links follow blob/HEAD; changelog commit links retain full immutable targets and short labels. Authoring scaffolds live in .github/documentation/. Their titles identify README, USAGE or TECHNICAL, and role-qualified [[AUTHOR:ROLE:slot]] prompts describe the audience and required section content. Replace every prompt before publishing; authoring markers are rejected in docs/, including inside comments or code fences. Verify settings and command syntax against the real manifest and CLI registrations in every language. Replace stock summaries with component-specific procedures and contracts; structure checks alone do not establish accuracy. Review actual implementation and existing tests before marking documentation ready. Run npm run check:docs and the standalone mutation tests; do not relax the schema to admit drift.
+
+Route runtime diagnostics through the host logging gateway. Never write directly to the browser console or create a diagnostic sink in the module. CLI and build reports use explicit terminal streams. Preserve page-composer ownership of viewport fitting, panel surfaces and menus; do not override host shell selectors. Tutorial completion belongs to the host account store, and Settings guides use owner-published targets and branch lifetimes.
+
 ## Tests and quality
 
 Tests must run in this standalone repository with local fakes for host capabilities. Test public route, capability, flow, lifecycle, authorization, localization, and manifest contracts rather than Cognis or sibling implementations. Every behavior change requires tests, safe logging, and synchronized documentation. Keep localized documentation variants structurally and semantically synchronized.
-
-Avoid release version numbers in documentation except changelogs. Describe required public contracts and refer to manifests for current release metadata; preserve protocol identifiers and pinned source revisions.
 
 Run all of the following before committing:
 
 ```sh
 npm install
 npm run lint
+npm run check:docs
 npm test
 npm run manifest:hashes
 npm run check:manifest
 git diff --check
 ```
 
-Use the repository Prettier configuration: four-space indentation, double quotes in JavaScript, and trailing commas in multiline structures. Avoid tabs and trailing whitespace. Never wrap imports in `try`/`catch`. Do not add AI reasoning, session notes, or process commentary to product-facing files.
+Use the repository Prettier configuration: four spaces per indentation level (soft tabs), double quotes in JavaScript, and trailing commas in multiline structures. Never use literal tab characters for indentation; avoid trailing whitespace. Markdown and generated lockfiles retain their formatter conventions. Never wrap imports in `try`/`catch`. Do not add AI reasoning, session notes, or process commentary to product-facing files.
 
 ## Changelog entries
 
@@ -144,10 +149,18 @@ Treat ctx as the backbone of every supported server and browser action. Extend d
 
 ## Module-specific requirements
 
-Template guidance baseline: [d71b980](https://github.com/Cognis-Labs-HQ/cognis-module-template/blob/d71b98077d8d7af087b44009dafc2d736f86b617/.github/copilot-instructions.md).
+Template guidance baseline: [492b85b](https://github.com/Cognis-Labs-HQ/cognis-module-template/commit/492b85b4db5fdf4728cc517f665f28675a772110).
 
 Keep Jitsi meeting state, chat-room identity and Whiteboard integration separate. Consume neutral Whiteboard capabilities without provider implementation imports. Preserve upstream overlay presentation and live PiP state. Meeting chat-room IDs are unique and participant joins/leaves retain the existing room.
 
 Keep live-meeting tutorial scope on the module-owned common ancestor of the frame wrapper, sharing actions and chat; use a separate visible-meeting condition instead of narrowing the boundary to the embed. Offer preparation only in the rendered lobby with no active meeting embed, including direct-join and reconnect states. Verify both transitions and all scoped targets in a rendered browser layout.
 
 An empty participant directory is not a prerequisite failure for standalone shared-link meetings. Keep lookup controls mounted across empty-list renders so preflight can update Start, and test both successful and failed preflight without selected participants.
+
+### Additional requirements
+
+Preserve published stage IDs when updating an existing flow; apply the casing convention to new identifiers without adding aliases.
+
+Validate tutorial targets in populated and empty rendered views; repeated sections need distinct owner-defined semantic markers. Highlight the region described by the step, fit compact action groups to their buttons, and exclude absent optional controls from counts. Gate language-module guides through Study’s public `isEnrolled(language)` contract; navigating to a language does not prove manual enrollment. Begin after enrollment rather than asking already enrolled users to enroll again. Explain useful actions and outcomes rather than internal safeguards. Test click-driven branches whose owners prevent native defaults, as well as Next bypass, Back, Restart and popup teardown.
+
+Avoid release version numbers in documentation except changelogs. Describe required public contracts and refer to manifests for current release metadata; preserve protocol identifiers and pinned source revisions.
