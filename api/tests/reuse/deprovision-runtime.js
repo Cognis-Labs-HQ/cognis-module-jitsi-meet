@@ -269,7 +269,7 @@ export function createDeprovisionRuntime() {
             ]),
         );
         for (const method of [
-            "registerStaticDir",
+            "registerStaticDirectory",
             "registerNavbarPlugin",
             "registerCapabilityProvider",
             "registerSpaRoute",
