@@ -157,6 +157,8 @@ Canvas source claims occur only after approval and inside the serialized state u
 
 ## Security
 
+Resource routes obtain verified guest claims through `share:getGuestClaims`, then check permissions for the exact target and requested action. Account and management routes require an account session. The host must provide the Share guest-admission contract. Shared meetings load resources and Whiteboard availability for the authorized meeting. Requests carry guest credentials in request context.
+
 Meeting operations retain authenticated account and stored participant checks. Shared meetings retain their token/password requirements; a browser control never grants meeting authority. Configuration and administrative recovery retain administrator guards. Logs omit room passwords, authentication tokens and private chat payloads.
 
 ## Reference

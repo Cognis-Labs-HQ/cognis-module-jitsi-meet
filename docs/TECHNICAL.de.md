@@ -157,6 +157,8 @@ Ein leeres Teilnehmerverzeichnis darf eine eigenständige Besprechung nicht bloc
 
 ## Sicherheit
 
+Ressourcenrouten lesen verifizierte Gastansprüche über `share:getGuestClaims` und prüfen anschließend die Berechtigungen für das konkrete Ziel und die angeforderte Aktion. Konten- und Verwaltungsrouten erfordern eine Kontositzung. Der Host muss den Share-Vertrag für den Gastzugang bereitstellen. Freigegebene Meetings laden Ressourcen und die Whiteboard-Verfügbarkeit nur für das autorisierte Meeting. Die Zugangsdaten werden im Anfragekontext übertragen.
+
 Konferenzaktionen bewahren authentifizierte Konto- und gespeicherte Teilnehmerprüfungen. Geteilte Konferenzen behalten Token- und Passwortregeln; eine Browserschaltfläche erteilt keine Zugriffsrechte. Konfiguration und Wiederherstellung behalten Administratorprüfungen. Raumkennwörter, Tokens und private Chatdaten gehören nicht in Protokolle.
 
 ## Referenz
