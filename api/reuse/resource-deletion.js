@@ -27,7 +27,7 @@ export async function deleteReferencedMeetingResource({
         if (!isMissingResourceError(error)) throw error;
         log?.(
             "error",
-            "Referenced meeting resource was already absent; cleanup is continuing.",
+            "jitsi_meeting_cleanup_resource_absent",
             {
                 component: "jitsi-meet-module",
                 operation: "delete_missing_meeting_resource",

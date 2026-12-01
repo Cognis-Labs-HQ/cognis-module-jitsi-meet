@@ -1,6 +1,6 @@
 {
     "name": "@cognis/module-jitsi-meet",
-    "version": "1.6.25",
+    "version": "1.6.26",
     "private": false,
     "type": "module",
     "scripts": {

@@ -151,7 +151,7 @@ export function registerActiveMeetingParticipantRoute({
                 }).catch((error) => {
                     log?.(
                         "error",
-                        "Meeting participant chat access update failed.",
+                        "jitsi_meeting_participant_chat_access_update_failed",
                         {
                             component: "jitsi-meet-module",
                             operation: "add_active_meeting_participant_chat",
@@ -194,7 +194,7 @@ export function registerActiveMeetingParticipantRoute({
                 })
                 .then(() => true)
                 .catch((error) => {
-                    log?.("error", "Meeting chat membership update failed.", {
+                    log?.("error", "jitsi_meeting_chat_membership_update_failed", {
                         component: "jitsi-meet-module",
                         operation: "add_active_meeting_participant_chat",
                         meetingId: resolved.meeting.id,
@@ -266,7 +266,7 @@ export function registerActiveMeetingParticipantRoute({
                     groupChatMembership,
                     log,
                 });
-                log?.("error", "Meeting participant persistence failed.", {
+                log?.("error", "jitsi_meeting_participant_persistence_failed", {
                     component: "jitsi-meet-module",
                     operation: "add_active_meeting_participant",
                     meetingId: resolved.meeting.id,

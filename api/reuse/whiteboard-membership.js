@@ -45,7 +45,7 @@ export async function requireMeetingWhiteboardMembershipUpdate({
         await updateMeetingWhiteboardMembership(input);
         return true;
     } catch (error) {
-        log?.("error", "Meeting Whiteboard membership update failed.", {
+        log?.("error", "jitsi_meeting_whiteboard_membership_update_failed", {
             component: "jitsi-meet-module",
             operation: logOperation,
             meetingId: input.meeting.id,

@@ -22,7 +22,7 @@ export async function commitMeetingCanvasState({
             try {
                 await release();
             } catch (rollbackError) {
-                log?.("error", "Meeting canvas claim rollback failed.", {
+                log?.("error", "jitsi_meeting_canvas_claim_rollback_failed", {
                     operation: "release_failed_canvas_claim",
                     meetingId,
                     whiteboardId: nextState.whiteboardId,

@@ -2,7 +2,7 @@
     "id": "jitsi-meet",
     "uuid": "f055f2e5-227a-5fb4-b934-5397ec32cf2d",
     "name": "module.jitsi.meet.name",
-    "version": "1.6.25",
+    "version": "1.6.26",
     "class": "extension",
     "coreApiVersion": "v1",
     "capabilities": [
@@ -97,7 +97,7 @@
     "files": [
         {
             "path": ".github/copilot-instructions.md",
-            "sha256": "65f59eeb2afe28d09aaf55994abe4a39626d62a4ef1dbb72d4bdd7482a523b78"
+            "sha256": "d567cf3e30ed3e3714c954c9eaf34ee10efdc6a94045879366e0147b9cdae878"
         },
         {
             "path": ".github/documentation/README.de.md",
@@ -149,7 +149,7 @@
         },
         {
             "path": ".github/workflows/ci.yml",
-            "sha256": "72f8046a3a1ed523cf75fb1a41c86d2f752b179fe7b6eb0c75f1829f8af01785"
+            "sha256": "790754821a78d3defb1074aafdefdf2d74c182fa28b813cf10631c02895f9658"
         },
         {
             "path": ".gitignore",
@@ -189,7 +189,7 @@
         },
         {
             "path": "api/administration/meetings.js",
-            "sha256": "e5298d9d07a80d2ab707648d70366517d7e8ddda76955f609437e6c7eacae00c"
+            "sha256": "9f811a8d6fc0990e9adef405e6374415d3c9429f7c9fff94cf40532362151b24"
         },
         {
             "path": "api/disabled.js",
@@ -197,15 +197,15 @@
         },
         {
             "path": "api/disposable-meeting.js",
-            "sha256": "7b451d9fba1b930f8843586d2c4be03465317b876d786ca33d6d8120ec6f0495"
+            "sha256": "a9e0a535abeccaced811da845b3a803499a2d0c06ed689d8c9eecd2f9dd3ae47"
         },
         {
             "path": "api/index.js",
-            "sha256": "18fd90eed646ecae9ea5d6fd545939c211be1dbd7a70564b7f90ad699a44ebdb"
+            "sha256": "0aadb8ab69df04f58679165005a78e741b9e419c9bc751db7494cf7a5b5cc2e0"
         },
         {
             "path": "api/meeting-chat-capability.js",
-            "sha256": "7fd9d8e2450e4a4d9d3afe500e9e7cb02bf4fe8c03f5b39d872b9e4b9c78833c"
+            "sha256": "80aac6644d0e2215fe9ad40c430a7a4815a413e630b0ffc83959281e630fb5b8"
         },
         {
             "path": "api/meeting-name.js",
@@ -217,7 +217,7 @@
         },
         {
             "path": "api/reuse/action-store.js",
-            "sha256": "61c53ab20ff9380003db07079493c13fc5c2ef5fb4ebcadeafac9355020372b6"
+            "sha256": "08957ca0ae9674369cc577df1075a18be0baae0bdcec29f4e93f15e3bf7d671f"
         },
         {
             "path": "api/reuse/chat-call-room.js",
@@ -225,11 +225,11 @@
         },
         {
             "path": "api/reuse/chat-membership.js",
-            "sha256": "174cd09f77a0d4b278753de8ef0a2678a25984e2d80661447513fd021ab9ab98"
+            "sha256": "f25f23342397bc2185426e103e9e082fb531242b894e1351ea77485e4c89074c"
         },
         {
             "path": "api/reuse/configuration-api.js",
-            "sha256": "7bdb7abeed0c8478aa1b001612016fe63a5285cd4c1923a29c8dbc214ffd2f53"
+            "sha256": "fdde0c1672be4316a07ec16615cd236ed3a6601eb3184e1dc7182e34564221cb"
         },
         {
             "path": "api/reuse/crypto.js",
@@ -293,7 +293,7 @@
         },
         {
             "path": "api/reuse/resource-deletion.js",
-            "sha256": "d1fd184650d13d8175152541e5a6b048f0c84e9dbe3186f7acf40a23efa15731"
+            "sha256": "fc41383f47eeab81a30278ea16f6f95a04988099ca239abc51a179011483a455"
         },
         {
             "path": "api/reuse/store-runtime.js",
@@ -313,7 +313,7 @@
         },
         {
             "path": "api/reuse/whiteboard-membership.js",
-            "sha256": "f39ad5abb8806e6ecb3667ba7b5f9d3ee125b4bc333dd008a09a815a7cb0cccb"
+            "sha256": "77c86dc09634ec07279d6ba61e35e6d35a16368893b7cf68033b9a6c0370b917"
         },
         {
             "path": "api/reuse/whiteboard-source-binding.js",
@@ -321,11 +321,11 @@
         },
         {
             "path": "api/routes/active-participants/index.js",
-            "sha256": "94a4dda9d9559a01786d75b770df22ff6c242690f82731d0d03d70a76c79b506"
+            "sha256": "7b6b501cf6da17b8cb12d77c651cbf33240cc5fd3c3675d259651a0d40231cac"
         },
         {
             "path": "api/routes/admin-meetings/index.js",
-            "sha256": "302b2b0cea8eb59640d0d0345a8358f9c6325e43ddd5f9c90025ee2a80e89ac7"
+            "sha256": "d5ab8832bfb58260300feab2cfaec1fee2c3c307e1553388c3b242eba16b24f5"
         },
         {
             "path": "api/routes/chat-summary/index.js",
@@ -337,11 +337,11 @@
         },
         {
             "path": "api/routes/meeting-lifecycle/index.js",
-            "sha256": "0711d14228e8def3b2aac296dc9816f921842c05eac15eeb4a1cc520c388cde0"
+            "sha256": "81bf03813eac0c9e5ee7f5330e80bf4f4426931220c6cb61a8675f65e204c36b"
         },
         {
             "path": "api/routes/meetings/index.js",
-            "sha256": "b6cec4d772d8c529f403905e6b59fd95a53f78d0f7dc39a7562520242ad4b550"
+            "sha256": "47d739c8bf5ca8fef602914f50a561d9a80e01389a28af947c04264f55ff5611"
         },
         {
             "path": "api/routes/participant/index.js",
@@ -349,7 +349,7 @@
         },
         {
             "path": "api/routes/persisted-meeting/index.js",
-            "sha256": "a89f23f6e84c3963ab23531e8752dd8dff1d2f22c7f8827364ede6b777a17c6c"
+            "sha256": "7f3f11d6bdff31f8064c42c5daee84d0566d1b61a1a9a10d89f170afa6c4ccf9"
         },
         {
             "path": "api/routes/share/index.js",
@@ -357,7 +357,7 @@
         },
         {
             "path": "api/routes/whiteboard/index.js",
-            "sha256": "a3b379a8b3e54a639efa1ab15d58954e553a003b2359004689457f36d0f2b73d"
+            "sha256": "03aa893a175e5bbcd37ece79bf0ee923717650ccda35a1e9ca62ef99eec95aef"
         },
         {
             "path": "api/share-hooks.js",
@@ -517,11 +517,11 @@
         },
         {
             "path": "api/ui-resources.js",
-            "sha256": "f988a52a55cbe385ada9585e1df71b5b4d846d586f4ef57d2d9d327fe99bac64"
+            "sha256": "4cac42f4aee61f828c7412a55bdbf4c0cc88be6ca6a17b0cbebf27570e3a395e"
         },
         {
             "path": "api/whiteboard-delegation.js",
-            "sha256": "f56559d8519b17a5c569618ce5cf329f374baef399bf83041b3d748b6562ba96"
+            "sha256": "3befdf02b62c56a4207643e759ae0dbf4ec19c3928b4312effa7c9a8384e27b1"
         },
         {
             "path": "api/whiteboard-verification.js",
@@ -529,7 +529,7 @@
         },
         {
             "path": "api/whiteboard/activation.js",
-            "sha256": "844ca026dd4c7cee8e899324846eae0390a00337282ebe33d65f4d31ee08c7d8"
+            "sha256": "7d787f00d223d42fe27a236c501e25228b0e4882c3b8dbf12bea2c1b0b6c47fb"
         },
         {
             "path": "assets/banner.png",
@@ -597,11 +597,11 @@
         },
         {
             "path": "package-lock.json",
-            "sha256": "7c7798e81919ff3b34fc6214cf38ac2e1189a5e1abc46c56c01c296c74ee48b9"
+            "sha256": "355649c5f79695f40c0bdc3f2b4a455fb97669b01bd1c77cd213103784917a4c"
         },
         {
             "path": "package.json",
-            "sha256": "53d5cc70ed92d2609607a2592a792ac47f26dd654db3cfc1bde9244bb606a6e6"
+            "sha256": "6006314ffdfb604b3fb2c5d4616da62f9b9c0bb6e470595c7ba37762d475b4fc"
         },
         {
             "path": "routes.json",
@@ -745,7 +745,7 @@
         },
         {
             "path": "ui/creation/provider.js",
-            "sha256": "5bace1838235f4cc6bded4d0fd4da2f1587ddb053ed63226ccf09c75ef81990d"
+            "sha256": "95117ac606ce8236b5b09aee4b5358532b1f9fc475726d7b2363db251cdcf067"
         },
         {
             "path": "ui/index.html",

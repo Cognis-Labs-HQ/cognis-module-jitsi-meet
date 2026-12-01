@@ -24,7 +24,7 @@ export function createGetMeetingChatCapability({
                 requesterAccountId,
             );
         } catch (error) {
-            log?.("error", "Meeting chat requester resolution failed.", {
+            log?.("error", "jitsi_meeting_chat_requester_resolution_failed", {
                 component: "jitsi-meet-module",
                 operation: "get_meeting_chat",
                 meetingId: normalizedMeetingId,

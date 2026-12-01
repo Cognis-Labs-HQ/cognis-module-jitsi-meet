@@ -260,7 +260,7 @@ export function registerMeetingRoutes({
                 profileIdentity,
                 claims.sub,
             ).catch((error) => {
-                log?.("error", "Persisted meeting profile resolution failed.", {
+                log?.("error", "jitsi_persisted_meeting_profile_resolution_failed", {
                     component: "jitsi-meet-module",
                     operation: "list_persisted_meetings",
                     accountId: claims.sub,
@@ -332,7 +332,7 @@ export function registerMeetingRoutes({
             ).catch((error) => {
                 log?.(
                     "error",
-                    "Active meeting discovery is continuing with account identity because the requester profile could not be resolved.",
+                    "jitsi_active_meeting_requester_profile_resolution_failed",
                     {
                         component: "jitsi-meet-module",
                         operation: "list_active_meetings",

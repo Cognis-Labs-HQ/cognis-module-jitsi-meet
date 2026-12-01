@@ -53,7 +53,7 @@ export function createMeetingWhiteboardDelegationResolver({
                 return deniedDelegation();
             }
         } catch (error) {
-            log?.("error", "Whiteboard delegation verification failed.", {
+            log?.("error", "jitsi_whiteboard_delegation_verification_failed", {
                 component: "jitsi-meet-module",
                 operation: "verify_whiteboard_delegation",
                 meetingId: sourceResourceId,

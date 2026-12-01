@@ -278,7 +278,7 @@ export function registerMeetingMaintenance(ctx, databaseExecutor) {
                     });
                 return result.stageResults.execute[0];
             } catch (error) {
-                ctx.log?.("error", "Meeting maintenance failed.", {
+                ctx.log?.("error", "jitsi_meeting_maintenance_failed", {
                     operation: flowId,
                     errorName: error?.name,
                 });
