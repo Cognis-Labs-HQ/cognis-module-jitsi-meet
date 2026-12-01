@@ -403,7 +403,7 @@
         },
         {
             "path": "api/tests/documentation-layout.test.js",
-            "sha256": "e126cfaee7b60f56d8540ed40c59956ad3350fd6e80f3b40b397bc8174bf6bcc"
+            "sha256": "c34d834bd0f4ab071b8be8b418957065b5d6842f5e9f20435ee5a4886d6e1987"
         },
         {
             "path": "api/tests/fixtures/authoring-markers.json",
@@ -643,7 +643,7 @@
         },
         {
             "path": "scripts/reuse/documentation/validate.js",
-            "sha256": "f9914713575844b79e197c5c9a89afd1cc9908bcdcfef9e79b52e73ad0b8be7c"
+            "sha256": "d3693a0b5ecbf96e46997f6636dc795f86275009b64da9796220ccd6e7a72e78"
         },
         {
             "path": "scripts/update-manifest-hashes.js",

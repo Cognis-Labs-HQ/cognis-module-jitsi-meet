@@ -88,6 +88,27 @@ export function validateMarkdown(markdown, kind, language) {
     return issues;
 }
 
+function marketplaceReadmeIssues(root, repository, language) {
+    const filename = `README.${language}.md`;
+    const path = resolve(root, filename);
+    if (!existsSync(path) || !lstatSync(path).isFile())
+        return [`${filename}: Expected a regular marketplace README`];
+
+    const markdown = readFileSync(path, "utf8");
+    const { prose } = markdownLayout(markdown);
+    const links = new Set(
+        [...prose.matchAll(/\[[^\]\n]*\]\(([^\s)]+)\)/g)].map(
+            (match) => match[1].replace(/^\.\//, "").split(/[?#]/)[0],
+        ),
+    );
+    const issues = referenceIssues(markdown, root, repository, root);
+    for (const name of [documents.usage, documents.technical]) {
+        const target = `docs/${name}.${language}.md`;
+        if (!links.has(target)) issues.push(`Link to ${target}`);
+    }
+    return issues.map((issue) => `${filename}: ${issue}`);
+}
+
 export function validateBundle(root) {
     const issues = [];
     const manifest = JSON.parse(
@@ -150,6 +171,10 @@ export function validateBundle(root) {
         }
     }
     inspect(resolve(root, "docs"));
+    for (const language of languages)
+        issues.push(
+            ...marketplaceReadmeIssues(root, manifest.repository, language),
+        );
     return issues;
 }
 
