@@ -29,3 +29,4 @@ Jitsi 1.6.16 は、実行中のステージコンテキストと `system:contrac
 - [411b7d5](https://github.com/Cognis-Labs-HQ/cognis-module-jitsi-meet/commit/411b7d53a3a98927252a62854861dcb332bcbe7f)
 - [428d196](https://github.com/Cognis-Labs-HQ/cognis-module-jitsi-meet/commit/428d1965858f28e1c01b7b9af788b924b84a8382)
 - [4addd58](https://github.com/Cognis-Labs-HQ/cognis-module-jitsi-meet/commit/4addd58fbedf524e7d5bb573df957503f3e49f1b)
+- [1fde6be](https://github.com/Cognis-Labs-HQ/cognis-module-jitsi-meet/commit/1fde6be8b75a24aa34971ab52393789e37f7aa0a)
