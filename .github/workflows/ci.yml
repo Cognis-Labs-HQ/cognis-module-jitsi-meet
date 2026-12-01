@@ -19,7 +19,7 @@ jobs:
             - run: npm ci --ignore-scripts
             - name: Review error log events
               if: github.event_name == 'pull_request'
-              uses: Cognis-Labs-HQ/Cognis/.github/actions/diagnostic-review@bf02cf49f252219217ca4d6cba101ea3cf898e18
+              uses: Cognis-Labs-HQ/Cognis/.github/actions/diagnostic-review@development
               with:
                   base: ${{ github.event.pull_request.base.sha }}
             - run: npm test
