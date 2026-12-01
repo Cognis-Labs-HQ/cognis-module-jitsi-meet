@@ -159,6 +159,12 @@ Referensi menggunakan komposer bagian yang dapat dibuka dari host, sama seperti 
 
 Klaim sumber kanvas hanya dilakukan setelah persetujuan, di dalam pembaruan status berseri. Kegagalan sinkronisasi anggota atau penyimpanan melepas klaim baru dan mempertahankan klaim yang sudah dipetakan. Pembuatan rapat umum tidak membuat panggilan sementara; pemulihan panggilan percakapan memakai rute VoIP percakapan yang ada. Polling rapat mendatang yang sudah tergantikan diabaikan. Halaman langsung memakai sinyal siklus hidup host, bukan controller mandiri.
 
+### Hasil penghapusan akun milik Auth
+
+Hook `jitsi-meet:delete-user-activity` pada `deprovision-user` / `cleanup-dependencies` mengambil protokol v1 `auth:deprovisionOutcome` melalui `stage.ctx` pemanggilan dan `system:contracts`. Metode `deletedAccount(input, stageResults)` hanya memberikan akun setelah Auth menyelesaikan penghapusan untuk objek masukan asli dan pemanggilan yang sama. Penyedia juga menyediakan `read(input, stageResults)` untuk hasil yang tidak dapat diubah. Bidang masukan yang dapat berubah dan hasil publik `persist-state` tidak pernah menjadi dasar izin pembersihan. Akun yang ditolak, dinonaktifkan, atau diarsipkan tidak menjalankan pembersihan penghapusan. Kontrak yang hilang, tidak kompatibel, atau rusak menghentikan pembersihan tanpa jalur cadangan untuk host lama.
+
+Akun yang telah dikonfirmasi tetap memakai penghapusan spasi di tepi dan resolusi handle Profile yang ada. Penghapusan peserta rapat, pemilihan pemilik yang tersisa, penghapusan Whiteboard, ruang percakapan, pembagian akses, dan catatan turunan sebelum catatan rapat mempertahankan urutan serta penanganan kesalahannya. Sumber daya eksternal yang sudah tidak ada dicatat dan pembersihan berlanjut; kesalahan lain diteruskan. Perubahan eksternal yang sudah selesai tidak dibatalkan jika langkah berikutnya gagal. Masa aktif penyedia diperiksa sebelum pembersihan dimulai, bukan sebagai otorisasi akun baru di antara perubahan yang sudah dijalankan.
+
 ## Keamanan
 
 Rute sumber daya memperoleh klaim tamu terverifikasi melalui `share:getGuestClaims`, lalu memeriksa izin untuk target dan tindakan yang diminta. Rute akun dan administrasi memerlukan sesi akun. Host harus menyediakan kontrak penerimaan tamu Share. Rapat bersama memuat sumber daya dan ketersediaan papan tulis untuk rapat yang disahkan. Permintaan membawa kredensial tamu dalam konteks permintaan.

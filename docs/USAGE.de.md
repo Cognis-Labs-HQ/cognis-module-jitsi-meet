@@ -4,6 +4,8 @@ Nehmen Sie in Cognis an Videokonferenzen teil oder veranstalten Sie eigene.
 
 ## Voraussetzungen
 
+Vor der Aktivierung von Jitsi Meet muss der Cognis-Host den Auth-Vertrag für Kontolöschungen und die Funktionen für verifizierten Share-Gastzugang bereitstellen.
+
 Ein Administrator muss einen erreichbaren Jitsi-Server einrichten und Meetings aktivieren. Erlauben Sie bei Bedarf Kamera und Mikrofon. Geteilte Links unterliegen ihren Zugriffs- und Passwortregeln.
 
 ## Beispiele

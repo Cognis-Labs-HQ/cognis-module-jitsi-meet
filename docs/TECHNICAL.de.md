@@ -155,6 +155,12 @@ Die Vorbereitungsanleitung ist nur bei sichtbarer Lobby ohne aktiven Besprechung
 
 Ein leeres Teilnehmerverzeichnis darf eine eigenständige Besprechung nicht blockieren. Die Teilnehmersuche bleibt auch bei leerem Verzeichnis eingebunden, damit erneute Darstellungen die Startschaltfläche nach der Vorprüfung aktualisieren können. Eine erfolgreiche Vorprüfung erlaubt das Erstellen ohne ausgewählte Teilnehmer; eine fehlgeschlagene verhindert den Start weiterhin. Die Vorbereitungsanleitung erklärt das Starten ohne Teilnehmer und das Teilen des Links nach dem Beitritt.
 
+### Von Auth bestätigte Kontolöschung
+
+Der Hook `jitsi-meet:delete-user-activity` in `deprovision-user` / `cleanup-dependencies` löst das Protokoll v1 von `auth:deprovisionOutcome` über `stage.ctx` des Aufrufs und `system:contracts` auf. Die Methode `deletedAccount(input, stageResults)` liefert das Konto erst, nachdem Auth die Löschung für genau diese ursprüngliche Eingabe und diesen Aufruf abgeschlossen hat. Der Anbieter stellt außerdem `read(input, stageResults)` für unveränderliche Ergebnisse bereit. Veränderbare Eingabefelder und öffentliche `persist-state`-Ergebnisse berechtigen nie zur Bereinigung. Abgelehnte, deaktivierte oder archivierte Konten lösen keine Löschbereinigung aus. Fehlende, inkompatible oder fehlerhafte Verträge verhindern die Bereinigung ohne Rückfall auf ältere Hosts.
+
+Für das bestätigte Konto bleiben das Entfernen umgebender Leerzeichen und die Auflösung des Profile-Handles erhalten. Teilnehmerbereinigung, Auswahl eines verbleibenden Besitzers, Whiteboard-, Chatraum- und Freigabelöschung sowie das Löschen abhängiger Datensätze vor dem Meeting behalten ihre Reihenfolge und Fehlerbehandlung. Fehlende externe Ressourcen werden protokolliert und übersprungen; andere Fehler werden weitergegeben. Bereits abgeschlossene externe Änderungen werden bei einem späteren Fehler nicht zurückgerollt. Die Lebensdauer des Anbieters wird vor Beginn geprüft, nicht als erneute Kontoautorisierung zwischen bereits ausgeführten Änderungen.
+
 ## Sicherheit
 
 Ressourcenrouten lesen verifizierte Gastansprüche über `share:getGuestClaims` und prüfen anschließend die Berechtigungen für das konkrete Ziel und die angeforderte Aktion. Konten- und Verwaltungsrouten erfordern eine Kontositzung. Der Host muss den Share-Vertrag für den Gastzugang bereitstellen. Freigegebene Meetings laden Ressourcen und die Whiteboard-Verfügbarkeit nur für das autorisierte Meeting. Die Zugangsdaten werden im Anfragekontext übertragen.

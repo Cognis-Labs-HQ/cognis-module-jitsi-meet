@@ -4,6 +4,8 @@ Ikuti atau selenggarakan rapat video dari Cognis.
 
 ## Prasyarat
 
+Sebelum administrator mengaktifkan Jitsi Meet, host Cognis harus menyediakan kontrak hasil penghapusan akun Auth dan kapabilitas penerimaan tamu Share yang terverifikasi.
+
 Administrator harus mengonfigurasi server Jitsi yang dapat dijangkau dan mengaktifkan Meetings. Izinkan kamera serta mikrofon bila diperlukan. Tautan berbagi mengikuti aturan akses dan kata sandinya.
 
 ## Contoh

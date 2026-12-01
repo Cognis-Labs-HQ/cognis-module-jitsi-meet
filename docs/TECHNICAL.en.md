@@ -155,6 +155,12 @@ References use the host’s collapsible section composer, matching Components. E
 
 Canvas source claims occur only after approval and inside the serialized state update. Membership or persistence failures release newly claimed canvases while preserving existing mapped claims. General meeting creation cannot provision disposable calls; recovery of conversation calls uses the existing conversation’s VoIP route. Superseded upcoming polls are ignored. Direct pages consume the host lifecycle signal instead of creating independent controllers.
 
+### Auth-owned account deletion outcomes
+
+The `jitsi-meet:delete-user-activity` hook on `deprovision-user` / `cleanup-dependencies` resolves `auth:deprovisionOutcome` protocol v1 through the invocation’s `stage.ctx` and `system:contracts`. Its `deletedAccount(input, stageResults)` method supplies the account only after Auth commits deletion for that exact original input and invocation. The owner also exposes `read(input, stageResults)` for immutable outcomes. Mutable input fields and public `persist-state` results are never cleanup authority. Denied, disabled or archived accounts receive no deletion cleanup; missing, incompatible or malformed contracts fail closed, with no older-host fallback.
+
+The authenticated account retains its existing whitespace normalization and Profile handle resolution. Meeting roster removal, surviving-owner selection, Whiteboard deletion, chatroom deletion, share removal and child-first record deletion keep their established order and error behavior. A missing external resource is logged and cleanup continues; other failures propagate. External effects already completed are not rolled back if a later step fails. Provider lifetime validation occurs before cleanup starts, not as a new account authorization between its committed effects.
+
 ## Security
 
 Resource routes obtain verified guest claims through `share:getGuestClaims`, then check permissions for the exact target and requested action. Account and management routes require an account session. The host must provide the Share guest-admission contract. Shared meetings load resources and Whiteboard availability for the authorized meeting. Requests carry guest credentials in request context.

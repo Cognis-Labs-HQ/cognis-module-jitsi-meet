@@ -4,6 +4,8 @@ Join and host video meetings from Cognis.
 
 ## Prerequisites
 
+A compatible Cognis host must expose the Auth account-deletion outcome contract and the verified Share guest-admission capabilities before an administrator enables Jitsi Meet.
+
 An administrator must configure a reachable Jitsi server and enable Meetings. Allow camera and microphone access when needed. Shared links follow their access and password requirements.
 
 ## Examples

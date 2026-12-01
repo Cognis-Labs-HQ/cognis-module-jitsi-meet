@@ -228,7 +228,30 @@ test("bundle validation rejects missing locales, case variants, foreign pointers
                 resolve(directory, "docs", `${name}.${language}.md`),
                 markdown(kind, language),
             );
+    const marketplaceReadme = (language) =>
+        `# Module\n\n[Usage](docs/USAGE.${language}.md) [Technical](docs/TECHNICAL.${language}.md)\n`;
+    for (const language of languages)
+        writeFileSync(
+            resolve(directory, `README.${language}.md`),
+            marketplaceReadme(language),
+        );
     assert.deepEqual(validateBundle(directory), []);
+    const englishReadme = resolve(directory, "README.en.md");
+    writeFileSync(
+        englishReadme,
+        "# Module\n\n[Legacy integration guide](docs/index.en.md)\n",
+    );
+    assert.deepEqual(
+        validateBundle(directory).filter((issue) =>
+            issue.startsWith("README.en.md:"),
+        ),
+        [
+            "README.en.md: Missing relative reference: docs/index.en.md",
+            "README.en.md: Link to docs/USAGE.en.md",
+            "README.en.md: Link to docs/TECHNICAL.en.md",
+        ],
+    );
+    writeFileSync(englishReadme, marketplaceReadme("en"));
     for (const [kind, name] of Object.entries(documents)) {
         publish({ ...pointers, [kind]: `../foreign/${name}.en.md` });
         assert.ok(
