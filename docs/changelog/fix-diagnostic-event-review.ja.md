@@ -13,3 +13,4 @@ Jitsi Meet の既存のエラーログに安定した ID を使用し、ログ�
 ## コミット
 
 - [844ef1e](https://github.com/Cognis-Labs-HQ/cognis-module-jitsi-meet/commit/844ef1e68481ac17699290d664af2cf7d9670994)
+- [c57fbc5](https://github.com/Cognis-Labs-HQ/cognis-module-jitsi-meet/commit/c57fbc5e50fecf8ca5403aef0028fc3a8054bfff)
