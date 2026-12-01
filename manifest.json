@@ -149,7 +149,7 @@
         },
         {
             "path": ".github/workflows/ci.yml",
-            "sha256": "790754821a78d3defb1074aafdefdf2d74c182fa28b813cf10631c02895f9658"
+            "sha256": "7362ecc89d1650f7725380ab30cded320bda0173a810cd62cad3dc14c95464d6"
         },
         {
             "path": ".gitignore",
