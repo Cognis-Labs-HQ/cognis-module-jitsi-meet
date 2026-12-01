@@ -137,7 +137,7 @@ export function registerMeetingWhiteboardRoutes({
                 .catch((error) => {
                     ctx.log?.(
                         "error",
-                        "Whiteboard module assurance lookup failed.",
+                        "jitsi_whiteboard_module_assurance_lookup_failed",
                         {
                             component: "jitsi-meet-module",
                             operation: "resolve_whiteboard_module_assurance",
@@ -359,7 +359,7 @@ export function registerMeetingWhiteboardRoutes({
                 } catch (error) {
                     ctx.log?.(
                         "error",
-                        "Whiteboard mapping verification failed.",
+                        "jitsi_whiteboard_mapping_verification_failed",
                         {
                             component: "jitsi-meet-module",
                             operation: "verify_meeting_whiteboard_mapping",
@@ -573,7 +573,7 @@ export function registerMeetingWhiteboardRoutes({
                     },
                 );
             } catch (error) {
-                ctx.log?.("error", "Meeting canvas activation failed.", {
+                ctx.log?.("error", "jitsi_meeting_canvas_activation_failed", {
                     operation: "activate_meeting_canvas",
                     meetingId: resolved.meeting.id,
                     whiteboardId,

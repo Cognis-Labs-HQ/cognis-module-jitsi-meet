@@ -18,7 +18,7 @@ export function registerAdminMeetingRoutes({
                           .catch((error) => {
                               log?.(
                                   "error",
-                                  "Meeting creator profile lookup failed.",
+                                  "jitsi_meeting_creator_profile_lookup_failed",
                                   {
                                       operation: "resolve_meeting_creator",
                                       errorName: error?.name,

@@ -39,7 +39,7 @@ async function registerStoredJitsiOrigin({
             await store.getConfig(),
         );
     } catch (error) {
-        log?.("error", "Failed to register stored Jitsi CSP origin.", {
+        log?.("error", "jitsi_stored_csp_origin_registration_failed", {
             component: "jitsi-meet-module",
             operation: "register_stored_jitsi_origin",
             error: error instanceof Error ? error.message : String(error),

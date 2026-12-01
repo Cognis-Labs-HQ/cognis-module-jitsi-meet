@@ -38,7 +38,7 @@ export function mountProvider(ctx) {
                 };
             } catch (error) {
                 if (!ctx.signal.aborted && !signal?.aborted)
-                    await log?.("error", "Meeting creation failed.", {
+                    await log?.("error", "jitsi_meeting_creation_failed", {
                         component: "jitsi-meet",
                         operation: "createMeeting",
                         errorName:

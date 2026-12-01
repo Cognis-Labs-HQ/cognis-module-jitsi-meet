@@ -34,7 +34,7 @@ export async function deleteDisposableMeeting({
                 log,
             });
         } catch (error) {
-            log?.("error", "Failed to delete disposable meeting chat.", {
+            log?.("error", "jitsi_disposable_meeting_chat_deletion_failed", {
                 component: "jitsi-meet-module",
                 operation: "delete_disposable_meeting_chat",
                 meetingId: meeting.id,

@@ -76,7 +76,8 @@ test("active participant additions require a final Share approval decision", () 
     );
     assert.doesNotMatch(source, /Participant addition consensus/);
     assert.doesNotMatch(source, /share_approval_mint_failed/);
-    assert.match(source, /participant addition is rejected/);
+    assert.match(source, /jitsi_meeting_share_approval_decision_invalid/);
+    assert.match(source, /jitsi_meeting_share_approval_failed/);
     assert.match(source, /return \{ approved: false, failOpen: false \}/);
     assert.match(source, /participant_addition_declined/);
     assert.match(
@@ -258,7 +259,7 @@ test("jitsi API logs stored CSP origin registration failures", () => {
         "utf8",
     );
 
-    assert.match(source, /Failed to register stored Jitsi CSP origin/);
+    assert.match(source, /jitsi_stored_csp_origin_registration_failed/);
     assert.match(source, /operation: "register_stored_jitsi_origin"/);
 });
 
