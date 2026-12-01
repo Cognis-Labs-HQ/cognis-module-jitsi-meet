@@ -1,4 +1,4 @@
-# Otorisasi pembersihan akun Jitsi
+# Penghapusan Akun Terverifikasi
 
 **Cabang fitur:** feature-auth-deprovision-outcome
 
@@ -16,6 +16,16 @@ Validasi dengan host menggunakan kandidat Cognis lokal `dd4da31aa021aa6e714473bf
 
 Pengujian sintetis menjalankan bootstrap yang diekspor serta flow pembersihan dan penyimpanan terdaftar. Cakupannya meliputi hasil palsu, target yang berubah, pengikatan pemanggilan, masa aktif penyedia, kesalahan sumber daya, Whiteboard opsional, penonaktifan/pengaktifan ulang, dan pencopotan modul. Perubahan khusus server ini tidak menambahkan kontrol atau langkah tutorial. Validasi tidak mengubah akun, rapat, atau sumber daya eksternal nyata.
 
+## Periksa Tautan README Pasar
+
+Pengujian dokumentasi mewajibkan setiap README pasar menautkan panduan penggunaan dan referensi teknis dalam bahasa yang sama.
+
+## Terbitkan Dokumentasi Jitsi
+
+Panduan penggunaan menjelaskan prasyarat host. Referensi teknis mendokumentasikan kontrak penghapusan akun yang terverifikasi.
+
 ## Komit
 
 - [411b7d5](https://github.com/Cognis-Labs-HQ/cognis-module-jitsi-meet/commit/411b7d53a3a98927252a62854861dcb332bcbe7f)
+- [428d196](https://github.com/Cognis-Labs-HQ/cognis-module-jitsi-meet/commit/428d1965858f28e1c01b7b9af788b924b84a8382)
+- [4addd58](https://github.com/Cognis-Labs-HQ/cognis-module-jitsi-meet/commit/4addd58fbedf524e7d5bb573df957503f3e49f1b)

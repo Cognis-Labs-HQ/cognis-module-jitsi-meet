@@ -1,4 +1,4 @@
-# Jitsi-Kontobereinigung autorisieren
+# Bestätigte Kontolöschung
 
 **Feature-Branch:** feature-auth-deprovision-outcome
 
@@ -16,6 +16,16 @@ Die hostgestützte Validierung verwendete den lokalen Cognis-Kandidaten `dd4da31
 
 Synthetische Tests führen den exportierten Bootstrap sowie registrierte Bereinigungs- und Speicher-Flows aus. Sie prüfen gefälschte Ergebnisse, geänderte Ziele, Aufrufbindung, Anbieterlebensdauer, Ressourcenfehler, optionale Whiteboards, Deaktivierung/Reaktivierung und Deinstallation. Diese reine Serveränderung ergänzt keine Tutorial-Bedienelemente oder Ablaufschritte. Die Validierung verändert keine realen Konten, Meetings oder externen Ressourcen.
 
+## Links im Marktplatz prüfen
+
+Die Dokumentationstests verlangen, dass jede Marktplatz-README auf die Anleitungen und die technische Referenz in derselben Sprache verweist.
+
+## Jitsi-Dokumentation bereitstellen
+
+Die Anleitung beschreibt die Voraussetzungen des Hosts. Die technische Referenz dokumentiert den Vertrag für bestätigte Kontolöschungen.
+
 ## Commits
 
 - [411b7d5](https://github.com/Cognis-Labs-HQ/cognis-module-jitsi-meet/commit/411b7d53a3a98927252a62854861dcb332bcbe7f)
+- [428d196](https://github.com/Cognis-Labs-HQ/cognis-module-jitsi-meet/commit/428d1965858f28e1c01b7b9af788b924b84a8382)
+- [4addd58](https://github.com/Cognis-Labs-HQ/cognis-module-jitsi-meet/commit/4addd58fbedf524e7d5bb573df957503f3e49f1b)

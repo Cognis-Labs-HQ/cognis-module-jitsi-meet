@@ -1,4 +1,4 @@
-# Jitsi のアカウント整理処理を認可する
+# 確認済みアカウント削除
 
 **機能ブランチ:** feature-auth-deprovision-outcome
 
@@ -16,6 +16,16 @@ Jitsi 1.6.16 は、実行中のステージコンテキストと `system:contrac
 
 合成テストは、エクスポートされた bootstrap と登録済みの整理・保存 flow を実行します。偽装結果、対象変更、呼び出しの対応付け、提供元の有効期間、リソース障害、任意の Whiteboard、無効化と再有効化、アンインストールを検証します。サーバーのみの変更であり、チュートリアルの操作項目や進行手順は追加しません。検証によって実際のアカウント、会議、外部リソースが変更されることはありません。
 
+## マーケットの README を検査
+
+各言語のマーケット向け README に、同じ言語の使い方と技術資料へのリンクがあることを検査します。
+
+## Jitsi の文書を公開
+
+使い方にはホストの前提条件を記載し、技術資料には確認済みアカウント削除の契約を記載します。
+
 ## コミット
 
 - [411b7d5](https://github.com/Cognis-Labs-HQ/cognis-module-jitsi-meet/commit/411b7d53a3a98927252a62854861dcb332bcbe7f)
+- [428d196](https://github.com/Cognis-Labs-HQ/cognis-module-jitsi-meet/commit/428d1965858f28e1c01b7b9af788b924b84a8382)
+- [4addd58](https://github.com/Cognis-Labs-HQ/cognis-module-jitsi-meet/commit/4addd58fbedf524e7d5bb573df957503f3e49f1b)

@@ -1,4 +1,4 @@
-# Authorize Jitsi account cleanup
+# Verified Account Deletion
 
 **Feature branch:** feature-auth-deprovision-outcome
 
@@ -16,6 +16,16 @@ Host-assisted validation used local Cognis candidate `dd4da31aa021aa6e714473bff2
 
 Synthetic tests exercise exported bootstrap, registered cleanup and store flows, forged results, changed targets, invocation binding, provider lifetime, resource errors, optional Whiteboard behavior, disable/re-enable and uninstall. The server-only change introduces no tutorial controls or progression steps. No live account, meeting or external resource is modified by validation.
 
+## Check Marketplace README Links
+
+Documentation tests require each marketplace README to link to the Usage and Technical documents in the same language.
+
+## Publish the Jitsi Docs Bundle
+
+Usage describes the host prerequisites, and Technical documents the verified account-deletion contract.
+
 ## Commits
 
 - [411b7d5](https://github.com/Cognis-Labs-HQ/cognis-module-jitsi-meet/commit/411b7d53a3a98927252a62854861dcb332bcbe7f)
+- [428d196](https://github.com/Cognis-Labs-HQ/cognis-module-jitsi-meet/commit/428d1965858f28e1c01b7b9af788b924b84a8382)
+- [4addd58](https://github.com/Cognis-Labs-HQ/cognis-module-jitsi-meet/commit/4addd58fbedf524e7d5bb573df957503f3e49f1b)
