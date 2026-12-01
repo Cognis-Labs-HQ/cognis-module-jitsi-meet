@@ -194,17 +194,21 @@ export function registerActiveMeetingParticipantRoute({
                 })
                 .then(() => true)
                 .catch((error) => {
-                    log?.("error", "jitsi_meeting_chat_membership_update_failed", {
-                        component: "jitsi-meet-module",
-                        operation: "add_active_meeting_participant_chat",
-                        meetingId: resolved.meeting.id,
-                        chatRoomId: chatRoom.roomId,
-                        username,
-                        error:
-                            error instanceof Error
-                                ? error.message
-                                : String(error),
-                    });
+                    log?.(
+                        "error",
+                        "jitsi_meeting_chat_membership_update_failed",
+                        {
+                            component: "jitsi-meet-module",
+                            operation: "add_active_meeting_participant_chat",
+                            meetingId: resolved.meeting.id,
+                            chatRoomId: chatRoom.roomId,
+                            username,
+                            error:
+                                error instanceof Error
+                                    ? error.message
+                                    : String(error),
+                        },
+                    );
                     return false;
                 });
             if (!chatMemberAdded) {

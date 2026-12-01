@@ -260,13 +260,19 @@ export function registerMeetingRoutes({
                 profileIdentity,
                 claims.sub,
             ).catch((error) => {
-                log?.("error", "jitsi_persisted_meeting_profile_resolution_failed", {
-                    component: "jitsi-meet-module",
-                    operation: "list_persisted_meetings",
-                    accountId: claims.sub,
-                    error:
-                        error instanceof Error ? error.message : String(error),
-                });
+                log?.(
+                    "error",
+                    "jitsi_persisted_meeting_profile_resolution_failed",
+                    {
+                        component: "jitsi-meet-module",
+                        operation: "list_persisted_meetings",
+                        accountId: claims.sub,
+                        error:
+                            error instanceof Error
+                                ? error.message
+                                : String(error),
+                    },
+                );
                 return "";
             });
             const [meetings, activeMeetings] = await Promise.all([

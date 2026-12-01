@@ -432,14 +432,20 @@ export function registerApiRoutes(router, ctx) {
                     },
                 );
             } catch (error) {
-                ctx.log?.("error", "jitsi_deleted_user_meeting_cleanup_failed", {
-                    component: "jitsi-meet-module",
-                    operation: "delete_user_meeting_resources",
-                    accountId,
-                    participantHandle,
-                    error:
-                        error instanceof Error ? error.message : String(error),
-                });
+                ctx.log?.(
+                    "error",
+                    "jitsi_deleted_user_meeting_cleanup_failed",
+                    {
+                        component: "jitsi-meet-module",
+                        operation: "delete_user_meeting_resources",
+                        accountId,
+                        participantHandle,
+                        error:
+                            error instanceof Error
+                                ? error.message
+                                : String(error),
+                    },
+                );
                 throw error;
             }
             ctx.log?.("info", "Deleted user meeting activity.", {
@@ -729,20 +735,13 @@ export function registerApiRoutes(router, ctx) {
                 }
                 return { approved, failOpen: false };
             } catch (error) {
-                log?.(
-                    "error",
-                    "jitsi_meeting_share_approval_failed",
-                    {
-                        component: "jitsi-meet-module",
-                        operation:
-                            "approve_active_meeting_participant_addition",
-                        meetingId,
-                        error:
-                            error instanceof Error
-                                ? error.message
-                                : String(error),
-                    },
-                );
+                log?.("error", "jitsi_meeting_share_approval_failed", {
+                    component: "jitsi-meet-module",
+                    operation: "approve_active_meeting_participant_addition",
+                    meetingId,
+                    error:
+                        error instanceof Error ? error.message : String(error),
+                });
                 return { approved: false, failOpen: false };
             }
         },
