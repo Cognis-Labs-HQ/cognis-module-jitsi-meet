@@ -1,3 +1,4 @@
+import { listUpcomingMeetingRows } from "./reuse/upcoming-meetings.js";
 import {
     reserveChatCallRoom,
     assignMeetingChatRoom,
@@ -904,59 +905,9 @@ export class JitsiMeetStore {
     }
 
     async listUpcomingMeetings() {
-        const meetingsResult = await this.db.executeCommand({
-            option: "SELECT",
-            table: "jitsi_meetings",
-            orderBy: [{ column: "scheduled_at", direction: "ASC" }],
-            limit: 100,
-        });
-        const rows = meetingsResult.rows ?? [];
-        const mappedMeetings = await Promise.all(
-            rows.map(async (row) => {
-                if (!row.meeting_url) {
-                    return null;
-                }
-                const meeting = {
-                    id: String(row.id),
-                    meetingUrl: String(row.meeting_url),
-                    meetingName: buildMeetingName(row.meeting_name),
-                    createdBy: String(row.created_by),
-                    scheduledAt:
-                        readDatabaseTimestampValue(row.scheduled_at) ??
-                        readDatabaseTimestampValue(row.created_at),
-                    createdAt: readDatabaseTimestampValue(row.created_at),
-                };
-                const [presence, participants, state] = await Promise.all([
-                    this.listPresence(meeting.id),
-                    this.listParticipants(meeting.id),
-                    this.getMeetingState(meeting.id),
-                ]);
-                const activePresence =
-                    this.filterCurrentPresenceEntries(presence);
-                if (activePresence.length > 0) return null;
-                if (state.endedAt) return null;
-                return {
-                    id: meeting.id,
-                    meetingUrl: meeting.meetingUrl,
-                    meetingName: meeting.meetingName,
-                    createdBy: meeting.createdBy,
-                    scheduledAt: meeting.scheduledAt,
-                    createdAt: meeting.createdAt,
-                    participantCount: participants.length,
-                    invitedParticipantCount: participants.length,
-                    activeParticipantCount: new Set(
-                        activePresence.map((entry) => entry.username),
-                    ).size,
-                };
-            }),
+        return listUpcomingMeetingRows(this.db, (entry, referenceTime) =>
+            this.isPresenceEntryCurrent(entry, referenceTime),
         );
-        return mappedMeetings
-            .filter(Boolean)
-            .sort((left, right) =>
-                String(left.scheduledAt ?? "").localeCompare(
-                    String(right.scheduledAt ?? ""),
-                ),
-            );
     }
 
     async listReservedParticipantUsernames(excludedMeetingId = "") {
