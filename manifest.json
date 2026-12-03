@@ -2,7 +2,7 @@
     "id": "jitsi-meet",
     "uuid": "f055f2e5-227a-5fb4-b934-5397ec32cf2d",
     "name": "module.jitsi.meet.name",
-    "version": "1.6.27",
+    "version": "1.6.28",
     "class": "extension",
     "coreApiVersion": "v1",
     "capabilities": [
@@ -310,6 +310,10 @@
             "sha256": "bf3be1030bb88a9eca8f7431c6c9d1db79369830a93d079d235b70151e3f578b"
         },
         {
+            "path": "api/reuse/upcoming-meetings.js",
+            "sha256": "aa5688667c35bfd5a5cb878648816c5592bfefe50ecda396199dbcb21919575b"
+        },
+        {
             "path": "api/reuse/url-parts.js",
             "sha256": "e19215eacdecc43c2af3e3dc60a616216e81f799ca94c19022f901f5e21fcf3b"
         },
@@ -367,7 +371,7 @@
         },
         {
             "path": "api/store.js",
-            "sha256": "f2a89631fc73104eab5d76aa30afc849d0261fba65f9aa58aeacb985bbd19ac3"
+            "sha256": "e2eabc1d73cfc44393749da3a4083033251f34eac2fcef7cce9a305a13a11830"
         },
         {
             "path": "api/tests/action-store.test.js",
@@ -510,6 +514,10 @@
             "sha256": "5bff59f1042db6c741904eedaec7c24039aaa147fc678efa29eeff7d1f9603dd"
         },
         {
+            "path": "api/tests/upcoming-meetings.test.js",
+            "sha256": "2a02d844ccebae11fa185d2959044a3f977380d9e6899cd934ae8350e56b2a51"
+        },
+        {
             "path": "api/tests/whiteboard-activation.test.js",
             "sha256": "c861c7842364aff08bbdc3a002ea815305f417749528dcfe614253528ef4bf89"
         },
@@ -611,11 +619,11 @@
         },
         {
             "path": "package-lock.json",
-            "sha256": "a276e62a93ced5c8029b2e24ccb5526357c0e94326af34a1adbe216fee6a527d"
+            "sha256": "12ac0306c1f7c8462b8b54212cbdac1814955ca3f1463d080fb391492782c217"
         },
         {
             "path": "package.json",
-            "sha256": "be93a9655e75e45f532d7e11e3373e0c8988f9afa294417642087d0da635d2ca"
+            "sha256": "ff0f0488d82c8bb925935e22e35628168522da4fb7163bd63543bc9659570b28"
         },
         {
             "path": "routes.json",
