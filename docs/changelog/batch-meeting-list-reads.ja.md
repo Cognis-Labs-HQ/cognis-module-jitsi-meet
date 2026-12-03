@@ -7,3 +7,5 @@
 今後の会議一覧では、最大100件の在席状況、招待者、終了状態をテーブルごとに一括取得します。在席者がいる会議と終了済みの会議は一覧から除外します。
 
 ## コミット
+
+- [fbe480c](https://github.com/Cognis-Labs-HQ/cognis-module-jitsi-meet/commit/fbe480ca35073e86f57f1ad25bced2043c252159)
