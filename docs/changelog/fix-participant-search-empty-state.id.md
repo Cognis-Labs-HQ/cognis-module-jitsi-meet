@@ -18,6 +18,10 @@ Profil tamu menggunakan namespace avatar yang sudah dimuat untuk rapat yang diot
 
 Penyedia memeriksa kehadiran terkini dan melaporkan akhir sesi bersama saat hanya tamu yang tersisa. Cognis Share menampilkan pilihan masuk atau mendaftar.
 
+## Tampilkan Nama Tamu di Obrolan
+
+Obrolan rapat menggunakan nama tamu yang dihasilkan untuk sesi berbagi. Pesan baru mempertahankan nama tersebut setelah profil sementara kedaluwarsa.
+
 ## Komit
 
 - [652f993](https://github.com/Cognis-Labs-HQ/cognis-module-jitsi-meet/commit/652f993b0a4028c55ebf7a38710bcf48dfb84dc4)

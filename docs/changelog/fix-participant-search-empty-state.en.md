@@ -18,6 +18,10 @@ The guest profile reuses the avatar namespace loaded for the authorized meeting 
 
 The provider checks current presence for shared sessions and reports closure when only guests remain. Cognis Share owns the sign-in and registration prompt.
 
+## Show Guest Chat Names
+
+Meeting chat uses the guest name generated for the authorized share session. New messages retain that name after the temporary profile expires.
+
 ## Commits
 
 - [652f993](https://github.com/Cognis-Labs-HQ/cognis-module-jitsi-meet/commit/652f993b0a4028c55ebf7a38710bcf48dfb84dc4)

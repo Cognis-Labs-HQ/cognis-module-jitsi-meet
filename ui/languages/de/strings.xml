@@ -44,6 +44,7 @@
     <string name="module.jitsi.meet.chat.pending">Warten auf Meeting-Start.</string>
     <string name="module.jitsi.meet.chat.ready">Chatraum ist bereit.</string>
     <string name="module.jitsi.meet.chat.unavailable">Der Meeting-Chat ist derzeit nicht verfügbar.</string>
+    <string name="module.jitsi.meet.chat.guest">Gast</string>
     <string name="module.jitsi.meet.chat.empty">Noch keine Nachrichten.</string>
     <string name="module.jitsi.meet.chat.placeholder">Nachricht an den Meeting-Chat schreiben</string>
     <string name="module.jitsi.meet.chat.send.failed">Die Chatnachricht konnte nicht gesendet werden.</string>

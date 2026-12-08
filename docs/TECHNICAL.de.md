@@ -165,6 +165,8 @@ Für das bestätigte Konto bleiben das Entfernen umgebender Leerzeichen und die 
 
 Der Anbieter prüft die aktuelle Anwesenheit und meldet das Ende der freigegebenen Sitzung, wenn nur noch Gäste anwesend sind. Cognis Share zeigt die Anmelde- und Registrierungsoptionen an.
 
+Der Besprechungschat verwendet den generierten Namen der Gastsitzung. Neue Nachrichten behalten den Namen nach Ablauf des temporären Profils.
+
 ## Sicherheit
 
 Ressourcenrouten lesen verifizierte Gastansprüche über `share:getGuestClaims` und prüfen anschließend die Berechtigungen für das konkrete Ziel und die angeforderte Aktion. Konten- und Verwaltungsrouten erfordern eine Kontositzung. Der Host muss den Share-Vertrag für den Gastzugang bereitstellen. Freigegebene Meetings laden Ressourcen und die Whiteboard-Verfügbarkeit nur für das autorisierte Meeting. Die Zugangsdaten werden im Anfragekontext übertragen.

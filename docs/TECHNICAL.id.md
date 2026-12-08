@@ -169,6 +169,8 @@ Akun yang telah dikonfirmasi tetap memakai penghapusan spasi di tepi dan resolus
 
 Penyedia memeriksa kehadiran terkini dan melaporkan akhir sesi bersama saat hanya tamu yang tersisa. Cognis Share menampilkan pilihan masuk atau mendaftar.
 
+Obrolan rapat menggunakan nama tamu yang dihasilkan untuk sesi berbagi. Pesan baru mempertahankan nama tersebut setelah profil sementara kedaluwarsa.
+
 ## Keamanan
 
 Rute sumber daya memperoleh klaim tamu terverifikasi melalui `share:getGuestClaims`, lalu memeriksa izin untuk target dan tindakan yang diminta. Rute akun dan administrasi memerlukan sesi akun. Host harus menyediakan kontrak penerimaan tamu Share. Rapat bersama memuat sumber daya dan ketersediaan papan tulis untuk rapat yang disahkan. Permintaan membawa kredensial tamu dalam konteks permintaan.

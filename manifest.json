@@ -2,7 +2,7 @@
     "id": "jitsi-meet",
     "uuid": "f055f2e5-227a-5fb4-b934-5397ec32cf2d",
     "name": "module.jitsi.meet.name",
-    "version": "1.6.32",
+    "version": "1.6.33",
     "class": "extension",
     "coreApiVersion": "v1",
     "capabilities": [
@@ -259,11 +259,11 @@
         },
         {
             "path": "api/reuse/meeting-access.js",
-            "sha256": "7cfdea1bfc6bd7f508c623b8e431e94f6ebe23718bc5d11199acd6469aea2ea1"
+            "sha256": "44dd48058bca43c434c65dc9cf708ee6e68ed85cceb3586649434095fd2732e6"
         },
         {
             "path": "api/reuse/meeting-chat-access.js",
-            "sha256": "f803f75df6a8c482f246e6b06fecf822c04131d533042bb8224f415ea6258e82"
+            "sha256": "4dd366581ad258e04eff63d65fada1ccd9819da259027bb6e6657e444a5bfa70"
         },
         {
             "path": "api/reuse/meeting-participant-key.js",
@@ -443,7 +443,7 @@
         },
         {
             "path": "api/tests/meeting-chat-access.test.js",
-            "sha256": "1a233c97911367a3af99ee9625b98a74e752b1bea56829441047e0e5425339c4"
+            "sha256": "aec95e0dd0bf04b9d7034259043456d3cd60d9fce3c5a35853f97be6ffdbdf40"
         },
         {
             "path": "api/tests/meeting-chat-capability.test.js",
@@ -587,19 +587,19 @@
         },
         {
             "path": "docs/TECHNICAL.de.md",
-            "sha256": "3fbce2973be6ddb2d0e4079a274c26473024af9a8aa9c6336db3ca9d9b9d23e6"
+            "sha256": "7d97fb5ebc61816b6bde22296a0006d63cc41bb9537beb6196046d106813cf9b"
         },
         {
             "path": "docs/TECHNICAL.en.md",
-            "sha256": "01e39b9ea7756e7eb8a4027408e28f55b8dd4a9119020fd0ce5cda34d6926d4f"
+            "sha256": "27e1cb722c588e1b8aef7fa3254a82bcd6f62c4de92f6f24c78918fbea65c8fd"
         },
         {
             "path": "docs/TECHNICAL.id.md",
-            "sha256": "4a9f7cee98aa40fef932b342f3c0bd584ad2560ce60c851e61f470416bb8bfd5"
+            "sha256": "6284da8bbebbce277b8671d21cb8cd94ab566c3aed442b2fa2ba21ae38010210"
         },
         {
             "path": "docs/TECHNICAL.ja.md",
-            "sha256": "f2fb91307bcf3f4a5addac2f00ad9d1b913678527b13d418592b480fc692e3f8"
+            "sha256": "0628b5c4a936cbcfc761be5527c21563da8826d21c697455dcfc33d5469b6323"
         },
         {
             "path": "docs/USAGE.de.md",
@@ -619,11 +619,11 @@
         },
         {
             "path": "package-lock.json",
-            "sha256": "75a160bbaa23e278e28ac47033f4a76d4de1db2febea3bc38cfa8f474826384e"
+            "sha256": "95cf9c35172ead81a1d11035581f3496abeee330096d52eb2e2ef54edd9c8ff3"
         },
         {
             "path": "package.json",
-            "sha256": "27c9abb535386d7bfc9c4dba83cccf0c515c7a09e6422179af19ed9336adbbd5"
+            "sha256": "fbf73abe080f7ec54afa94469746ef1a9603a4a3b04768cd673fb03eb76cc329"
         },
         {
             "path": "routes.json",
@@ -707,7 +707,7 @@
         },
         {
             "path": "ui/app/chat.js",
-            "sha256": "2c2437d183c710a95a4359786f42b1c090ef71bb51c4f4f925d43dde0e79dd74"
+            "sha256": "80392f1495a56fa955887ada59833d71454495a7f9984899f22e3e897d2a96da"
         },
         {
             "path": "ui/app/index.js",
@@ -783,19 +783,19 @@
         },
         {
             "path": "ui/languages/de/strings.xml",
-            "sha256": "f4f76c896bac7c2a009aaaeaa5f1983d872f5a2860ad17f357127f0b1aa8605d"
+            "sha256": "7a2ddd81ed5217a1fe449d0ffe9681652026ffffcfe67d047f41344d5417e1d6"
         },
         {
             "path": "ui/languages/en/strings.xml",
-            "sha256": "06917705f08a5bd5c91336799e66818d9e6898cd82b327732d24b83b8e2f6ee5"
+            "sha256": "d50f5e84ef828d7809c24be7bd6812ed81b52796503cb821d03bf9e7540948f8"
         },
         {
             "path": "ui/languages/id/strings.xml",
-            "sha256": "709c6b4bd6165d42bc4c3570db404a69cd723c4ceff882ce984ff4faef469cb8"
+            "sha256": "ff3ab96362d7432e9f1b834267f5f38049acf5526619ec8879d75fac34f7f5ba"
         },
         {
             "path": "ui/languages/ja/strings.xml",
-            "sha256": "8b6947362b2db693259a97efe53015e54e55806574ed127f7a9c6f2a9faa131c"
+            "sha256": "261f601ebf09955096893f99d8882f48962cda251a9ef1e8d81e519b0aa00e45"
         },
         {
             "path": "ui/meeting-embed.js",

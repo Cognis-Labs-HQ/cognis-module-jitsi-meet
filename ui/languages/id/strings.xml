@@ -44,6 +44,7 @@
     <string name="module.jitsi.meet.chat.pending">Menunggu rapat dimulai.</string>
     <string name="module.jitsi.meet.chat.ready">Ruang chat siap.</string>
     <string name="module.jitsi.meet.chat.unavailable">Chat rapat sedang tidak tersedia.</string>
+    <string name="module.jitsi.meet.chat.guest">Tamu</string>
     <string name="module.jitsi.meet.chat.empty">Belum ada pesan.</string>
     <string name="module.jitsi.meet.chat.placeholder">Tulis pesan ke chat rapat</string>
     <string name="module.jitsi.meet.chat.send.failed">Gagal mengirim pesan chat.</string>

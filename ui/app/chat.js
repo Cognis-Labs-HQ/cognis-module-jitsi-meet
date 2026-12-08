@@ -111,7 +111,9 @@ export function createChatHandlers({
                 const sender =
                     String(message?.senderDisplayName ?? "").trim() ||
                     String(message?.senderHandle ?? "").trim() ||
-                    String(message?.senderId ?? "").trim() ||
+                    (String(message?.senderId ?? "").startsWith("share:")
+                        ? i18n.t("module.jitsi.meet.chat.guest")
+                        : String(message?.senderId ?? "").trim()) ||
                     i18n.t("ui.reuse.unknown");
                 const createdAt = String(message?.createdAt ?? "").trim();
                 const safeTime = formatTime(createdAt, "");

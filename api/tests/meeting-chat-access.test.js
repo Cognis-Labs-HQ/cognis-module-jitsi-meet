@@ -2,6 +2,49 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { registerMeetingChatAccess } from "../reuse/meeting-chat-access.js";
 
+test("the meeting owner resolves generated guest names only for its bound room", async () => {
+    let resolve;
+    registerMeetingChatAccess({
+        ctx: {
+            flow: {
+                exists: (id) => id === "social:messages:resolveExternalAuthors",
+                extend(_flow, stage, _details, handler) {
+                    assert.equal(stage, "resolve");
+                    resolve = handler;
+                },
+            },
+            getCapability(id) {
+                assert.equal(id, "share:getGuestProfileForSubject");
+                return async (subject) =>
+                    subject === "fixture-guest"
+                        ? { displayName: "Guest #123456", avatarKey: null }
+                        : null;
+            },
+        },
+        store: {
+            async getMeetingById() {
+                return { chatRoomId: "room" };
+            },
+        },
+    });
+    const input = {
+        roomId: "room",
+        source: { sourceType: "meeting", sourceId: "meeting" },
+        subjects: ["fixture-guest", "other"],
+    };
+    assert.deepEqual(await resolve({ input }), [
+        {
+            subject: "fixture-guest",
+            displayName: "Guest #123456",
+            avatarKey: null,
+        },
+    ]);
+    assert.equal(
+        await resolve({ input: { ...input, roomId: "different" } }),
+        null,
+    );
+});
+
 test("external chat authorization matches the meeting, its room, and the requested operation", async () => {
     let authorize;
     let grants = new Set(["chat:read"]);
@@ -37,7 +80,11 @@ test("external chat authorization matches the meeting, its room, and the request
         }) {
             assert.equal(supplied, claims);
             assert.equal(meetingId, "meeting");
-            return { isGuest: true, allowed: grants.has(requiredCapability) };
+            return {
+                isGuest: true,
+                allowed: grants.has(requiredCapability),
+                displayName: "Guest #123456",
+            };
         },
     });
     const check = (overrides = {}) =>
@@ -50,7 +97,11 @@ test("external chat authorization matches the meeting, its room, and the request
                 ...overrides,
             },
         });
-    assert.deepEqual(await check(), { subject: "visitor", ...source });
+    assert.deepEqual(await check(), {
+        subject: "visitor",
+        ...source,
+        displayName: "Guest #123456",
+    });
     assert.equal(await check({ operation: "write" }), null);
     assert.equal(await check({ request: {} }), null);
     assert.equal(await check({ roomId: "different" }), null);
@@ -63,5 +114,6 @@ test("external chat authorization matches the meeting, its room, and the request
     assert.deepEqual(await check({ operation: "write" }), {
         subject: "visitor",
         ...source,
+        displayName: "Guest #123456",
     });
 });

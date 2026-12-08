@@ -44,6 +44,7 @@
     <string name="module.jitsi.meet.chat.pending">ミーティングの開始を待っています。</string>
     <string name="module.jitsi.meet.chat.ready">チャットルームの準備ができました。</string>
     <string name="module.jitsi.meet.chat.unavailable">ミーティング チャットは現在利用できません。</string>
+    <string name="module.jitsi.meet.chat.guest">ゲスト</string>
     <string name="module.jitsi.meet.chat.empty">まだメッセージはありません。</string>
     <string name="module.jitsi.meet.chat.placeholder">ミーティング チャットにメッセージを書く</string>
     <string name="module.jitsi.meet.chat.send.failed">チャットメッセージの送信に失敗しました。</string>

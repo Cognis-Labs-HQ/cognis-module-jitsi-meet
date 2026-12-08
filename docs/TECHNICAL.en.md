@@ -165,6 +165,8 @@ The authenticated account retains its existing whitespace normalization and Prof
 
 The provider checks current presence for shared sessions and reports closure when only guests remain. Cognis Share owns the sign-in and registration prompt.
 
+Meeting chat uses the guest name generated for the authorized share session. New messages retain that name after the temporary profile expires.
+
 ## Security
 
 Resource routes obtain verified guest claims through `share:getGuestClaims`, then check permissions for the exact target and requested action. Account and management routes require an account session. The host must provide the Share guest-admission contract. Shared meetings load resources and Whiteboard availability for the authorized meeting. Requests carry guest credentials in request context.
