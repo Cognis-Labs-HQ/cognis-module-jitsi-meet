@@ -254,12 +254,3 @@ export function createChatParticipantAvatarButton({
     });
     return participantButton;
 }
-
-export async function fetchParticipants(query) {
-    const response = await apiFetch(
-        `/api/v1/modules/jitsi-meet/participants?q=${encodeURIComponent(query)}`,
-    );
-    if (!response.ok) return [];
-    const payload = await response.json().catch(() => ({ data: [] }));
-    return Array.isArray(payload?.data) ? payload.data : [];
-}

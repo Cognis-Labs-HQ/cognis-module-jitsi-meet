@@ -2,7 +2,7 @@
     "id": "jitsi-meet",
     "uuid": "f055f2e5-227a-5fb4-b934-5397ec32cf2d",
     "name": "module.jitsi.meet.name",
-    "version": "1.6.28",
+    "version": "1.6.29",
     "class": "extension",
     "coreApiVersion": "v1",
     "capabilities": [
@@ -347,7 +347,7 @@
         },
         {
             "path": "api/routes/participant/index.js",
-            "sha256": "555e3b4aa9166af9a183b56d2fc39c5372f88f69d509091e5a066913ace3337c"
+            "sha256": "9c38d6f35a74217bb982554a470e671c59a8354ed912450019bd820b2798262d"
         },
         {
             "path": "api/routes/persisted-meeting/index.js",
@@ -427,7 +427,7 @@
         },
         {
             "path": "api/tests/index.test.js",
-            "sha256": "b49727e303c5dff7e4b113d30224f9afcc0104f5d2a2f56bd09826fcff2ccde7"
+            "sha256": "6d91e654ac79aa01213fca65376e064682abd71e3ae23bda4c2991d5a58125ef"
         },
         {
             "path": "api/tests/manifest-targets.test.js",
@@ -467,7 +467,7 @@
         },
         {
             "path": "api/tests/participant-routes.test.js",
-            "sha256": "625eea9646d973de824f070a4f50cfa3e550431063cc584d3b13950acfd23a6e"
+            "sha256": "dbc1f59f0a2f84631beb2662af22b333876f0f26c90c9e24367cd2e107c83197"
         },
         {
             "path": "api/tests/persisted-meeting-routes.test.js",
@@ -579,19 +579,19 @@
         },
         {
             "path": "docs/TECHNICAL.de.md",
-            "sha256": "3c6b0fdfba3f0e4d83ac5b9e0f5be0a4f4671b150aa2c9fd28eecf2e5d976f29"
+            "sha256": "0bee2cfe25ed4a70aef1de1af83c9b930f0a93e9b49736a27bbc584ff6283e95"
         },
         {
             "path": "docs/TECHNICAL.en.md",
-            "sha256": "ed3b1921a7f21659271499c11a95fc4132d3ec5a87785a2edd44e3c4a9d06c66"
+            "sha256": "c77f8985f20f5613035d2597a7641c49900199f9c93b477110e0536b2d856579"
         },
         {
             "path": "docs/TECHNICAL.id.md",
-            "sha256": "f32024ee37f047b038588df419841b8a6e5a66c8b7a2401d27d9ef0f94dd419e"
+            "sha256": "01901e33e2c5bb8e5de3468c8623c7fc94a90289ca35178fb09e54f338125045"
         },
         {
             "path": "docs/TECHNICAL.ja.md",
-            "sha256": "b5d88a2fe6fd9e5ffee4e634e786d6123d6374d0bfae066a73181c6bfb96ed8a"
+            "sha256": "4e5fa3642e385af7319f48ad2611a9c5a946864cb076b4a1475eec0f1625efa2"
         },
         {
             "path": "docs/USAGE.de.md",
@@ -611,11 +611,11 @@
         },
         {
             "path": "package-lock.json",
-            "sha256": "12ac0306c1f7c8462b8b54212cbdac1814955ca3f1463d080fb391492782c217"
+            "sha256": "95cf53e126edcfc59a2e561a57d496975c0e651805acecda22cc69f489a97e27"
         },
         {
             "path": "package.json",
-            "sha256": "ff0f0488d82c8bb925935e22e35628168522da4fb7163bd63543bc9659570b28"
+            "sha256": "388dae8999b683a228c29a1046f04ce3454b48c29c40d5fe8b9fa9fa26751e17"
         },
         {
             "path": "routes.json",
@@ -703,7 +703,7 @@
         },
         {
             "path": "ui/app/index.js",
-            "sha256": "bd46f767d9e5801c8f5b78510c0580ea512aae207d8a259fa1a1153b6bd3ac47"
+            "sha256": "eb08240a979a41d25a8fa90780265c882572817af5fe3a9256fcd64ea17f20a8"
         },
         {
             "path": "ui/app/interactive-handlers.js",
@@ -727,7 +727,7 @@
         },
         {
             "path": "ui/app/participants.js",
-            "sha256": "7bf24f03420ce516dea26771b4dead1e27c940069f41fbf74d99126706f91150"
+            "sha256": "3313e16ad76af066dfff723907931e878d6d15b77d3ee32fec27d1cd349ff4c3"
         },
         {
             "path": "ui/app/profile-avatars.js",
@@ -744,6 +744,10 @@
         {
             "path": "ui/app/reuse/meeting-transition.js",
             "sha256": "66c678ee04880e951f819ff006d841fece778d5e9f69b2cece4a51e1e3edb58f"
+        },
+        {
+            "path": "ui/app/reuse/participant-directory.js",
+            "sha256": "36650004d7637053914d17766f9d4f1d7b4f0f073ee30bb88ff3b5308a988c22"
         },
         {
             "path": "ui/app/reuse/polling-lifecycle.js",
@@ -767,7 +771,7 @@
         },
         {
             "path": "ui/jitsi-helpers.js",
-            "sha256": "babef83e416aab849d486f26aa735e72d5fcae182d02cecc5091329648ef9f11"
+            "sha256": "bdf6fbaaf1e6590dde9416836b4dcc6b61bc817bb93710039c995ad536392666"
         },
         {
             "path": "ui/languages/de/strings.xml",
@@ -875,7 +879,7 @@
         },
         {
             "path": "ui/tests/empty-participants.test.js",
-            "sha256": "2066dcb0e7c6e1047a9ae6e9dccfed70cbf0d2334d909f073ff6848c237870c0"
+            "sha256": "3fe6745ec38991c3c219ab591f3775a54ad7c809ee66ae6c15e1d0f3f002c5de"
         },
         {
             "path": "ui/tests/fixtures/scoped-provider-host.js",
@@ -903,7 +907,7 @@
         },
         {
             "path": "ui/tests/meeting-runtime-regression.test.js",
-            "sha256": "f53e0562695f84dbcea6b585850d89a30a305b31b02f124e74ac569872fa8433"
+            "sha256": "01b5b308a17b4d957c9401e8df65248742ed21cba3523f5cb5251459057064e9"
         },
         {
             "path": "ui/tests/page-markup-localization.test.js",
@@ -947,7 +951,7 @@
         },
         {
             "path": "ui/tests/tutorials.test.js",
-            "sha256": "9ec9a8d6fbf32011c65e89847ebae9f385de51631323d902f0c84b2f42efb63e"
+            "sha256": "22ff16be9965c06d74d0933ae4ea47ceee224f427f3ee5c116344d3aef24a96f"
         },
         {
             "path": "ui/tests/whiteboard-control.test.js",
@@ -975,11 +979,11 @@
         },
         {
             "path": "ui/tutorials/plays.js",
-            "sha256": "5fed5b84649e887b31898cb6283b75f37c8e7a5a534baab2feca0b55d4cc0eb8"
+            "sha256": "16fdba21fd3b40428693595c394e0331126fa5112142244fee6de0b91d74cf18"
         },
         {
             "path": "ui/tutorials/provider.js",
-            "sha256": "2263c69637d0b019b3d6b19c8b583d8486de312bb90fc538e9c85ee3b8e74f43"
+            "sha256": "5278518beda893963fcefd1c8b1797861bc2e1e64bb3b1997fcdd8556cc27741"
         },
         {
             "path": "ui/voip-provider.js",

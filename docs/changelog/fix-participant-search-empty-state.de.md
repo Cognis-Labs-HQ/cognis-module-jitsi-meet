@@ -4,7 +4,7 @@
 
 ## Suche bei verfügbaren Teilnehmern anzeigen
 
-Die Suchschaltfläche erscheint nur, wenn Teilnehmer zur Auswahl stehen. Eigenständige Besprechungen bleiben bei leerer Liste möglich.
+Die Suchschaltfläche erscheint nur, wenn Teilnehmer zur Auswahl stehen. Eigenständige Besprechungen bleiben bei leerer Liste möglich. Die Suche berücksichtigt alle auswählbaren Teilnehmer und bleibt verfügbar, wenn die Vorschau ausgeschöpft ist. Die Vorbereitungsanleitung zeigt die Suche nur bei sichtbarer Schaltfläche.
 
 ## Commits
 

@@ -4,7 +4,7 @@
 
 ## Tampilkan Pencarian Saat Tersedia
 
-Tombol pencarian hanya muncul saat ada peserta yang dapat dipilih. Rapat mandiri tetap dapat dimulai ketika daftar kosong.
+Tombol pencarian hanya muncul saat ada peserta yang dapat dipilih. Rapat mandiri tetap dapat dimulai ketika daftar kosong. Pencarian tetap tersedia ketika pratinjau habis selama masih ada peserta yang memenuhi syarat. Panduan persiapan menampilkan langkah pencarian hanya saat tombol terlihat.
 
 ## Komit
 

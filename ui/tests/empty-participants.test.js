@@ -56,10 +56,12 @@ for (const alive of [true, false]) {
                     : controls.get(selector),
         };
         const state = {
+            allParticipants: [],
             availableParticipants: [],
             selectedParticipants: [],
             preflightPassed: false,
         };
+        let directory = [];
         const overlays = [];
         const controller = new AbortController();
         const handlers = createPreflightHandlers({
@@ -67,7 +69,10 @@ for (const alive of [true, false]) {
             state,
             signal: controller.signal,
             i18n: { t: (key) => key },
-            apiFetch: async () => Response.json({ data: { alive } }),
+            apiFetch: async (path) =>
+                Response.json({
+                    data: path.includes("directory=1") ? directory : { alive },
+                }),
             callbacks: {
                 lobbyMessageKey: () =>
                     "module.jitsi.meet.overlay.select.participants",
@@ -98,8 +103,18 @@ for (const alive of [true, false]) {
             "module.jitsi.meet.participants.available.none",
         );
 
-        state.availableParticipants = [{ username: "fixture" }];
-        handlers.renderParticipants();
+        directory = Array.from({ length: 51 }, (_, index) => ({
+            handle: `person-${String(index).padStart(2, "0")}`,
+        }));
+        await handlers.refreshAvailableParticipants();
+        assert.equal(
+            pool.children.length,
+            51,
+            "The preview is capped at 50 people plus the finder",
+        );
+        state.selectedParticipants = state.availableParticipants.slice(0, 50);
+        state.availableParticipants = state.availableParticipants.slice(50);
+        handlers.renderParticipants({ updateStage: false });
         assert.equal(finder.hidden, false);
         assert.equal(finder.disabled, false);
         assert.deepEqual(

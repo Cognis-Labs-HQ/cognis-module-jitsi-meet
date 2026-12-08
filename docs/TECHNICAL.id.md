@@ -147,7 +147,7 @@ Langkah chat rapat dihilangkan dari alur dan jumlah langkah selama chat tidak te
 
 Panduan persiapan hanya tersedia saat lobi terlihat dan sematan rapat tidak aktif. Tautan langsung ke rapat tidak menawarkan target khusus lobi. Setelah meninggalkan panggilan, panduan lobi tersedia kembali. Panduan panggilan memakai akar rute modul sebagai batas bersama dan memeriksa visibilitas rapat secara terpisah, sehingga bingkai, aksi berbagi, dan obrolan opsional tetap terjangkau. Obrolan yang dinonaktifkan atau disembunyikan dikeluarkan dari alur dan jumlah langkah.
 
-Direktori peserta kosong tidak boleh menghalangi rapat mandiri. Tombol pencarian tetap terpasang dalam keadaan tersembunyi saat tidak ada peserta yang dapat dipilih, sehingga tombol Mulai dapat diperbarui setelah pemeriksaan awal. Pemeriksaan berhasil mengizinkan pembuatan tanpa peserta terpilih; pemeriksaan gagal tetap mencegah mulai. Panduan persiapan menjelaskan Mulai tanpa peserta dan membagikan tautan setelah bergabung.
+Direktori peserta kosong tidak boleh menghalangi rapat mandiri. Lobi memuat seluruh daftar peserta yang dapat dipilih dan menampilkan hingga 50 avatar. Pencarian mengembalikan hingga 50 hasil setelah mengecualikan pemohon dan peserta yang sudah dipesan. Tombol pencarian tetap terpasang dan disembunyikan jika semua peserta yang memenuhi syarat sudah dipilih. Panduan persiapan menampilkan langkah pencarian hanya saat tombol terlihat. Pemeriksaan berhasil mengizinkan pembuatan tanpa peserta terpilih; pemeriksaan gagal tetap mencegah mulai. Panduan persiapan menjelaskan Mulai tanpa peserta dan membagikan tautan setelah bergabung.
 
 ### Pemulihan referensi rapat dan kanvas yang dihapus
 

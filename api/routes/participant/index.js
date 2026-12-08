@@ -1,5 +1,7 @@
 import { resolveRequesterUsername } from "../../reuse/requester.js";
 
+const SEARCH_RESULT_LIMIT = 50;
+
 export function registerMeetingParticipantRoutes({
     router,
     requireAuth,
@@ -47,7 +49,7 @@ export function registerMeetingParticipantRoutes({
             return;
         }
         const query = (requestUrl.searchParams.get("q") ?? "").trim();
-        await store.ensureSchema();
+        const fullDirectory = requestUrl.searchParams.get("directory") === "1";
         let authorizedMeetingId = "";
         if (meetingId) {
             const meeting = await store.getMeetingById(meetingId);
@@ -75,22 +77,33 @@ export function registerMeetingParticipantRoutes({
             await store.listReservedParticipantUsernames(authorizedMeetingId),
         );
         const includeHidden = hasMinRole(claims.role, "admin");
-        const candidates = await profileStore.searchProfiles(query, 50, {
-            includeHidden,
-            requesterAccountId: claims.sub,
-            followingAccountId: claims.sub,
-        });
-        const results = candidates
-            .filter((profile) => profile.accountId !== claims.sub)
-            .filter(
-                (profile) =>
-                    !reservedUsernames.has(normalizeHandleKey(profile.handle)),
-            )
-            .map((profile) => ({
+        // Bounded searches need room for every excluded handle and the requester.
+        const candidateLimit = fullDirectory
+            ? undefined
+            : SEARCH_RESULT_LIMIT + reservedUsernames.size + 1;
+        const candidates = await profileStore.searchProfiles(
+            query,
+            candidateLimit,
+            {
+                includeHidden,
+                requesterAccountId: claims.sub,
+                followingAccountId: claims.sub,
+            },
+        );
+        const eligible = candidates.filter(
+            (profile) =>
+                profile.accountId !== claims.sub &&
+                !reservedUsernames.has(normalizeHandleKey(profile.handle)),
+        );
+        const results = fullDirectory
+            ? eligible
+            : eligible.slice(0, SEARCH_RESULT_LIMIT);
+        sendJson(res, 200, {
+            data: results.map((profile) => ({
                 handle: profile.handle,
                 displayName: profile.displayName ?? profile.handle,
                 avatarKey: profile.avatarKey ?? null,
-            }));
-        sendJson(res, 200, { data: results });
+            })),
+        });
     });
 }

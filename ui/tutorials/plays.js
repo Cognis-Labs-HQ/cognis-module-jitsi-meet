@@ -52,6 +52,7 @@ export const definition = {
                 action: "retry",
             },
             target: "participants",
+            when: ({ targetAvailable }) => targetAvailable,
         },
         {
             highlightNext: true,

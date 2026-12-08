@@ -4,7 +4,7 @@
 
 ## Show Search When Available
 
-The participant search button appears only when the Available Participants list contains someone eligible. The empty state still permits standalone meetings.
+The participant search button appears only when the Available Participants list contains someone eligible. The empty state still permits standalone meetings. Search availability uses the full eligible directory, so the finder stays available when the preview is exhausted. The preparation tutorial offers search only while the finder is visible.
 
 ## Commits
 
