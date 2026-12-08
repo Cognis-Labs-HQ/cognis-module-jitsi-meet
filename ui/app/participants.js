@@ -127,7 +127,8 @@ export function createPreflightHandlers({
             return;
         }
 
-        if (state.availableParticipants.length === 0) {
+        findButton.hidden = state.availableParticipants.length === 0;
+        if (findButton.hidden) {
             const emptyMessage = document.createElement("p");
             emptyMessage.className =
                 "jitsi-active-meetings-empty jitsi-participants-empty";
@@ -177,9 +178,7 @@ export function createPreflightHandlers({
                 participantSelectionLocked,
             );
         }
-        if (findButton instanceof HTMLButtonElement) {
-            findButton.disabled = utils.isMeetingActive();
-        }
+        findButton.disabled = utils.isMeetingActive();
 
         const participantCount = state.selectedParticipants.length;
         if (updateStage && !utils.isMeetingActive() && !state.meeting?.id) {

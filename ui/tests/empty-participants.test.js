@@ -13,7 +13,7 @@ globalThis[Symbol.for("cognis.uiCtx")] = {
             if (id === "ui:reuse")
                 return { importModule: async (path) => resources[path] };
             if (id === "ui:profileAvatarRenderer")
-                return { hydrate: async () => {} };
+                return { buildMarkup: () => "", hydrate: async () => {} };
             if (id === "ui:log") return () => {};
         },
     },
@@ -22,6 +22,10 @@ class Element {
     children = [];
     disabled = false;
     classList = { toggle() {} };
+    setAttribute() {}
+    appendChild(child) {
+        this.children.push(child);
+    }
     replaceChildren(...children) {
         this.children = children;
     }
@@ -88,8 +92,25 @@ for (const alive of [true, false]) {
         );
         handlers.renderParticipants();
         assert.equal(overlays.at(-1).canStart, alive);
+        assert.equal(finder.hidden, true);
+        assert.equal(
+            pool.children[1].textContent,
+            "module.jitsi.meet.participants.available.none",
+        );
+
+        state.availableParticipants = [{ username: "fixture" }];
+        handlers.renderParticipants();
+        assert.equal(finder.hidden, false);
         assert.equal(finder.disabled, false);
-        assert.equal(pool.children.length, 2);
+        assert.deepEqual(
+            pool.children.map((child) => child.className),
+            [undefined, "jitsi-participant-avatar"],
+        );
+
+        state.availableParticipants = [];
+        handlers.renderParticipants();
+        assert.equal(finder.hidden, true);
+        assert.equal(overlays.at(-1).canStart, alive);
         controller.abort();
     });
 }
