@@ -10,6 +10,10 @@ Tombol pencarian hanya muncul saat ada peserta yang dapat dipilih. Rapat mandiri
 
 Tamu melihat persyaratan yang perlu dipenuhi sebelum diminta memasukkan sandi tautan. Setelah diizinkan masuk, sandi rapat dan kunci chat dimuat otomatis untuk ruang yang diotorisasi.
 
+## Gunakan Sumber Daya Profil Rapat yang Sudah Dimuat
+
+Profil tamu menggunakan namespace avatar yang sudah dimuat untuk rapat yang diotorisasi dan tidak meminta ulang sumber daya UI rapat.
+
 ## Komit
 
 - [652f993](https://github.com/Cognis-Labs-HQ/cognis-module-jitsi-meet/commit/652f993b0a4028c55ebf7a38710bcf48dfb84dc4)

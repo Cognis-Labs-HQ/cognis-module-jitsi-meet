@@ -167,6 +167,8 @@ Resource routes obtain verified guest claims through `share:getGuestClaims`, the
 
 When Share grants guest access, meeting details and join responses supply the room password to the Jitsi embed. The module authorizes the bound meeting chat through `social:messages:authorizeExternalRoom`. The chat client retrieves the key with the guest credential and keeps it in memory. Calls attached to an existing conversation do not expose that conversation’s key.
 
+The guest profile reuses the avatar namespace loaded for the authorized meeting and issues no second request for meeting UI resources.
+
 Meeting operations retain authenticated account and stored participant checks. Shared meetings retain their token/password requirements; a browser control never grants meeting authority. Configuration and administrative recovery retain administrator guards. Logs omit room passwords, authentication tokens and private chat payloads.
 
 ## Reference

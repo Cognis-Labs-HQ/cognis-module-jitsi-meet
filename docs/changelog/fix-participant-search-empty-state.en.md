@@ -10,6 +10,10 @@ The participant search button appears only when the Available Participants list 
 
 Guests see any required checks before a link-password prompt. Once admitted, the meeting password and chat key are loaded automatically for the authorized room.
 
+## Use the Meeting’s Loaded Profile Resources
+
+The guest profile reuses the avatar namespace loaded for the authorized meeting and issues no second request for meeting UI resources.
+
 ## Commits
 
 - [652f993](https://github.com/Cognis-Labs-HQ/cognis-module-jitsi-meet/commit/652f993b0a4028c55ebf7a38710bcf48dfb84dc4)

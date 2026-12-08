@@ -129,8 +129,11 @@ export function resolveMeetingChatRoomId(meeting) {
     return match ? normalizeChatRoomId(decodeURIComponent(match[1])) : "";
 }
 
-export async function fetchCurrentProfile({ shareAccessToken = "" } = {}) {
-    if (shareAccessToken) return fetchShareGuestProfile();
+export async function fetchCurrentProfile({
+    shareAccessToken = "",
+    profileFileNamespace = null,
+} = {}) {
+    if (shareAccessToken) return fetchShareGuestProfile(profileFileNamespace);
     const response = await profileClient().getCurrentProfile();
     if (!response.ok) return null;
     const payload = await response.json().catch(() => ({ data: null }));
@@ -143,11 +146,7 @@ export async function fetchCurrentProfile({ shareAccessToken = "" } = {}) {
     const email = typeof profile.email === "string" ? profile.email.trim() : "";
     const avatarKey =
         typeof profile.avatarKey === "string" ? profile.avatarKey.trim() : "";
-    const messageUiResources = await loadMessageUiResources();
-    const avatarUrl = buildFileUrl(
-        messageUiResources.profileFileNamespace,
-        avatarKey,
-    );
+    const avatarUrl = buildFileUrl(profileFileNamespace, avatarKey);
     return {
         handle,
         displayName: displayName || handle || "Cognis User",
@@ -163,15 +162,15 @@ export async function fetchCurrentProfile({ shareAccessToken = "" } = {}) {
  * guest. Returns null when the Share gateway has no guest profile; limited
  * share mounts keep that null identity instead of querying account profiles.
  */
-async function fetchShareGuestProfile() {
+async function fetchShareGuestProfile(profileFileNamespace) {
     let response;
     try {
         response = await shareClient().getGuestProfile();
     } catch (error) {
-        void logUi("error", "Share guest profile loading failed.", {
+        void logUi("error", "jitsi_share_guest_profile_load_failed", {
             component: "module:jitsi-meet",
             operation: "load_share_guest_profile",
-            error: error instanceof Error ? error.message : String(error),
+            errorName: error?.name,
         });
         return null;
     }
@@ -182,11 +181,7 @@ async function fetchShareGuestProfile() {
     const displayName = String(profile.displayName ?? "Guest").trim();
     const avatarKey =
         typeof profile.avatarKey === "string" ? profile.avatarKey.trim() : "";
-    const messageUiResources = await loadMessageUiResources();
-    const avatarUrl = buildFileUrl(
-        messageUiResources.profileFileNamespace,
-        avatarKey,
-    );
+    const avatarUrl = buildFileUrl(profileFileNamespace, avatarKey);
     return {
         handle: "",
         displayName: displayName || "Guest",

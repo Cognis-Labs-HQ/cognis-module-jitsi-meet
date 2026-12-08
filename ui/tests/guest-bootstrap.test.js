@@ -18,14 +18,29 @@ globalThis[Symbol.for("cognis.uiCtx")] = {
             if (id === "ui:profileAvatarRenderer")
                 return { hydrate: async () => {} };
             if (id === "ui:log") return () => {};
+            if (id === "share:uiClient")
+                return {
+                    getGuestProfile: async () =>
+                        Response.json({
+                            data: { displayName: "Fixture Guest" },
+                        }),
+                };
         },
     },
 };
 globalThis.window = new EventTarget();
-const { loadMessageUiResources } = await import("../jitsi-helpers.js");
+const { fetchCurrentProfile, loadMessageUiResources } =
+    await import("../jitsi-helpers.js");
 const { resolveWhiteboardServerContract } =
     await import("../whiteboard-provider.js");
 const { createPreflightHandlers } = await import("../app/participants.js");
+
+test("guest profile uses the mounted meeting's UI resources without another lookup", async () => {
+    apiFetch = () => assert.fail("Guest profile must not fetch room metadata");
+    const profile = await fetchCurrentProfile({ shareAccessToken: "fixture" });
+    assert.equal(profile.displayName, "Fixture Guest");
+    assert.equal(profile.avatarUrl, "");
+});
 
 test("guest bootstrap and Whiteboard discovery use their registered target-authorized routes", async () => {
     const runtime = createRuntime();

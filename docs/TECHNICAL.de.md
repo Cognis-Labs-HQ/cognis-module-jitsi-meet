@@ -167,6 +167,8 @@ Ressourcenrouten lesen verifizierte Gastansprüche über `share:getGuestClaims` 
 
 Nach der Gastfreigabe durch Share liefern die Meetingdetails und die Beitrittsantwort das Raumpasswort an die Jitsi-Einbettung. Das Modul autorisiert den gebundenen Meetingchat über `social:messages:authorizeExternalRoom`. Der Client ruft den Schlüssel mit dem Gastnachweis ab und hält ihn im Arbeitsspeicher. Bei Anrufen aus einer bestehenden Unterhaltung wird deren Schlüssel nicht ausgegeben.
 
+Das Gastprofil nutzt den bereits für das autorisierte Meeting geladenen Avatar-Namensraum und fragt die UI-Ressourcen des Meetings nicht erneut ab.
+
 Konferenzaktionen bewahren authentifizierte Konto- und gespeicherte Teilnehmerprüfungen. Geteilte Konferenzen behalten Token- und Passwortregeln; eine Browserschaltfläche erteilt keine Zugriffsrechte. Konfiguration und Wiederherstellung behalten Administratorprüfungen. Raumkennwörter, Tokens und private Chatdaten gehören nicht in Protokolle.
 
 ## Referenz

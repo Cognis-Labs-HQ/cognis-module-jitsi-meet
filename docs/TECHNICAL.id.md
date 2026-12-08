@@ -171,6 +171,8 @@ Rute sumber daya memperoleh klaim tamu terverifikasi melalui `share:getGuestClai
 
 Setelah Share memberi akses tamu, respons detail dan gabung rapat memasok sandi ruang ke sematan Jitsi. Modul mengotorisasi chat rapat yang terikat melalui `social:messages:authorizeExternalRoom`. Klien mengambil kunci dengan kredensial tamu dan menyimpannya di memori. Panggilan yang terkait dengan percakapan yang ada tidak mengungkap kunci percakapan itu.
 
+Profil tamu menggunakan namespace avatar yang sudah dimuat untuk rapat yang diotorisasi dan tidak meminta ulang sumber daya UI rapat.
+
 Operasi rapat mempertahankan pemeriksaan akun terautentikasi dan peserta tersimpan. Rapat berbagi tetap mengikuti token serta kata sandi; kontrol peramban tidak memberi otoritas. Konfigurasi dan pemulihan administratif tetap dilindungi administrator. Log tidak memuat kata sandi ruang, token, atau obrolan pribadi.
 
 ## Referensi

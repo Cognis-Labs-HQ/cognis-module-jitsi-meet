@@ -406,6 +406,7 @@ export async function mount(
             : loadParticipantDirectory(apiFetch, { signal }),
         fetchCurrentProfile({
             shareAccessToken: state.shareAccessToken,
+            profileFileNamespace: messageUiResources.profileFileNamespace,
         }),
     ]);
     if (signal?.aborted) return;

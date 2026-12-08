@@ -10,6 +10,10 @@ Die Suchschaltfläche erscheint nur, wenn Teilnehmer zur Auswahl stehen. Eigenst
 
 Gäste sehen offene Anforderungen vor der Abfrage des Linkpassworts. Nach der Freigabe werden das Raumpasswort und der Chatschlüssel für den autorisierten Raum automatisch geladen.
 
+## Geladene Profilressourcen des Meetings verwenden
+
+Das Gastprofil nutzt den bereits für das autorisierte Meeting geladenen Avatar-Namensraum und fragt die UI-Ressourcen des Meetings nicht erneut ab.
+
 ## Commits
 
 - [652f993](https://github.com/Cognis-Labs-HQ/cognis-module-jitsi-meet/commit/652f993b0a4028c55ebf7a38710bcf48dfb84dc4)
