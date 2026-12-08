@@ -169,6 +169,8 @@ Akun yang telah dikonfirmasi tetap memakai penghapusan spasi di tepi dan resolus
 
 Rute sumber daya memperoleh klaim tamu terverifikasi melalui `share:getGuestClaims`, lalu memeriksa izin untuk target dan tindakan yang diminta. Rute akun dan administrasi memerlukan sesi akun. Host harus menyediakan kontrak penerimaan tamu Share. Rapat bersama memuat sumber daya dan ketersediaan papan tulis untuk rapat yang disahkan. Permintaan membawa kredensial tamu dalam konteks permintaan.
 
+Setelah Share memberi akses tamu, respons detail dan gabung rapat memasok sandi ruang ke sematan Jitsi. Modul mengotorisasi chat rapat yang terikat melalui `social:messages:authorizeExternalRoom`. Klien mengambil kunci dengan kredensial tamu dan menyimpannya di memori. Panggilan yang terkait dengan percakapan yang ada tidak mengungkap kunci percakapan itu.
+
 Operasi rapat mempertahankan pemeriksaan akun terautentikasi dan peserta tersimpan. Rapat berbagi tetap mengikuti token serta kata sandi; kontrol peramban tidak memberi otoritas. Konfigurasi dan pemulihan administratif tetap dilindungi administrator. Log tidak memuat kata sandi ruang, token, atau obrolan pribadi.
 
 ## Referensi

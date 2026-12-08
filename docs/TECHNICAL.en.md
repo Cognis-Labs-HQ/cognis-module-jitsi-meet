@@ -165,6 +165,8 @@ The authenticated account retains its existing whitespace normalization and Prof
 
 Resource routes obtain verified guest claims through `share:getGuestClaims`, then check permissions for the exact target and requested action. Account and management routes require an account session. The host must provide the Share guest-admission contract. Shared meetings load resources and Whiteboard availability for the authorized meeting. Requests carry guest credentials in request context.
 
+When Share grants guest access, meeting details and join responses supply the room password to the Jitsi embed. The module authorizes the bound meeting chat through `social:messages:authorizeExternalRoom`. The chat client retrieves the key with the guest credential and keeps it in memory. Calls attached to an existing conversation do not expose that conversation’s key.
+
 Meeting operations retain authenticated account and stored participant checks. Shared meetings retain their token/password requirements; a browser control never grants meeting authority. Configuration and administrative recovery retain administrator guards. Logs omit room passwords, authentication tokens and private chat payloads.
 
 ## Reference

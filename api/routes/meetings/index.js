@@ -500,7 +500,9 @@ export function registerMeetingRoutes({
                         : null,
                 includeChatRoom: includeChat,
                 requiresReclaim: false,
+                meetingPassword: meeting.meetingPassword,
             });
+            res.setHeader("cache-control", "no-store");
             sendJson(res, 200, {
                 data: {
                     ...payload,

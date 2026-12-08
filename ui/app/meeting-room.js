@@ -99,9 +99,9 @@ export function createEmbedHandlers({
         const createKeyringScope = uiCtx.capabilities.get(
             "keyring:forComponent",
         );
-        const meetingKeyring = createKeyringScope?.(
-            i18n.t("ui.reuse.meetings"),
-        );
+        const meetingKeyring = state.shareAccessToken
+            ? null
+            : createKeyringScope?.(i18n.t("ui.reuse.meetings"));
         const meetingKeyringId = `meeting:${state.meeting.id}:password`;
         const meetingProcess = i18n
             .t("module.jitsi.meet.keyring.request.process")
@@ -112,19 +112,22 @@ export function createEmbedHandlers({
         const suppliedMeetingPassword = String(
             state.meeting.meetingPassword ?? "",
         ).trim();
-        let meetingPassword = String(
-            (await meetingKeyring?.resolve(meetingKeyringId, {
-                fallback: () => suppliedMeetingPassword || null,
-                request: {
-                    action: i18n.t("ui.reuse.join"),
-                    process: meetingProcess,
-                },
-                metadata: {
-                    label:
-                        state.meeting.meetingName || i18n.t("ui.reuse.meeting"),
-                },
-            })) || suppliedMeetingPassword,
-        ).trim();
+        let meetingPassword = state.shareAccessToken
+            ? suppliedMeetingPassword
+            : String(
+                  (await meetingKeyring?.resolve(meetingKeyringId, {
+                      fallback: () => suppliedMeetingPassword || null,
+                      request: {
+                          action: i18n.t("ui.reuse.join"),
+                          process: meetingProcess,
+                      },
+                      metadata: {
+                          label:
+                              state.meeting.meetingName ||
+                              i18n.t("ui.reuse.meeting"),
+                      },
+                  })) || suppliedMeetingPassword,
+              ).trim();
         if (!isCurrent()) return;
         if (
             meetingKeyring &&
@@ -405,6 +408,21 @@ export function createEmbedHandlers({
         });
         apiInstance.addEventListener("passwordRequired", async () => {
             utils.deferAloneParticipantPrompt();
+            if (
+                state.shareAccessToken &&
+                (submittedStoredPassword || !meetingPassword)
+            ) {
+                void logUi("error", "jitsi_guest_meeting_password_rejected", {
+                    component: "module:jitsi-meet",
+                    operation: "submitGuestMeetingPassword",
+                    meetingId,
+                    credentialSupplied: Boolean(meetingPassword),
+                });
+                showToast(i18n.t("module.jitsi.meet.overlay.join.failed"), {
+                    variant: "error",
+                });
+                return;
+            }
             if (submittedStoredPassword) {
                 const replacement = await meetingKeyring.resolve(
                     meetingKeyringId,

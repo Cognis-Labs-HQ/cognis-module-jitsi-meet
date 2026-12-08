@@ -165,6 +165,8 @@ Für das bestätigte Konto bleiben das Entfernen umgebender Leerzeichen und die 
 
 Ressourcenrouten lesen verifizierte Gastansprüche über `share:getGuestClaims` und prüfen anschließend die Berechtigungen für das konkrete Ziel und die angeforderte Aktion. Konten- und Verwaltungsrouten erfordern eine Kontositzung. Der Host muss den Share-Vertrag für den Gastzugang bereitstellen. Freigegebene Meetings laden Ressourcen und die Whiteboard-Verfügbarkeit nur für das autorisierte Meeting. Die Zugangsdaten werden im Anfragekontext übertragen.
 
+Nach der Gastfreigabe durch Share liefern die Meetingdetails und die Beitrittsantwort das Raumpasswort an die Jitsi-Einbettung. Das Modul autorisiert den gebundenen Meetingchat über `social:messages:authorizeExternalRoom`. Der Client ruft den Schlüssel mit dem Gastnachweis ab und hält ihn im Arbeitsspeicher. Bei Anrufen aus einer bestehenden Unterhaltung wird deren Schlüssel nicht ausgegeben.
+
 Konferenzaktionen bewahren authentifizierte Konto- und gespeicherte Teilnehmerprüfungen. Geteilte Konferenzen behalten Token- und Passwortregeln; eine Browserschaltfläche erteilt keine Zugriffsrechte. Konfiguration und Wiederherstellung behalten Administratorprüfungen. Raumkennwörter, Tokens und private Chatdaten gehören nicht in Protokolle.
 
 ## Referenz

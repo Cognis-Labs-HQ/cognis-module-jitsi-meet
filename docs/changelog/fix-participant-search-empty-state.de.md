@@ -6,6 +6,10 @@
 
 Die Suchschaltfläche erscheint nur, wenn Teilnehmer zur Auswahl stehen. Eigenständige Besprechungen bleiben bei leerer Liste möglich. Die Suche berücksichtigt alle auswählbaren Teilnehmer und bleibt verfügbar, wenn die Vorschau ausgeschöpft ist. Die Vorbereitungsanleitung zeigt die Suche nur bei sichtbarer Schaltfläche.
 
+## Freigegebene Meetings öffnen
+
+Gäste sehen offene Anforderungen vor der Abfrage des Linkpassworts. Nach der Freigabe werden das Raumpasswort und der Chatschlüssel für den autorisierten Raum automatisch geladen.
+
 ## Commits
 
 - [652f993](https://github.com/Cognis-Labs-HQ/cognis-module-jitsi-meet/commit/652f993b0a4028c55ebf7a38710bcf48dfb84dc4)

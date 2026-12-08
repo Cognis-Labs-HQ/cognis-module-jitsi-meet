@@ -6,6 +6,10 @@
 
 The participant search button appears only when the Available Participants list contains someone eligible. The empty state still permits standalone meetings. Search availability uses the full eligible directory, so the finder stays available when the preview is exhausted. The preparation tutorial offers search only while the finder is visible.
 
+## Open Shared Meetings
+
+Guests see any required checks before a link-password prompt. Once admitted, the meeting password and chat key are loaded automatically for the authorized room.
+
 ## Commits
 
 - [652f993](https://github.com/Cognis-Labs-HQ/cognis-module-jitsi-meet/commit/652f993b0a4028c55ebf7a38710bcf48dfb84dc4)

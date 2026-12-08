@@ -43,7 +43,20 @@ export function createChatHandlers({
         const roomKey = await loadChatRoomKey(roomId, {
             recoverMissing: true,
             accessToken: state.shareAccessToken,
+        }).catch((error) => {
+            if (!state.shareAccessToken) throw error;
+            void logUi("error", "jitsi_guest_chat_key_load_failed", {
+                component: "module:jitsi-meet",
+                operation: "loadGuestChatKey",
+                roomId,
+                errorName: error?.name,
+            });
+            showToast(i18n.t("module.jitsi.meet.chat.unavailable"), {
+                variant: "error",
+            });
+            return null;
         });
+        if (state.chatRoomId !== roomId) return null;
         state.chatRoomKey = roomKey;
         return roomKey;
     }

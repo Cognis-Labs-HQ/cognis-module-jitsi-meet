@@ -6,6 +6,10 @@
 
 Tombol pencarian hanya muncul saat ada peserta yang dapat dipilih. Rapat mandiri tetap dapat dimulai ketika daftar kosong. Pencarian tetap tersedia ketika pratinjau habis selama masih ada peserta yang memenuhi syarat. Panduan persiapan menampilkan langkah pencarian hanya saat tombol terlihat.
 
+## Membuka Rapat yang Dibagikan
+
+Tamu melihat persyaratan yang perlu dipenuhi sebelum diminta memasukkan sandi tautan. Setelah diizinkan masuk, sandi rapat dan kunci chat dimuat otomatis untuk ruang yang diotorisasi.
+
 ## Komit
 
 - [652f993](https://github.com/Cognis-Labs-HQ/cognis-module-jitsi-meet/commit/652f993b0a4028c55ebf7a38710bcf48dfb84dc4)
