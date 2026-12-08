@@ -14,6 +14,10 @@ Gäste sehen offene Anforderungen vor der Abfrage des Linkpassworts. Nach der Fr
 
 Das Gastprofil nutzt den bereits für das autorisierte Meeting geladenen Avatar-Namensraum und fragt die UI-Ressourcen des Meetings nicht erneut ab.
 
+## Live-Sitzungen für Gäste
+
+Der Anbieter prüft die aktuelle Anwesenheit und meldet das Ende der freigegebenen Sitzung, wenn nur noch Gäste anwesend sind. Cognis Share zeigt die Anmelde- und Registrierungsoptionen an.
+
 ## Commits
 
 - [652f993](https://github.com/Cognis-Labs-HQ/cognis-module-jitsi-meet/commit/652f993b0a4028c55ebf7a38710bcf48dfb84dc4)

@@ -14,6 +14,10 @@ Tamu melihat persyaratan yang perlu dipenuhi sebelum diminta memasukkan sandi ta
 
 Profil tamu menggunakan namespace avatar yang sudah dimuat untuk rapat yang diotorisasi dan tidak meminta ulang sumber daya UI rapat.
 
+## Sesi Langsung untuk Tamu
+
+Penyedia memeriksa kehadiran terkini dan melaporkan akhir sesi bersama saat hanya tamu yang tersisa. Cognis Share menampilkan pilihan masuk atau mendaftar.
+
 ## Komit
 
 - [652f993](https://github.com/Cognis-Labs-HQ/cognis-module-jitsi-meet/commit/652f993b0a4028c55ebf7a38710bcf48dfb84dc4)

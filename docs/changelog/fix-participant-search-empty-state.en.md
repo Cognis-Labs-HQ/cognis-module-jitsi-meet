@@ -14,6 +14,10 @@ Guests see any required checks before a link-password prompt. Once admitted, the
 
 The guest profile reuses the avatar namespace loaded for the authorized meeting and issues no second request for meeting UI resources.
 
+## Live Guest Sessions
+
+The provider checks current presence for shared sessions and reports closure when only guests remain. Cognis Share owns the sign-in and registration prompt.
+
 ## Commits
 
 - [652f993](https://github.com/Cognis-Labs-HQ/cognis-module-jitsi-meet/commit/652f993b0a4028c55ebf7a38710bcf48dfb84dc4)

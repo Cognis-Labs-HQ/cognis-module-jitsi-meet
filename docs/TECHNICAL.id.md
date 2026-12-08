@@ -165,6 +165,10 @@ Hook `jitsi-meet:delete-user-activity` pada `deprovision-user` / `cleanup-depend
 
 Akun yang telah dikonfirmasi tetap memakai penghapusan spasi di tepi dan resolusi handle Profile yang ada. Penghapusan peserta rapat, pemilihan pemilik yang tersisa, penghapusan Whiteboard, ruang percakapan, pembagian akses, dan catatan turunan sebelum catatan rapat mempertahankan urutan serta penanganan kesalahannya. Sumber daya eksternal yang sudah tidak ada dicatat dan pembersihan berlanjut; kesalahan lain diteruskan. Perubahan eksternal yang sudah selesai tidak dibatalkan jika langkah berikutnya gagal. Masa aktif penyedia diperiksa sebelum pembersihan dimulai, bukan sebagai otorisasi akun baru di antara perubahan yang sudah dijalankan.
 
+### Sesi Langsung untuk Tamu
+
+Penyedia memeriksa kehadiran terkini dan melaporkan akhir sesi bersama saat hanya tamu yang tersisa. Cognis Share menampilkan pilihan masuk atau mendaftar.
+
 ## Keamanan
 
 Rute sumber daya memperoleh klaim tamu terverifikasi melalui `share:getGuestClaims`, lalu memeriksa izin untuk target dan tindakan yang diminta. Rute akun dan administrasi memerlukan sesi akun. Host harus menyediakan kontrak penerimaan tamu Share. Rapat bersama memuat sumber daya dan ketersediaan papan tulis untuk rapat yang disahkan. Permintaan membawa kredensial tamu dalam konteks permintaan.

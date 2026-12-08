@@ -2,7 +2,7 @@
     "id": "jitsi-meet",
     "uuid": "f055f2e5-227a-5fb4-b934-5397ec32cf2d",
     "name": "module.jitsi.meet.name",
-    "version": "1.6.31",
+    "version": "1.6.32",
     "class": "extension",
     "coreApiVersion": "v1",
     "capabilities": [
@@ -367,7 +367,7 @@
         },
         {
             "path": "api/share-hooks.js",
-            "sha256": "59d7c195a5b5e49ba6640fec5d743cd3ac6c966fa3c84ac3467f1c563e34184e"
+            "sha256": "858f898959755c184c4faae794cbf9df2138d461ea440d4694976445bb3037e6"
         },
         {
             "path": "api/store.js",
@@ -507,7 +507,7 @@
         },
         {
             "path": "api/tests/share-hooks.test.js",
-            "sha256": "30af9f8faa23258efff88c78e79d88f8b57425bc3b0595a53d483614c8c17e8a"
+            "sha256": "37e3e9ff268f11174505eaa11376c684acb78509554fc4f752b7c34d0fda068d"
         },
         {
             "path": "api/tests/store.test.js",
@@ -587,19 +587,19 @@
         },
         {
             "path": "docs/TECHNICAL.de.md",
-            "sha256": "75066100c8c6a903bbfabf607ee8b69b30f9a77823d1e4b700051808f332bafa"
+            "sha256": "3fbce2973be6ddb2d0e4079a274c26473024af9a8aa9c6336db3ca9d9b9d23e6"
         },
         {
             "path": "docs/TECHNICAL.en.md",
-            "sha256": "00c9af008eab9dde3d591bbe89677ef70e2cc2ad776d43248bd629a37613e3cb"
+            "sha256": "01e39b9ea7756e7eb8a4027408e28f55b8dd4a9119020fd0ce5cda34d6926d4f"
         },
         {
             "path": "docs/TECHNICAL.id.md",
-            "sha256": "c2d76c1e5d77b97776112062eb10acae4568057b032c044c47e671fcbe20b6ac"
+            "sha256": "4a9f7cee98aa40fef932b342f3c0bd584ad2560ce60c851e61f470416bb8bfd5"
         },
         {
             "path": "docs/TECHNICAL.ja.md",
-            "sha256": "1af961e0d7afadfc8ddd7c674d29781ea8b1277bace6b74dd5852663bade9d3a"
+            "sha256": "f2fb91307bcf3f4a5addac2f00ad9d1b913678527b13d418592b480fc692e3f8"
         },
         {
             "path": "docs/USAGE.de.md",
@@ -619,11 +619,11 @@
         },
         {
             "path": "package-lock.json",
-            "sha256": "0b4b4bd99cc115923b118fc256a7282f2c1d7d24de414fdace774346145feafb"
+            "sha256": "75a160bbaa23e278e28ac47033f4a76d4de1db2febea3bc38cfa8f474826384e"
         },
         {
             "path": "package.json",
-            "sha256": "7fde42fcd79fd03799dcf62465682378a5fb9d1df87f83e76cbe3dd7042d690d"
+            "sha256": "27c9abb535386d7bfc9c4dba83cccf0c515c7a09e6422179af19ed9336adbbd5"
         },
         {
             "path": "routes.json",

@@ -161,6 +161,10 @@ Der Hook `jitsi-meet:delete-user-activity` in `deprovision-user` / `cleanup-depe
 
 Für das bestätigte Konto bleiben das Entfernen umgebender Leerzeichen und die Auflösung des Profile-Handles erhalten. Teilnehmerbereinigung, Auswahl eines verbleibenden Besitzers, Whiteboard-, Chatraum- und Freigabelöschung sowie das Löschen abhängiger Datensätze vor dem Meeting behalten ihre Reihenfolge und Fehlerbehandlung. Fehlende externe Ressourcen werden protokolliert und übersprungen; andere Fehler werden weitergegeben. Bereits abgeschlossene externe Änderungen werden bei einem späteren Fehler nicht zurückgerollt. Die Lebensdauer des Anbieters wird vor Beginn geprüft, nicht als erneute Kontoautorisierung zwischen bereits ausgeführten Änderungen.
 
+### Live-Sitzungen für Gäste
+
+Der Anbieter prüft die aktuelle Anwesenheit und meldet das Ende der freigegebenen Sitzung, wenn nur noch Gäste anwesend sind. Cognis Share zeigt die Anmelde- und Registrierungsoptionen an.
+
 ## Sicherheit
 
 Ressourcenrouten lesen verifizierte Gastansprüche über `share:getGuestClaims` und prüfen anschließend die Berechtigungen für das konkrete Ziel und die angeforderte Aktion. Konten- und Verwaltungsrouten erfordern eine Kontositzung. Der Host muss den Share-Vertrag für den Gastzugang bereitstellen. Freigegebene Meetings laden Ressourcen und die Whiteboard-Verfügbarkeit nur für das autorisierte Meeting. Die Zugangsdaten werden im Anfragekontext übertragen.
