@@ -140,7 +140,6 @@ export async function mount(
         privateChatUsername: "",
         lastMeetingChatRoomId: "",
         lastMeetingParticipants: [],
-        chatParticipantEntries: [],
         includeMeetingChat: !(
             componentWindow && focusState?.disposableMeeting === true
         ),

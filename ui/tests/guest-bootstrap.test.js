@@ -4,9 +4,13 @@ import { createRuntime } from "../../api/tests/reuse/guest-admission-fixture.js"
 import { createMeetingPayload } from "../../api/reuse/meeting-access.js";
 
 let apiFetch;
+const privateRoomRequests = [];
 const resources = {
     "api-client.js": { apiFetch: (...args) => apiFetch(...args) },
     "popup.js": {},
+    "crypto-utils.js": {},
+    "markdown-renderer.js": {},
+    "timestamp.js": {},
     "value-normalizers.js": { normalizeUsername: String },
     "escape-html.js": { escapeHtml: String },
 };
@@ -17,7 +21,14 @@ globalThis[Symbol.for("cognis.uiCtx")] = {
                 return { importModule: async (path) => resources[path] };
             if (id === "ui:profileAvatarRenderer")
                 return { hydrate: async () => {} };
-            if (id === "ui:log") return () => {};
+            if (id === "ui:log" || id === "ui:showToast") return () => {};
+            if (id === "social:messagesUiClient")
+                return {
+                    openPrivateRoom: async (request) => {
+                        privateRoomRequests.push(request);
+                        return Response.json({}, { status: 403 });
+                    },
+                };
             if (id === "share:uiClient")
                 return {
                     getGuestProfile: async () =>
@@ -33,6 +44,7 @@ const { fetchCurrentProfile, loadMessageUiResources } =
     await import("../jitsi-helpers.js");
 const { resolveWhiteboardServerContract } =
     await import("../whiteboard-provider.js");
+const { createChatHandlers } = await import("../app/chat.js");
 const { createPreflightHandlers } = await import("../app/participants.js");
 
 test("guest profile uses the mounted meeting's UI resources without another lookup", async () => {
@@ -40,6 +52,29 @@ test("guest profile uses the mounted meeting's UI resources without another look
     const profile = await fetchCurrentProfile({ shareAccessToken: "fixture" });
     assert.equal(profile.displayName, "Fixture Guest");
     assert.equal(profile.avatarUrl, "");
+});
+
+test("Meeting Chat opens direct conversations only for visible account participants", async () => {
+    const state = {
+        meeting: { id: "meeting-1" },
+        lastMeetingParticipants: ["owner", "guest:fixture", "member"],
+        allParticipants: [
+            { username: "member", displayName: "Member" },
+            { username: "absent", displayName: "Absent" },
+        ],
+        currentProfile: { handle: "owner" },
+    };
+    const { activatePrivateChatForParticipant } = createChatHandlers({
+        root: {},
+        state,
+        i18n: { t: String },
+    });
+    await activatePrivateChatForParticipant("guest:fixture");
+    await activatePrivateChatForParticipant("absent");
+    await activatePrivateChatForParticipant("member");
+    state.shareAccessToken = "fixture";
+    await activatePrivateChatForParticipant("member");
+    assert.deepEqual(privateRoomRequests, [{ handles: ["member"] }]);
 });
 
 test("guest bootstrap and Whiteboard discovery use their registered target-authorized routes", async () => {

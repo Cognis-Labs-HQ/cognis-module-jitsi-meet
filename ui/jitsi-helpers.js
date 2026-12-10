@@ -5,7 +5,10 @@ import {
     shareClient,
 } from "./reuse/gateway-clients.js";
 import { importReuseModule } from "./reuse/resources.js";
-import { buildProfileAvatarMarkup } from "./app/profile-avatars.js";
+import {
+    buildConferenceInitialsAvatar,
+    buildProfileAvatarMarkup,
+} from "./app/profile-avatars.js";
 
 const [{ apiFetch }, { normalizeUsername }] = await Promise.all([
     importReuseModule("api-client.js"),
@@ -140,16 +143,19 @@ export async function fetchCurrentProfile({
     const profile = payload?.data;
     if (!profile) return null;
     const handle = normalizeUsername(profile.handle ?? "");
-    const displayName = String(
-        profile.displayName ?? profile.handle ?? "",
-    ).trim();
+    const displayName =
+        String(profile.displayName ?? profile.handle ?? "").trim() ||
+        handle ||
+        "Cognis User";
     const email = typeof profile.email === "string" ? profile.email.trim() : "";
     const avatarKey =
         typeof profile.avatarKey === "string" ? profile.avatarKey.trim() : "";
-    const avatarUrl = buildFileUrl(profileFileNamespace, avatarKey);
+    const avatarUrl =
+        buildFileUrl(profileFileNamespace, avatarKey) ||
+        buildConferenceInitialsAvatar(displayName, handle);
     return {
         handle,
-        displayName: displayName || handle || "Cognis User",
+        displayName,
         email,
         avatarKey: avatarKey ?? null,
         avatarUrl,
@@ -178,13 +184,15 @@ async function fetchShareGuestProfile(profileFileNamespace) {
     const payload = await response.json().catch(() => ({ data: null }));
     const profile = payload?.data;
     if (!profile) return null;
-    const displayName = String(profile.displayName ?? "Guest").trim();
+    const displayName = String(profile.displayName ?? "").trim() || "Guest";
     const avatarKey =
         typeof profile.avatarKey === "string" ? profile.avatarKey.trim() : "";
-    const avatarUrl = buildFileUrl(profileFileNamespace, avatarKey);
+    const avatarUrl =
+        buildFileUrl(profileFileNamespace, avatarKey) ||
+        buildConferenceInitialsAvatar(displayName, displayName);
     return {
         handle: "",
-        displayName: displayName || "Guest",
+        displayName,
         email: "",
         avatarKey: avatarKey || null,
         avatarUrl,

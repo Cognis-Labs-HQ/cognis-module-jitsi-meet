@@ -22,6 +22,14 @@ Der Anbieter prüft die aktuelle Anwesenheit und meldet das Ende der freigegeben
 
 Der Besprechungschat verwendet den generierten Namen der Gastsitzung. Neue Nachrichten behalten den Namen nach Ablauf des temporären Profils.
 
+## Konferenzavatare angleichen
+
+Wenn ein Teilnehmer kein Profilbild hat, erhält die Jitsi-Einbettung ein PNG mit den Initialen und der Farbe des Cognis-Profilrenderers. Als Grundlage für die Farbe dient bei Konten der Benutzername und bei Gästen der generierte Anzeigename.
+
+## Direktchats für Teilnehmer mit Konto anbieten
+
+Der Meeting-Chat bietet Direktgespräche mit sichtbaren Teilnehmern aus dem Kontoverzeichnis an. Gäste mit Freigabelink können den Raumchat nutzen und erscheinen weder als Direktchat-Kandidaten noch sehen sie solche Kandidaten.
+
 ## Commits
 
 - [652f993](https://github.com/Cognis-Labs-HQ/cognis-module-jitsi-meet/commit/652f993b0a4028c55ebf7a38710bcf48dfb84dc4)

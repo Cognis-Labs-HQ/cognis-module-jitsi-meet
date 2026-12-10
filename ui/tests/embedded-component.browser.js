@@ -58,6 +58,50 @@ try {
         .join("\n")
         .replace(/@import[^;]+;/g, "");
     await page.goto(base);
+    const avatar = await page.evaluate(async () => {
+        const rendererCalls = [];
+        window[Symbol.for("cognis.uiCtx")] = {
+            capabilities: {
+                get(name) {
+                    if (name === "ui:reuse")
+                        return { importModule: async () => ({}) };
+                    if (name !== "ui:profileAvatarRenderer") return null;
+                    return {
+                        getInitials(label) {
+                            rendererCalls.push(["initials", label]);
+                            return "FG";
+                        },
+                        getInitialsColor(seed) {
+                            rendererCalls.push(["color", seed]);
+                            return "rgb(34, 128, 56)";
+                        },
+                    };
+                },
+            },
+        };
+        const { buildConferenceInitialsAvatar } =
+            await import("/ui/app/profile-avatars.js");
+        const image = new Image();
+        image.src = buildConferenceInitialsAvatar(
+            "Fixture Guest",
+            "Fixture Guest",
+        );
+        await image.decode();
+        const canvas = document.createElement("canvas");
+        const context = canvas.getContext("2d");
+        context.drawImage(image, 0, 0);
+        return {
+            pixel: Array.from(context.getImageData(0, 0, 1, 1).data),
+            rendererCalls,
+        };
+    });
+    assert.deepEqual(avatar, {
+        pixel: [34, 128, 56, 255],
+        rendererCalls: [
+            ["color", "Fixture Guest"],
+            ["initials", "Fixture Guest"],
+        ],
+    });
     await page.setContent(`<!doctype html><style>
         body { color: black; }
         .jitsi-route-root { color: var(--text); font: 16px monospace; --text: #e0e0e0; }

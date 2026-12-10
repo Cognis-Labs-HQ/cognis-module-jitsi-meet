@@ -189,31 +189,30 @@ export function createChatHandlers({
     }
 
     function resolveParticipantChatEntries() {
-        if (!state.meeting?.id) return [];
-        if (state.shareAccessToken && state.chatParticipantEntries.length > 0) {
-            return state.chatParticipantEntries;
-        }
+        if (!state.meeting?.id || state.shareAccessToken) return [];
+        const visibleHandles = new Set(
+            state.lastMeetingParticipants.map((entry) =>
+                normalizeUsername(entry),
+            ),
+        );
         const localHandle = normalizeUsername(
             state.currentProfile?.handle ?? "",
         );
-        return Array.from(
-            new Set(
-                state.lastMeetingParticipants
-                    .map((entry) => normalizeUsername(entry))
-                    .filter(Boolean)
-                    .filter((entry) => entry !== localHandle),
-            ),
-        )
-            .map((username) => {
-                const participant = state.allParticipants.find(
-                    (entry) => normalizeUsername(entry?.username) === username,
-                );
+        return state.allParticipants
+            .map((participant) => {
+                const username = normalizeUsername(participant.username);
                 return {
                     username,
-                    displayName: participant?.displayName || username,
-                    avatarKey: participant?.avatarKey ?? null,
+                    displayName: participant.displayName || username,
+                    avatarKey: participant.avatarKey ?? null,
                 };
             })
+            .filter(
+                ({ username }) =>
+                    username &&
+                    username !== localHandle &&
+                    visibleHandles.has(username),
+            )
             .sort((left, right) => left.username.localeCompare(right.username));
     }
 
@@ -352,15 +351,15 @@ export function createChatHandlers({
 
     async function activatePrivateChatForParticipant(username) {
         const normalizedUsername = normalizeUsername(username);
-        if (!normalizedUsername) {
-            void logUi(
-                "warn",
-                "[jitsi-meet] invalid participant username for private chat",
-                {
-                    operation: "open_private_chat",
-                    rawUsername: username,
-                },
-            );
+        if (
+            !resolveParticipantChatEntries().some(
+                (participant) => participant.username === normalizedUsername,
+            )
+        ) {
+            void logUi("warn", "jitsi_private_chat_participant_unavailable", {
+                component: "module:jitsi-meet",
+                operation: "openPrivateChat",
+            });
             showToast(
                 i18n.t("module.jitsi.meet.chat.private.open.unavailable"),
                 {
@@ -381,20 +380,12 @@ export function createChatHandlers({
                 errorCode === "forbidden"
                     ? "module.jitsi.meet.chat.private.open.forbidden"
                     : "module.jitsi.meet.chat.private.open.unavailable";
-            void logUi(
-                "error",
-                "[jitsi-meet] failed to open private chat room",
-                {
-                    operation: "open_private_chat",
-                    targetUsername: normalizedUsername,
-                    status: response.status,
-                    errorCode,
-                    errorMessage:
-                        typeof payload?.error?.message === "string"
-                            ? payload.error.message
-                            : null,
-                },
-            );
+            void logUi("error", "jitsi_private_chat_open_failed", {
+                component: "module:jitsi-meet",
+                operation: "openPrivateChat",
+                status: response.status,
+                errorCode,
+            });
             showToast(i18n.t(errorMessageKey), {
                 variant: "error",
             });
@@ -403,15 +394,10 @@ export function createChatHandlers({
         const payload = await response.json().catch(() => ({ data: null }));
         const roomId = normalizeChatRoomId(payload?.data?.id);
         if (!roomId) {
-            void logUi(
-                "error",
-                "[jitsi-meet] private chat room response missing room id",
-                {
-                    operation: "open_private_chat",
-                    targetUsername: normalizedUsername,
-                    payload,
-                },
-            );
+            void logUi("error", "jitsi_private_chat_room_id_missing", {
+                component: "module:jitsi-meet",
+                operation: "openPrivateChat",
+            });
             showToast(
                 i18n.t("module.jitsi.meet.chat.private.open.invalid.response"),
                 {

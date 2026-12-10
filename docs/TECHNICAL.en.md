@@ -167,6 +167,14 @@ The provider checks current presence for shared sessions and reports closure whe
 
 Meeting chat uses the guest name generated for the authorized share session. New messages retain that name after the temporary profile expires.
 
+### Align conference avatars
+
+When a participant has no profile image, the Jitsi embed receives a PNG generated from the Cognis profile renderer’s initials and color. Account avatars use the account handle as the color seed, and guest avatars use their generated display name.
+
+### Offer direct chat to account participants
+
+Meeting Chat offers direct conversations with visible participants from the account directory. Share guests can use the room chat without seeing or appearing as direct-chat candidates.
+
 ## Security
 
 Resource routes obtain verified guest claims through `share:getGuestClaims`, then check permissions for the exact target and requested action. Account and management routes require an account session. The host must provide the Share guest-admission contract. Shared meetings load resources and Whiteboard availability for the authorized meeting. Requests carry guest credentials in request context.

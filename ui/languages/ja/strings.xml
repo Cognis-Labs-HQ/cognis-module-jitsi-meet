@@ -185,7 +185,7 @@
     <string name="module.jitsi.meet.tutorial.more.meeting.in.call.controls.title">通話中の操作</string>
     <string name="module.jitsi.meet.tutorial.more.meeting.in.call.controls.body">通話中はマイクとカメラを操作し、終了するときは退出を選びます。</string>
     <string name="module.jitsi.meet.tutorial.more.meeting.meeting.chat.title">会議のチャット</string>
-    <string name="module.jitsi.meet.tutorial.more.meeting.meeting.chat.body">メッセージを送る前に、会議のチャットと参加者を確認します。</string>
+    <string name="module.jitsi.meet.tutorial.more.meeting.meeting.chat.body">会議チャットでルーム全体にメッセージを送れます。ダイレクトチャットを始めるには、アカウントを持つ参加者のアバターを選択します。</string>
     <string name="module.jitsi.meet.tutorial.more.meeting.sharing.and.whiteboard.title">共有とホワイトボード</string>
     <string name="module.jitsi.meet.tutorial.more.meeting.sharing.and.whiteboard.body">共有とホワイトボードの操作は、会議の権限と有効な連携に応じて利用できます。</string>
     <string name="module.jitsi.meet.tutorial.more.administration.title">会議の管理</string>

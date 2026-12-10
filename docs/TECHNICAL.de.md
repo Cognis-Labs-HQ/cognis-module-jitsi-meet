@@ -167,6 +167,14 @@ Der Anbieter prüft die aktuelle Anwesenheit und meldet das Ende der freigegeben
 
 Der Besprechungschat verwendet den generierten Namen der Gastsitzung. Neue Nachrichten behalten den Namen nach Ablauf des temporären Profils.
 
+### Konferenzavatare angleichen
+
+Wenn ein Teilnehmer kein Profilbild hat, erhält die Jitsi-Einbettung ein PNG mit den Initialen und der Farbe des Cognis-Profilrenderers. Als Grundlage für die Farbe dient bei Konten der Benutzername und bei Gästen der generierte Anzeigename.
+
+### Direktchats für Teilnehmer mit Konto anbieten
+
+Der Meeting-Chat bietet Direktgespräche mit sichtbaren Teilnehmern aus dem Kontoverzeichnis an. Gäste mit Freigabelink können den Raumchat nutzen und erscheinen weder als Direktchat-Kandidaten noch sehen sie solche Kandidaten.
+
 ## Sicherheit
 
 Ressourcenrouten lesen verifizierte Gastansprüche über `share:getGuestClaims` und prüfen anschließend die Berechtigungen für das konkrete Ziel und die angeforderte Aktion. Konten- und Verwaltungsrouten erfordern eine Kontositzung. Der Host muss den Share-Vertrag für den Gastzugang bereitstellen. Freigegebene Meetings laden Ressourcen und die Whiteboard-Verfügbarkeit nur für das autorisierte Meeting. Die Zugangsdaten werden im Anfragekontext übertragen.

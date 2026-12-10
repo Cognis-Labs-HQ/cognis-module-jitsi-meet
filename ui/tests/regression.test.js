@@ -154,18 +154,6 @@ test("new meetings can start with an empty participant stage and prompt for a li
     assert.match(meetingsSource, /participantCount > 0[\s\S]*ready\.to\.start/);
 });
 
-test("meeting link guests derive participants from the scoped meeting payload", () => {
-    const chatSource = readFileSync(resolve(ROOT, "ui/app/chat.js"), "utf8");
-    const appSource = readJitsiUiBundle();
-    assert.match(
-        chatSource,
-        /state\.shareAccessToken && state\.chatParticipantEntries\.length > 0/,
-    );
-    assert.match(chatSource, /state\.lastMeetingParticipants/);
-    assert.match(chatSource, /participant\?\.displayName \|\| username/);
-    assert.match(appSource, /if \(state\.shareAccessToken\) return;/);
-});
-
 test("meeting link chat uses scoped message APIs without requesting room metadata", () => {
     const chatSource = readFileSync(resolve(ROOT, "ui/app/chat.js"), "utf8");
 
@@ -834,7 +822,10 @@ test("meetings mini chat supports participant private-chat switching and return-
     assert.match(appSource, /async function activatePrivateChatForParticipant/);
     assert.match(appSource, /async function activateMeetingChat/);
     assert.match(appSource, /state\.chatMode !== "private"/);
-    assert.match(appSource, /if \(!state\.meeting\?\.id\) return \[\];/);
+    assert.match(
+        appSource,
+        /if \(!state\.meeting\?\.id \|\| state\.shareAccessToken\) return \[\];/,
+    );
     assert.match(appSource, /strip\.hidden = entries\.length === 0;/);
     assert.match(appSource, /state\.lastMeetingParticipants = \[\];/);
     assert.match(appSource, /messagesClient\(\)\.openPrivateRoom\(/);
