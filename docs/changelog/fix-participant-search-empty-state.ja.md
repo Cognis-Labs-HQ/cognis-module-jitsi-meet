@@ -49,3 +49,4 @@
 - [1ee3eb0](https://github.com/Cognis-Labs-HQ/cognis-module-jitsi-meet/commit/1ee3eb0e680ac40af6b4cee8beeb11921db50002)
 - [849bff5](https://github.com/Cognis-Labs-HQ/cognis-module-jitsi-meet/commit/849bff5e51a201d5ac984e8f1f6f5091b0866dfd)
 - [bf8a8aa](https://github.com/Cognis-Labs-HQ/cognis-module-jitsi-meet/commit/bf8a8aad10203c1d0c884ce17f3ea234823dff0c)
+- [6db1633](https://github.com/Cognis-Labs-HQ/cognis-module-jitsi-meet/commit/6db163364c9ebe3b16b6eb52ff9a250fcb43c981)
