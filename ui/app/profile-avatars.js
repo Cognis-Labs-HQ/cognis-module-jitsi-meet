@@ -24,21 +24,20 @@ export function getProfileInitialsColor(seed) {
 export function buildConferenceInitialsAvatar(label, colorSeed) {
     const canvas = globalThis.document?.createElement("canvas");
     if (!canvas) return "";
-    canvas.width = 96;
-    canvas.height = 96;
+    const avatarSize = 96;
+    const resolutionScale = 4;
+    canvas.width = avatarSize * resolutionScale;
+    canvas.height = avatarSize * resolutionScale;
     const context = canvas.getContext("2d");
     if (!context) return "";
+    context.scale(resolutionScale, resolutionScale);
     context.fillStyle = getProfileInitialsColor(colorSeed || label);
-    context.fillRect(0, 0, canvas.width, canvas.height);
+    context.fillRect(0, 0, avatarSize, avatarSize);
     context.fillStyle = "#fff";
     context.font = "bold 44px system-ui";
     context.textAlign = "center";
     context.textBaseline = "middle";
-    context.fillText(
-        getProfileInitials(label),
-        canvas.width / 2,
-        canvas.height / 2,
-    );
+    context.fillText(getProfileInitials(label), avatarSize / 2, avatarSize / 2);
     return canvas.toDataURL("image/png");
 }
 

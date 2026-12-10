@@ -24,7 +24,7 @@ Meeting chat uses the guest name generated for the authorized share session. New
 
 ## Align conference avatars
 
-When a participant has no profile image, the Jitsi embed receives a PNG generated from the Cognis profile renderer’s initials and color. Account avatars use the account handle as the color seed, and guest avatars use their generated display name.
+When a participant has no profile image, the Jitsi embed receives a PNG generated from the Cognis profile renderer’s initials and color. Account avatars use the account handle as the color seed, and guest avatars use their generated display name. Jitsi receives a 384 × 384 pixel PNG for generated avatars. For a guest name such as `Guest #854000`, the initials omit the number marker and read `G8`. The meeting label retains the full name.
 
 ## Offer direct chat to account participants
 

@@ -189,7 +189,10 @@ async function fetchShareGuestProfile(profileFileNamespace) {
         typeof profile.avatarKey === "string" ? profile.avatarKey.trim() : "";
     const avatarUrl =
         buildFileUrl(profileFileNamespace, avatarKey) ||
-        buildConferenceInitialsAvatar(displayName, displayName);
+        buildConferenceInitialsAvatar(
+            displayName.replace(/\s*#+\s*/g, " ").trim(),
+            displayName,
+        );
     return {
         handle: "",
         displayName,

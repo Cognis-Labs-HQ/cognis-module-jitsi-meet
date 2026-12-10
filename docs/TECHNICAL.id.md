@@ -173,7 +173,7 @@ Obrolan rapat menggunakan nama tamu yang dihasilkan untuk sesi berbagi. Pesan ba
 
 ### Selaraskan avatar konferensi
 
-Jika peserta tidak memiliki gambar profil, sematan Jitsi menerima PNG dengan inisial dan warna dari perender profil Cognis. Nama akun menentukan warna untuk pengguna terdaftar, sedangkan nama tampilan yang dihasilkan menentukan warna untuk tamu.
+Jika peserta tidak memiliki gambar profil, sematan Jitsi menerima PNG dengan inisial dan warna dari perender profil Cognis. Nama akun menentukan warna untuk pengguna terdaftar, sedangkan nama tampilan yang dihasilkan menentukan warna untuk tamu. Jitsi menerima PNG berukuran 384 × 384 piksel untuk avatar yang dibuat otomatis. Untuk nama tamu seperti `Guest #854000`, inisialnya adalah `G8` karena tanda nomor dilewati. Label di rapat tetap menampilkan nama lengkap.
 
 ### Tawarkan percakapan langsung kepada peserta yang memiliki akun
 

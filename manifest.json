@@ -2,7 +2,7 @@
     "id": "jitsi-meet",
     "uuid": "f055f2e5-227a-5fb4-b934-5397ec32cf2d",
     "name": "module.jitsi.meet.name",
-    "version": "1.6.34",
+    "version": "1.6.35",
     "class": "extension",
     "coreApiVersion": "v1",
     "capabilities": [
@@ -587,19 +587,19 @@
         },
         {
             "path": "docs/TECHNICAL.de.md",
-            "sha256": "a04a42434119f516e6ea1722b6652b931c154a8ac062f34ee36cd88486e96cdc"
+            "sha256": "2819a523cf493d4d34b0823195d263fb090ee252fe29b1769bc8bb8fc1f537fd"
         },
         {
             "path": "docs/TECHNICAL.en.md",
-            "sha256": "6c6439643e1b34ac1791c2b4d94c84cd62eb976b8126357379be655fce707ac5"
+            "sha256": "befba4b29818155a798a31bc27fd7895dc387033c844369ddf9ed51621def18c"
         },
         {
             "path": "docs/TECHNICAL.id.md",
-            "sha256": "c14ecffbb36ff9cc5cc4ba90bcc775bc8d171481d516e5f6f923a126e6cd5392"
+            "sha256": "757defaa6c4e7040e5ed1311f3b846244066e9bb9776ea93f657f8d7eacb8b2a"
         },
         {
             "path": "docs/TECHNICAL.ja.md",
-            "sha256": "39e9e540b1db5f9b92b43b417426ae3c07b3b3fea2fb019763caa20e0ff54fb2"
+            "sha256": "b30a95171c68472f6cd63ca05dbce29c3fc163dc56779cbe9d3fe906fc01d61b"
         },
         {
             "path": "docs/USAGE.de.md",
@@ -619,11 +619,11 @@
         },
         {
             "path": "package-lock.json",
-            "sha256": "0408e1f7e44b688bfdadeb0b6b6de7a3abd83684d83999e3101f4be4dc4a8a6d"
+            "sha256": "09f970cbdee6426c1ba9bcb193c5ae3f32651d52edc465cb905b75eb487c45c5"
         },
         {
             "path": "package.json",
-            "sha256": "8d29ba0dd6b618278d330ee2da57dd042a6386ff53cc45a0b090a4a9765f2866"
+            "sha256": "97f9d06f836f790cacc8a1fc67a0b055f88bc5258f5e93eb7e49aa55e25aad6a"
         },
         {
             "path": "routes.json",
@@ -739,7 +739,7 @@
         },
         {
             "path": "ui/app/profile-avatars.js",
-            "sha256": "b75c1c12edc46c6700078ac5e518067b912c79eece3c1bf76a31f9856bbd3ef8"
+            "sha256": "e45a8d4ebc306be50c8e35732161940d1ed95ce41d066f9cf34405bb81608404"
         },
         {
             "path": "ui/app/reuse/meeting-recovery.js",
@@ -779,7 +779,7 @@
         },
         {
             "path": "ui/jitsi-helpers.js",
-            "sha256": "3081377305dcf9562bbbd58240b9fbc58db6593442d2e492fcb55d2c760fd268"
+            "sha256": "1ddc538e25c5ade18e855053e521de4b52f52506ef7adb0361c7bbd8b63e66fb"
         },
         {
             "path": "ui/languages/de/strings.xml",
@@ -883,7 +883,7 @@
         },
         {
             "path": "ui/tests/embedded-component.browser.js",
-            "sha256": "5e2a393f55f4788866b1c9d353b92530dc6833324548977230c371463531f4bf"
+            "sha256": "5724f8154b2b4c14958ccc1a7ae02951ad856517b0a0d2080301d8845f6b556c"
         },
         {
             "path": "ui/tests/empty-participants.test.js",

@@ -60,16 +60,29 @@ try {
     await page.goto(base);
     const avatar = await page.evaluate(async () => {
         const rendererCalls = [];
+        const guestName = "Guest #854000";
         window[Symbol.for("cognis.uiCtx")] = {
             capabilities: {
                 get(name) {
                     if (name === "ui:reuse")
                         return { importModule: async () => ({}) };
+                    if (name === "share:uiClient")
+                        return {
+                            getGuestProfile: async () =>
+                                Response.json({
+                                    data: { displayName: guestName },
+                                }),
+                        };
                     if (name !== "ui:profileAvatarRenderer") return null;
                     return {
                         getInitials(label) {
                             rendererCalls.push(["initials", label]);
-                            return "FG";
+                            return label
+                                .trim()
+                                .split(/\s+/)
+                                .slice(0, 2)
+                                .map((word) => word[0])
+                                .join("");
                         },
                         getInitialsColor(seed) {
                             rendererCalls.push(["color", seed]);
@@ -79,13 +92,12 @@ try {
                 },
             },
         };
-        const { buildConferenceInitialsAvatar } =
-            await import("/ui/app/profile-avatars.js");
+        const { fetchCurrentProfile } = await import("/ui/jitsi-helpers.js");
+        const profile = await fetchCurrentProfile({
+            shareAccessToken: "fixture",
+        });
         const image = new Image();
-        image.src = buildConferenceInitialsAvatar(
-            "Fixture Guest",
-            "Fixture Guest",
-        );
+        image.src = profile.avatarUrl;
         await image.decode();
         const canvas = document.createElement("canvas");
         const context = canvas.getContext("2d");
@@ -93,13 +105,17 @@ try {
         return {
             pixel: Array.from(context.getImageData(0, 0, 1, 1).data),
             rendererCalls,
+            displayName: profile.displayName,
+            dimensions: [image.naturalWidth, image.naturalHeight],
         };
     });
     assert.deepEqual(avatar, {
+        displayName: "Guest #854000",
+        dimensions: [384, 384],
         pixel: [34, 128, 56, 255],
         rendererCalls: [
-            ["color", "Fixture Guest"],
-            ["initials", "Fixture Guest"],
+            ["color", "Guest #854000"],
+            ["initials", "Guest 854000"],
         ],
     });
     await page.setContent(`<!doctype html><style>
