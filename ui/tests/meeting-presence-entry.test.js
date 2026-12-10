@@ -27,7 +27,12 @@ globalThis[Symbol.for("cognis.uiCtx")] = {
 };
 globalThis.HTMLElement = class {};
 const frame = new HTMLElement();
-const storage = { getItem: () => null, setItem() {}, removeItem() {} };
+const storageValues = new Map();
+const storage = {
+    getItem: (key) => storageValues.get(key) ?? null,
+    setItem: (key, value) => storageValues.set(key, value),
+    removeItem: (key) => storageValues.delete(key),
+};
 globalThis.localStorage = storage;
 globalThis.document = {
     cookie: "",
@@ -38,6 +43,14 @@ globalThis.document = {
 };
 class JitsiApi {
     listeners = new Map();
+
+    constructor(_host, options) {
+        this.options = options;
+        this.hostStorage = JSON.parse(
+            storage.getItem("jitsiLocalStorage") ?? "{}",
+        );
+    }
+
     addEventListener(name, callback) {
         this.listeners.set(name, callback);
     }
@@ -95,4 +108,53 @@ test("the actual conference-joined event starts recurring tracking after authent
     assert.equal(timers.length, 2);
     api.listeners.get("videoConferenceJoined")({ id: "local" });
     assert.equal(timers.length, 2);
+});
+
+test("guest embeds publish the current avatar before Jitsi joins", async (context) => {
+    context.after(() => storageValues.clear());
+    const settingsKey = "features/base/settings";
+    storage.setItem(
+        "jitsiLocalStorage",
+        JSON.stringify({
+            sessionId: "expired",
+            displayname: "Guest #952112",
+            email: "previous@example.test",
+            [settingsKey]: JSON.stringify({
+                displayName: "Guest #952112",
+                avatarURL: "data:image/png;base64,previous",
+                email: "previous@example.test",
+                language: "de",
+            }),
+        }),
+    );
+    const state = {
+        meeting: {
+            id: "meeting",
+            meetingName: "Shared-Room",
+            meetingUrl: "https://meet.example/Shared-Room",
+        },
+        shareAccessToken: "synthetic",
+        currentProfile: {
+            displayName: "Guest #470616",
+            avatarUrl: "data:image/png;base64,current",
+        },
+    };
+    const handlers = createEmbedHandlers({
+        root: { querySelector: () => frame },
+        state,
+        i18n: { t: String },
+        utils: { syncShareButtonAvailability() {}, updateOverlay() {} },
+        callbacks: { closeMeetingEmbed() {}, renderParticipants() {} },
+    });
+    await handlers.openMeetingEmbed();
+
+    const api = state.jitsiApi;
+    assert.equal(api.options.configOverwrite.useHostPageLocalStorage, true);
+    assert.equal(api.options.userInfo.displayName, "Guest #470616");
+    assert.deepEqual(api.hostStorage, {
+        [settingsKey]: JSON.stringify({
+            avatarURL: "data:image/png;base64,current",
+            language: "de",
+        }),
+    });
 });

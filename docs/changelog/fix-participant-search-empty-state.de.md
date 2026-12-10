@@ -34,6 +34,10 @@ Der Meeting-Chat bietet Direktgespräche mit sichtbaren Teilnehmern aus dem Kont
 
 Generierte Konferenzavatare verwenden übersetzte Namen, wenn das Profil keinen Namen enthält.
 
+## Initialisierung des Gastavatars
+
+Die Einbettung initialisiert den Gastavatar vor dem Beitritt aus dem aktuellen Freigabeprofil. So erhalten die anderen Teilnehmenden das Bild zum aktiven Anzeigenamen.
+
 ## Commits
 
 - [652f993](https://github.com/Cognis-Labs-HQ/cognis-module-jitsi-meet/commit/652f993b0a4028c55ebf7a38710bcf48dfb84dc4)

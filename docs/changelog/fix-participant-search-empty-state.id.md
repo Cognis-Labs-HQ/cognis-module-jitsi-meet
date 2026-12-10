@@ -34,6 +34,10 @@ Obrolan rapat menawarkan percakapan langsung dengan peserta yang terlihat dalam 
 
 Avatar konferensi menggunakan nama yang dilokalkan jika profil tidak menyediakan nama.
 
+## Inisialisasi avatar tamu
+
+Sematan menginisialisasi avatar tamu dari profil Share yang aktif sebelum bergabung, sehingga peserta lain menerima gambar yang sesuai dengan nama tampilan.
+
 ## Komit
 
 - [652f993](https://github.com/Cognis-Labs-HQ/cognis-module-jitsi-meet/commit/652f993b0a4028c55ebf7a38710bcf48dfb84dc4)

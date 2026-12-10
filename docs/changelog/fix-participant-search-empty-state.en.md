@@ -34,6 +34,10 @@ Meeting Chat offers direct conversations with visible participants from the acco
 
 Generated conference avatars use localized names when the profile supplies no name.
 
+## Guest avatar initialization
+
+The embed initializes the guest’s avatar from the current Share profile before joining, so other participants receive the image paired with the active display name.
+
 ## Commits
 
 - [652f993](https://github.com/Cognis-Labs-HQ/cognis-module-jitsi-meet/commit/652f993b0a4028c55ebf7a38710bcf48dfb84dc4)
