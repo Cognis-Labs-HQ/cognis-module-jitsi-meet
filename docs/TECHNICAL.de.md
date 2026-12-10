@@ -167,11 +167,11 @@ Der Anbieter prüft die aktuelle Anwesenheit und meldet das Ende der freigegeben
 
 Der Besprechungschat verwendet den generierten Namen der Gastsitzung. Neue Nachrichten behalten den Namen nach Ablauf des temporären Profils.
 
-### Konferenzavatare angleichen
+### Konferenzavatare
 
 Wenn ein Teilnehmer kein Profilbild hat, erhält die Jitsi-Einbettung ein PNG mit den Initialen und der Farbe des Cognis-Profilrenderers. Als Grundlage für die Farbe dient bei Konten der Benutzername und bei Gästen der generierte Anzeigename. Jitsi erhält für generierte Avatare ein PNG mit 384 × 384 Pixeln. Bei einem Gastnamen wie `Guest #854000` überspringen die Initialen das Nummernzeichen und lauten `G8`. In der Besprechung bleibt der vollständige Name sichtbar.
 
-### Direktchats für Teilnehmer mit Konto anbieten
+### Zugriff auf Direktchats
 
 Der Meeting-Chat bietet Direktgespräche mit sichtbaren Teilnehmern aus dem Kontoverzeichnis an. Gäste mit Freigabelink können den Raumchat nutzen und erscheinen weder als Direktchat-Kandidaten noch sehen sie solche Kandidaten.
 

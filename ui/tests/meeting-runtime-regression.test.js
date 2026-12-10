@@ -174,7 +174,7 @@ test("limited share mounts never request account profile or participant data", (
     );
     assert.match(
         helperSource,
-        /if \(shareAccessToken\) return fetchShareGuestProfile\(profileFileNamespace\);[\s\S]*profileClient\(\)\.getCurrentProfile\(\)/,
+        /if \(shareAccessToken\)\s+return fetchShareGuestProfile\(\{ i18n, profileFileNamespace \}\);[\s\S]*profileClient\(\)\.getCurrentProfile\(\)/,
     );
 });
 

@@ -30,6 +30,10 @@ Jika peserta tidak memiliki gambar profil, sematan Jitsi menerima PNG dengan ini
 
 Obrolan rapat menawarkan percakapan langsung dengan peserta yang terlihat dalam direktori akun. Tamu dengan tautan berbagi dapat menggunakan obrolan ruang tanpa melihat atau muncul sebagai kandidat percakapan langsung.
 
+## Lokalkan nama cadangan peserta
+
+Avatar konferensi menggunakan nama yang dilokalkan jika profil tidak menyediakan nama.
+
 ## Komit
 
 - [652f993](https://github.com/Cognis-Labs-HQ/cognis-module-jitsi-meet/commit/652f993b0a4028c55ebf7a38710bcf48dfb84dc4)

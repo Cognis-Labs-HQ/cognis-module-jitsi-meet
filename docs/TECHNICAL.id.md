@@ -171,11 +171,11 @@ Penyedia memeriksa kehadiran terkini dan melaporkan akhir sesi bersama saat hany
 
 Obrolan rapat menggunakan nama tamu yang dihasilkan untuk sesi berbagi. Pesan baru mempertahankan nama tersebut setelah profil sementara kedaluwarsa.
 
-### Selaraskan avatar konferensi
+### Avatar konferensi
 
 Jika peserta tidak memiliki gambar profil, sematan Jitsi menerima PNG dengan inisial dan warna dari perender profil Cognis. Nama akun menentukan warna untuk pengguna terdaftar, sedangkan nama tampilan yang dihasilkan menentukan warna untuk tamu. Jitsi menerima PNG berukuran 384 × 384 piksel untuk avatar yang dibuat otomatis. Untuk nama tamu seperti `Guest #854000`, inisialnya adalah `G8` karena tanda nomor dilewati. Label di rapat tetap menampilkan nama lengkap.
 
-### Tawarkan percakapan langsung kepada peserta yang memiliki akun
+### Kelayakan percakapan langsung
 
 Obrolan rapat menawarkan percakapan langsung dengan peserta yang terlihat dalam direktori akun. Tamu dengan tautan berbagi dapat menggunakan obrolan ruang tanpa melihat atau muncul sebagai kandidat percakapan langsung.
 

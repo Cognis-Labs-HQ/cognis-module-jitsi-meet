@@ -30,6 +30,10 @@ Wenn ein Teilnehmer kein Profilbild hat, erhält die Jitsi-Einbettung ein PNG mi
 
 Der Meeting-Chat bietet Direktgespräche mit sichtbaren Teilnehmern aus dem Kontoverzeichnis an. Gäste mit Freigabelink können den Raumchat nutzen und erscheinen weder als Direktchat-Kandidaten noch sehen sie solche Kandidaten.
 
+## Ersatznamen für Teilnehmer übersetzen
+
+Generierte Konferenzavatare verwenden übersetzte Namen, wenn das Profil keinen Namen enthält.
+
 ## Commits
 
 - [652f993](https://github.com/Cognis-Labs-HQ/cognis-module-jitsi-meet/commit/652f993b0a4028c55ebf7a38710bcf48dfb84dc4)

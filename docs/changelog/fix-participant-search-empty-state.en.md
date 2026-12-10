@@ -30,6 +30,10 @@ When a participant has no profile image, the Jitsi embed receives a PNG generate
 
 Meeting Chat offers direct conversations with visible participants from the account directory. Share guests can use the room chat without seeing or appearing as direct-chat candidates.
 
+## Localize participant fallback names
+
+Generated conference avatars use localized names when the profile supplies no name.
+
 ## Commits
 
 - [652f993](https://github.com/Cognis-Labs-HQ/cognis-module-jitsi-meet/commit/652f993b0a4028c55ebf7a38710bcf48dfb84dc4)

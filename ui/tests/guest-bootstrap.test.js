@@ -4,6 +4,7 @@ import { createRuntime } from "../../api/tests/reuse/guest-admission-fixture.js"
 import { createMeetingPayload } from "../../api/reuse/meeting-access.js";
 
 let apiFetch;
+let guestDisplayName = "Fixture Guest";
 const privateRoomRequests = [];
 const resources = {
     "api-client.js": { apiFetch: (...args) => apiFetch(...args) },
@@ -33,7 +34,7 @@ globalThis[Symbol.for("cognis.uiCtx")] = {
                 return {
                     getGuestProfile: async () =>
                         Response.json({
-                            data: { displayName: "Fixture Guest" },
+                            data: { displayName: guestDisplayName },
                         }),
                 };
         },
@@ -52,6 +53,23 @@ test("guest profile uses the mounted meeting's UI resources without another look
     const profile = await fetchCurrentProfile({ shareAccessToken: "fixture" });
     assert.equal(profile.displayName, "Fixture Guest");
     assert.equal(profile.avatarUrl, "");
+});
+
+test("an unnamed share guest uses the localized participant label", async (context) => {
+    guestDisplayName = "";
+    context.after(() => {
+        guestDisplayName = "Fixture Guest";
+    });
+    const profile = await fetchCurrentProfile({
+        i18n: {
+            t: (key) => {
+                assert.equal(key, "module.jitsi.meet.chat.guest");
+                return "Gast";
+            },
+        },
+        shareAccessToken: "fixture",
+    });
+    assert.equal(profile.displayName, "Gast");
 });
 
 test("Meeting Chat opens direct conversations only for visible account participants", async () => {

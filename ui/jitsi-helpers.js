@@ -133,10 +133,12 @@ export function resolveMeetingChatRoomId(meeting) {
 }
 
 export async function fetchCurrentProfile({
+    i18n,
     shareAccessToken = "",
     profileFileNamespace = null,
 } = {}) {
-    if (shareAccessToken) return fetchShareGuestProfile(profileFileNamespace);
+    if (shareAccessToken)
+        return fetchShareGuestProfile({ i18n, profileFileNamespace });
     const response = await profileClient().getCurrentProfile();
     if (!response.ok) return null;
     const payload = await response.json().catch(() => ({ data: null }));
@@ -146,7 +148,7 @@ export async function fetchCurrentProfile({
     const displayName =
         String(profile.displayName ?? profile.handle ?? "").trim() ||
         handle ||
-        "Cognis User";
+        i18n.t("module.jitsi.meet.profile.unnamed");
     const email = typeof profile.email === "string" ? profile.email.trim() : "";
     const avatarKey =
         typeof profile.avatarKey === "string" ? profile.avatarKey.trim() : "";
@@ -168,7 +170,7 @@ export async function fetchCurrentProfile({
  * guest. Returns null when the Share gateway has no guest profile; limited
  * share mounts keep that null identity instead of querying account profiles.
  */
-async function fetchShareGuestProfile(profileFileNamespace) {
+async function fetchShareGuestProfile({ i18n, profileFileNamespace }) {
     let response;
     try {
         response = await shareClient().getGuestProfile();
@@ -184,7 +186,9 @@ async function fetchShareGuestProfile(profileFileNamespace) {
     const payload = await response.json().catch(() => ({ data: null }));
     const profile = payload?.data;
     if (!profile) return null;
-    const displayName = String(profile.displayName ?? "").trim() || "Guest";
+    const displayName =
+        String(profile.displayName ?? "").trim() ||
+        i18n.t("module.jitsi.meet.chat.guest");
     const avatarKey =
         typeof profile.avatarKey === "string" ? profile.avatarKey.trim() : "";
     const avatarUrl =

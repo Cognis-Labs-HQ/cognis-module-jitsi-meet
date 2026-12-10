@@ -2,7 +2,7 @@
     "id": "jitsi-meet",
     "uuid": "f055f2e5-227a-5fb4-b934-5397ec32cf2d",
     "name": "module.jitsi.meet.name",
-    "version": "1.6.35",
+    "version": "1.6.36",
     "class": "extension",
     "coreApiVersion": "v1",
     "capabilities": [
@@ -587,19 +587,19 @@
         },
         {
             "path": "docs/TECHNICAL.de.md",
-            "sha256": "2819a523cf493d4d34b0823195d263fb090ee252fe29b1769bc8bb8fc1f537fd"
+            "sha256": "0266ef93a281c2d2ca5d8298802ea6d26bac9b62c59e7c20f855c428df639de0"
         },
         {
             "path": "docs/TECHNICAL.en.md",
-            "sha256": "befba4b29818155a798a31bc27fd7895dc387033c844369ddf9ed51621def18c"
+            "sha256": "4d05e7f05447dfdae6ed7edc40b73e5e4173f6b8a8b8cba76ebf26277c56db93"
         },
         {
             "path": "docs/TECHNICAL.id.md",
-            "sha256": "757defaa6c4e7040e5ed1311f3b846244066e9bb9776ea93f657f8d7eacb8b2a"
+            "sha256": "2ee0fa24cebc89213327cf3ce0b13ad37c6b5e5d81654d8a035882a9f1f6a90e"
         },
         {
             "path": "docs/TECHNICAL.ja.md",
-            "sha256": "b30a95171c68472f6cd63ca05dbce29c3fc163dc56779cbe9d3fe906fc01d61b"
+            "sha256": "b0b5166e69ab30e59e2aaf6cb62bc1d84216fc4df10d6d8c8a7deb4ead10ccae"
         },
         {
             "path": "docs/USAGE.de.md",
@@ -619,11 +619,11 @@
         },
         {
             "path": "package-lock.json",
-            "sha256": "09f970cbdee6426c1ba9bcb193c5ae3f32651d52edc465cb905b75eb487c45c5"
+            "sha256": "b7c9f5e33372a0c2214a2df6bb426c0fd8019da697bfa48fd8a326fea0e0fdb4"
         },
         {
             "path": "package.json",
-            "sha256": "97f9d06f836f790cacc8a1fc67a0b055f88bc5258f5e93eb7e49aa55e25aad6a"
+            "sha256": "4d7454d492264c918ec04e73eca65e19fd38017cf94a6551c098f24ef8ee6233"
         },
         {
             "path": "routes.json",
@@ -711,7 +711,7 @@
         },
         {
             "path": "ui/app/index.js",
-            "sha256": "bf5f851128d8d34d9db1ccf8d16919a88cee87ca769da0fb9cd495353a63f666"
+            "sha256": "86d2dbb1fa00777465eb759249284eb2104f4cea6b54945e85a5bd9966f3a50c"
         },
         {
             "path": "ui/app/interactive-handlers.js",
@@ -779,23 +779,23 @@
         },
         {
             "path": "ui/jitsi-helpers.js",
-            "sha256": "1ddc538e25c5ade18e855053e521de4b52f52506ef7adb0361c7bbd8b63e66fb"
+            "sha256": "4ece68d5ba1487491bc69b84f936af63104d61307ff4fe7d3853b7adee05dfb0"
         },
         {
             "path": "ui/languages/de/strings.xml",
-            "sha256": "20682fd5f66f9418087755a2faaa1e3d16290d6750b0b5c5fc1ddf689ae37ce9"
+            "sha256": "587ae3def971c830f413493072a689650b0c3869bb145e3494981ca58866fed2"
         },
         {
             "path": "ui/languages/en/strings.xml",
-            "sha256": "7a789bb653d2808dd52dc894a9e502788f35e404d46b242afeba33771e77cec8"
+            "sha256": "84d51b9c4af20ca3a48538c6c197c55017fb20122084a8cb4ed1ed226fc891ff"
         },
         {
             "path": "ui/languages/id/strings.xml",
-            "sha256": "ff3c8e0cf1adb807dc586ba70b067cb00dcc41fbccc1fd78eae810cd55947f73"
+            "sha256": "05e217cdc77444fe065816b7ea059da2822fc857c607251554ef419a9dad6337"
         },
         {
             "path": "ui/languages/ja/strings.xml",
-            "sha256": "8bb22f1b39e9f1297849a0006e8a858e5c107af50dcc26c42b66bc1a01c837c2"
+            "sha256": "31af4c593e9b191a7d3bd4467b3614bbd70ff788d51ab9b2257cb1b5d5a30c37"
         },
         {
             "path": "ui/meeting-embed.js",
@@ -895,7 +895,7 @@
         },
         {
             "path": "ui/tests/guest-bootstrap.test.js",
-            "sha256": "2f3e33879cf92b6744fb65021351c4000369fcfdc6894a0478f1bfc30a43c93e"
+            "sha256": "cab8f65789eb102443573641b046390d5c9e0ccfbf3a4e8d85bedf90affea295"
         },
         {
             "path": "ui/tests/jitsi-storage.test.js",
@@ -915,7 +915,7 @@
         },
         {
             "path": "ui/tests/meeting-runtime-regression.test.js",
-            "sha256": "00f51a0b8cace50a6bef8d28b0ce07344aea73e7d557d01a6ab7b75a6b81046e"
+            "sha256": "9ac3ab007041dc2c3637bac1b2fbf05cf55eaf504f91c69db60b70eaf39966a3"
         },
         {
             "path": "ui/tests/page-markup-localization.test.js",
