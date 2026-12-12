@@ -65,3 +65,21 @@ test("unavailable browser storage is treated as a recoverable fallback", () => {
         unavailable: true,
     });
 });
+
+test("corrupt saved guest settings start without a previous profile", () => {
+    const storage = createStorage(
+        JSON.stringify({
+            "features/base/settings": "broken",
+            displayname: "Previous user",
+        }),
+    );
+
+    assert.deepEqual(clearJitsiAuthenticationSession(storage, {}), {
+        cleared: false,
+        malformed: true,
+        unavailable: false,
+    });
+    assert.deepEqual(JSON.parse(storage.value()), {
+        "features/base/settings": JSON.stringify({ avatarURL: "" }),
+    });
+});

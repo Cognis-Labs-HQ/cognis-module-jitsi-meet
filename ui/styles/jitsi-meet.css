@@ -289,6 +289,10 @@
     place-items: center;
 }
 
+.jitsi-route-root .jitsi-find-participants-avatar[hidden] {
+    display: none;
+}
+
 .jitsi-route-root .jitsi-find-participants-avatar:hover,
 .jitsi-route-root .jitsi-find-participants-avatar:focus-visible {
     background: color-mix(

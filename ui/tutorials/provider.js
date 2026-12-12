@@ -25,7 +25,8 @@ export async function mountProvider(ctx) {
         for (const [name, selector] of Object.entries({
             welcome: ".jitsi-participants-pane",
             meetings: ".jitsi-overlay-active-meetings",
-            participants: ".jitsi-available-participants-column",
+            participants:
+                ".jitsi-available-participants-column:has(#jitsi-find-participants-btn:not([hidden]))",
             start: "#jitsi-start-btn",
         })) {
             targets[name] = (

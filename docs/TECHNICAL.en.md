@@ -143,7 +143,7 @@ The meeting-chat stage is omitted from the path and count while chat is unavaila
 
 The preparation guide is available only while the lobby is rendered and no meeting embed is active. Direct meeting links do not offer lobby-only targets. Leaving the call restores the lobby guide. The live guide uses the module route root as its shared boundary, with a separate visible-meeting condition, so the frame wrapper, sharing actions and optional chat remain reachable. Disabled or hidden chat is excluded from the path and count.
 
-An empty participant directory must not block a standalone meeting. Keep the participant finder mounted when the directory is empty so repeated renders can update the Start button after preflight. A successful preflight permits creation without selected participants; failed preflight still prevents starting. The preparation tutorial explains choosing Start without participants and sharing the link after joining.
+An empty participant directory must not block a standalone meeting. The lobby reads the full eligible directory and renders up to 50 avatars. Search returns up to 50 matches after excluding the requester and reserved participants. The finder stays mounted and is hidden when the eligible directory is empty after current selections. The preparation tutorial only offers the search step when the finder is visible. A successful preflight permits creation without selected participants; failed preflight still prevents starting. The preparation tutorial explains choosing Start without participants and sharing the link after joining.
 
 ### Recovery of deleted meeting and canvas references
 
@@ -161,9 +161,27 @@ The `jitsi-meet:delete-user-activity` hook on `deprovision-user` / `cleanup-depe
 
 The authenticated account retains its existing whitespace normalization and Profile handle resolution. Meeting roster removal, surviving-owner selection, Whiteboard deletion, chatroom deletion, share removal and child-first record deletion keep their established order and error behavior. A missing external resource is logged and cleanup continues; other failures propagate. External effects already completed are not rolled back if a later step fails. Provider lifetime validation occurs before cleanup starts, not as a new account authorization between its committed effects.
 
+### Live Guest Sessions
+
+The provider checks current presence for shared sessions and reports closure when only guests remain. Cognis Share owns the sign-in and registration prompt.
+
+Meeting chat uses the guest name generated for the authorized share session. New messages retain that name after the temporary profile expires.
+
+### Conference avatars
+
+When a participant has no profile image, the Jitsi embed receives a PNG generated from the Cognis profile renderer’s initials and color. Account avatars use the account handle as the color seed, and guest avatars use their generated display name. Jitsi receives a 384 × 384 pixel PNG for generated avatars. For a guest name such as `Guest #854000`, the initials omit the number marker and read `G8`. The meeting label retains the full name. The embed initializes the guest’s avatar from the current Share profile before joining, so other participants receive the image paired with the active display name.
+
+### Direct chat eligibility
+
+Meeting Chat offers direct conversations with visible participants from the account directory. Share guests can use the room chat without seeing or appearing as direct-chat candidates.
+
 ## Security
 
 Resource routes obtain verified guest claims through `share:getGuestClaims`, then check permissions for the exact target and requested action. Account and management routes require an account session. The host must provide the Share guest-admission contract. Shared meetings load resources and Whiteboard availability for the authorized meeting. Requests carry guest credentials in request context.
+
+When Share grants guest access, meeting details and join responses supply the room password to the Jitsi embed. The module authorizes the bound meeting chat through `social:messages:authorizeExternalRoom`. The chat client retrieves the key with the guest credential and keeps it in memory. Calls attached to an existing conversation do not expose that conversation’s key.
+
+The guest profile reuses the avatar namespace loaded for the authorized meeting and issues no second request for meeting UI resources.
 
 Meeting operations retain authenticated account and stored participant checks. Shared meetings retain their token/password requirements; a browser control never grants meeting authority. Configuration and administrative recovery retain administrator guards. Logs omit room passwords, authentication tokens and private chat payloads.
 

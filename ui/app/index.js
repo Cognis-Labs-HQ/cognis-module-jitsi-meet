@@ -1,3 +1,4 @@
+import { loadParticipantDirectory } from "./reuse/participant-directory.js";
 import { logUi, openErrorPopup, showToast } from "../reuse/feedback.js";
 import { messagesClient } from "../reuse/gateway-clients.js";
 import { importReuseModule, uiCtx } from "../reuse/resources.js";
@@ -7,7 +8,6 @@ import { resolveThemeMode } from "../meeting-embed.js";
 import { createMeetingPageElements } from "../page-elements.js";
 import {
     fetchCurrentProfile,
-    fetchParticipants,
     loadMessageReactionsController,
     loadMessageUiResources,
     normalizeMeetingId,
@@ -140,7 +140,6 @@ export async function mount(
         privateChatUsername: "",
         lastMeetingChatRoomId: "",
         lastMeetingParticipants: [],
-        chatParticipantEntries: [],
         includeMeetingChat: !(
             componentWindow && focusState?.disposableMeeting === true
         ),
@@ -400,23 +399,20 @@ export async function mount(
         includeChat: state.includeMeetingChat,
     });
     if (state.voipCall) elements.splice(0, 1);
-    const [allParticipants, currentProfile] = await Promise.all([
-        limitedShareView ? Promise.resolve([]) : fetchParticipants(""),
+    const [participantDirectory, currentProfile] = await Promise.all([
+        limitedShareView
+            ? Promise.resolve([])
+            : loadParticipantDirectory(apiFetch, { signal }),
         fetchCurrentProfile({
             shareAccessToken: state.shareAccessToken,
+            i18n,
+            profileFileNamespace: messageUiResources.profileFileNamespace,
         }),
     ]);
     if (signal?.aborted) return;
     state.currentProfile = currentProfile;
-    state.allParticipants = allParticipants
-        .map((entry) => ({
-            username: normalizeUsername(entry?.handle ?? entry?.username ?? ""),
-            displayName: String(entry?.displayName ?? entry?.handle ?? ""),
-            avatarKey:
-                typeof entry?.avatarKey === "string" ? entry.avatarKey : null,
-        }))
-        .filter((entry) => Boolean(entry.username))
-        .sort((left, right) => left.username.localeCompare(right.username));
+    state.participantDirectoryUnavailable = participantDirectory === null;
+    state.allParticipants = participantDirectory ?? [];
     state.availableParticipants = state.allParticipants.map((entry) => ({
         ...entry,
     }));

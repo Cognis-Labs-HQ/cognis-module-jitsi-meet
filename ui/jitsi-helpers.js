@@ -5,7 +5,10 @@ import {
     shareClient,
 } from "./reuse/gateway-clients.js";
 import { importReuseModule } from "./reuse/resources.js";
-import { buildProfileAvatarMarkup } from "./app/profile-avatars.js";
+import {
+    buildConferenceInitialsAvatar,
+    buildProfileAvatarMarkup,
+} from "./app/profile-avatars.js";
 
 const [{ apiFetch }, { normalizeUsername }] = await Promise.all([
     importReuseModule("api-client.js"),
@@ -129,28 +132,32 @@ export function resolveMeetingChatRoomId(meeting) {
     return match ? normalizeChatRoomId(decodeURIComponent(match[1])) : "";
 }
 
-export async function fetchCurrentProfile({ shareAccessToken = "" } = {}) {
-    if (shareAccessToken) return fetchShareGuestProfile();
+export async function fetchCurrentProfile({
+    i18n,
+    shareAccessToken = "",
+    profileFileNamespace = null,
+} = {}) {
+    if (shareAccessToken)
+        return fetchShareGuestProfile({ i18n, profileFileNamespace });
     const response = await profileClient().getCurrentProfile();
     if (!response.ok) return null;
     const payload = await response.json().catch(() => ({ data: null }));
     const profile = payload?.data;
     if (!profile) return null;
     const handle = normalizeUsername(profile.handle ?? "");
-    const displayName = String(
-        profile.displayName ?? profile.handle ?? "",
-    ).trim();
+    const displayName =
+        String(profile.displayName ?? profile.handle ?? "").trim() ||
+        handle ||
+        i18n.t("module.jitsi.meet.profile.unnamed");
     const email = typeof profile.email === "string" ? profile.email.trim() : "";
     const avatarKey =
         typeof profile.avatarKey === "string" ? profile.avatarKey.trim() : "";
-    const messageUiResources = await loadMessageUiResources();
-    const avatarUrl = buildFileUrl(
-        messageUiResources.profileFileNamespace,
-        avatarKey,
-    );
+    const avatarUrl =
+        buildFileUrl(profileFileNamespace, avatarKey) ||
+        buildConferenceInitialsAvatar(displayName, handle);
     return {
         handle,
-        displayName: displayName || handle || "Cognis User",
+        displayName,
         email,
         avatarKey: avatarKey ?? null,
         avatarUrl,
@@ -163,15 +170,15 @@ export async function fetchCurrentProfile({ shareAccessToken = "" } = {}) {
  * guest. Returns null when the Share gateway has no guest profile; limited
  * share mounts keep that null identity instead of querying account profiles.
  */
-async function fetchShareGuestProfile() {
+async function fetchShareGuestProfile({ i18n, profileFileNamespace }) {
     let response;
     try {
         response = await shareClient().getGuestProfile();
     } catch (error) {
-        void logUi("error", "Share guest profile loading failed.", {
+        void logUi("error", "jitsi_share_guest_profile_load_failed", {
             component: "module:jitsi-meet",
             operation: "load_share_guest_profile",
-            error: error instanceof Error ? error.message : String(error),
+            errorName: error?.name,
         });
         return null;
     }
@@ -179,17 +186,20 @@ async function fetchShareGuestProfile() {
     const payload = await response.json().catch(() => ({ data: null }));
     const profile = payload?.data;
     if (!profile) return null;
-    const displayName = String(profile.displayName ?? "Guest").trim();
+    const displayName =
+        String(profile.displayName ?? "").trim() ||
+        i18n.t("module.jitsi.meet.chat.guest");
     const avatarKey =
         typeof profile.avatarKey === "string" ? profile.avatarKey.trim() : "";
-    const messageUiResources = await loadMessageUiResources();
-    const avatarUrl = buildFileUrl(
-        messageUiResources.profileFileNamespace,
-        avatarKey,
-    );
+    const avatarUrl =
+        buildFileUrl(profileFileNamespace, avatarKey) ||
+        buildConferenceInitialsAvatar(
+            displayName.replace(/\s*#+\s*/g, " ").trim(),
+            displayName,
+        );
     return {
         handle: "",
-        displayName: displayName || "Guest",
+        displayName,
         email: "",
         avatarKey: avatarKey || null,
         avatarUrl,
@@ -253,13 +263,4 @@ export function createChatParticipantAvatarButton({
         fallbackClass: "jitsi-chat-participant-avatar-bubble",
     });
     return participantButton;
-}
-
-export async function fetchParticipants(query) {
-    const response = await apiFetch(
-        `/api/v1/modules/jitsi-meet/participants?q=${encodeURIComponent(query)}`,
-    );
-    if (!response.ok) return [];
-    const payload = await response.json().catch(() => ({ data: [] }));
-    return Array.isArray(payload?.data) ? payload.data : [];
 }

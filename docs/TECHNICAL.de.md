@@ -153,7 +153,7 @@ Der Besprechungschat entfällt aus Ablauf und Schrittzahl, solange er nicht verf
 
 Die Vorbereitungsanleitung ist nur bei sichtbarer Lobby ohne aktiven Besprechungsrahmen verfügbar. Direkte Besprechungslinks bieten keine reinen Lobbyziele an. Nach Verlassen des Anrufs ist die Lobbyanleitung wieder verfügbar. Die Anrufanleitung verwendet den Routenbereich des Moduls als gemeinsame Grenze und prüft die Sichtbarkeit der Besprechung getrennt. Dadurch bleiben Rahmen, Freigabeaktionen und optionaler Chat erreichbar. Deaktivierter oder ausgeblendeter Chat entfällt aus Ablauf und Schrittzahl.
 
-Ein leeres Teilnehmerverzeichnis darf eine eigenständige Besprechung nicht blockieren. Die Teilnehmersuche bleibt auch bei leerem Verzeichnis eingebunden, damit erneute Darstellungen die Startschaltfläche nach der Vorprüfung aktualisieren können. Eine erfolgreiche Vorprüfung erlaubt das Erstellen ohne ausgewählte Teilnehmer; eine fehlgeschlagene verhindert den Start weiterhin. Die Vorbereitungsanleitung erklärt das Starten ohne Teilnehmer und das Teilen des Links nach dem Beitritt.
+Ein leeres Teilnehmerverzeichnis darf eine eigenständige Besprechung nicht blockieren. Die Lobby lädt das vollständige Verzeichnis der auswählbaren Teilnehmer und zeigt bis zu 50 Avatare an. Die Suche liefert bis zu 50 Treffer nach Ausschluss des eigenen Kontos und reservierter Teilnehmer. Die Suche bleibt eingebunden und wird ausgeblendet, wenn nach der aktuellen Auswahl keine Teilnehmer mehr verfügbar sind. Die Vorbereitungsanleitung zeigt den Suchschritt nur bei sichtbarer Suche. Eine erfolgreiche Vorprüfung erlaubt das Erstellen ohne ausgewählte Teilnehmer; eine fehlgeschlagene verhindert den Start weiterhin. Die Vorbereitungsanleitung erklärt das Starten ohne Teilnehmer und das Teilen des Links nach dem Beitritt.
 
 ### Von Auth bestätigte Kontolöschung
 
@@ -161,9 +161,27 @@ Der Hook `jitsi-meet:delete-user-activity` in `deprovision-user` / `cleanup-depe
 
 Für das bestätigte Konto bleiben das Entfernen umgebender Leerzeichen und die Auflösung des Profile-Handles erhalten. Teilnehmerbereinigung, Auswahl eines verbleibenden Besitzers, Whiteboard-, Chatraum- und Freigabelöschung sowie das Löschen abhängiger Datensätze vor dem Meeting behalten ihre Reihenfolge und Fehlerbehandlung. Fehlende externe Ressourcen werden protokolliert und übersprungen; andere Fehler werden weitergegeben. Bereits abgeschlossene externe Änderungen werden bei einem späteren Fehler nicht zurückgerollt. Die Lebensdauer des Anbieters wird vor Beginn geprüft, nicht als erneute Kontoautorisierung zwischen bereits ausgeführten Änderungen.
 
+### Live-Sitzungen für Gäste
+
+Der Anbieter prüft die aktuelle Anwesenheit und meldet das Ende der freigegebenen Sitzung, wenn nur noch Gäste anwesend sind. Cognis Share zeigt die Anmelde- und Registrierungsoptionen an.
+
+Der Besprechungschat verwendet den generierten Namen der Gastsitzung. Neue Nachrichten behalten den Namen nach Ablauf des temporären Profils.
+
+### Konferenzavatare
+
+Wenn ein Teilnehmer kein Profilbild hat, erhält die Jitsi-Einbettung ein PNG mit den Initialen und der Farbe des Cognis-Profilrenderers. Als Grundlage für die Farbe dient bei Konten der Benutzername und bei Gästen der generierte Anzeigename. Jitsi erhält für generierte Avatare ein PNG mit 384 × 384 Pixeln. Bei einem Gastnamen wie `Guest #854000` überspringen die Initialen das Nummernzeichen und lauten `G8`. In der Besprechung bleibt der vollständige Name sichtbar. Die Einbettung initialisiert den Gastavatar vor dem Beitritt aus dem aktuellen Freigabeprofil. So erhalten die anderen Teilnehmenden das Bild zum aktiven Anzeigenamen.
+
+### Zugriff auf Direktchats
+
+Der Meeting-Chat bietet Direktgespräche mit sichtbaren Teilnehmern aus dem Kontoverzeichnis an. Gäste mit Freigabelink können den Raumchat nutzen und erscheinen weder als Direktchat-Kandidaten noch sehen sie solche Kandidaten.
+
 ## Sicherheit
 
 Ressourcenrouten lesen verifizierte Gastansprüche über `share:getGuestClaims` und prüfen anschließend die Berechtigungen für das konkrete Ziel und die angeforderte Aktion. Konten- und Verwaltungsrouten erfordern eine Kontositzung. Der Host muss den Share-Vertrag für den Gastzugang bereitstellen. Freigegebene Meetings laden Ressourcen und die Whiteboard-Verfügbarkeit nur für das autorisierte Meeting. Die Zugangsdaten werden im Anfragekontext übertragen.
+
+Nach der Gastfreigabe durch Share liefern die Meetingdetails und die Beitrittsantwort das Raumpasswort an die Jitsi-Einbettung. Das Modul autorisiert den gebundenen Meetingchat über `social:messages:authorizeExternalRoom`. Der Client ruft den Schlüssel mit dem Gastnachweis ab und hält ihn im Arbeitsspeicher. Bei Anrufen aus einer bestehenden Unterhaltung wird deren Schlüssel nicht ausgegeben.
+
+Das Gastprofil nutzt den bereits für das autorisierte Meeting geladenen Avatar-Namensraum und fragt die UI-Ressourcen des Meetings nicht erneut ab.
 
 Konferenzaktionen bewahren authentifizierte Konto- und gespeicherte Teilnehmerprüfungen. Geteilte Konferenzen behalten Token- und Passwortregeln; eine Browserschaltfläche erteilt keine Zugriffsrechte. Konfiguration und Wiederherstellung behalten Administratorprüfungen. Raumkennwörter, Tokens und private Chatdaten gehören nicht in Protokolle.
 

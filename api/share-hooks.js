@@ -84,6 +84,40 @@ async function resolveMeetingRequesterAccess({
 export function registerShareFlowHooks(ctx) {
     const resolveShareGuestId = (claims) =>
         ctx.getCapability("share:resolveGuestId")?.(claims) ?? "";
+    if (ctx.flow.exists("share:guestSessionStatus")) {
+        ctx.flow.extend(
+            "share:guestSessionStatus",
+            "resolve",
+            { id: "jitsi-meet:resolve-shared-session-status" },
+            async ({ input }) => {
+                if (input?.resourceType !== "meeting") return null;
+                const databaseExecutor = ctx.getCapability("db:executor");
+                if (!databaseExecutor) return null;
+                const store = resolveStore(
+                    databaseExecutor,
+                    ctx.getCapability("logging:log"),
+                    ctx.getCapability("reuse:generatePassphrase"),
+                    ctx.getCapability("social:profile:identity"),
+                );
+                await store.ensureSchema();
+                const meeting = await store.getMeetingById(input.resourceId);
+                if (!meeting) return { closed: true };
+                const [state, presence] = await Promise.all([
+                    store.getMeetingState(meeting.id),
+                    store.listPresence(meeting.id),
+                ]);
+                const active = store.filterCurrentPresenceEntries(presence);
+                return {
+                    closed:
+                        Boolean(state.endedAt) ||
+                        (active.length > 0 &&
+                            active.every(({ username }) =>
+                                username.startsWith("guest:"),
+                            )),
+                };
+            },
+        );
+    }
     if (
         !ctx.flow.exists("mint-share-token") ||
         !ctx.flow.exists("resolve-share-token")
@@ -358,6 +392,7 @@ export function registerShareFlowHooks(ctx) {
                 }
                 return {
                     mountScriptUrl: "/static/modules/jitsi-meet/app/index.js",
+                    liveSession: true,
                     stringsBaseUrl: ["/static/modules/jitsi-meet/languages"],
                     stylesheetUrls: [
                         "/static/modules/jitsi-meet/styles/jitsi-meet.css",

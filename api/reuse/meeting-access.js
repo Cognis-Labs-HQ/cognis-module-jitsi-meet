@@ -258,6 +258,7 @@ export function createShareGuestMeetingAccessResolver(resolveCapability) {
         return {
             isGuest: claims?.purpose === "share" || access?.shareGuest === true,
             allowed: access?.authorized === true,
+            ...(access?.displayName ? { displayName: access.displayName } : {}),
             tokenRecord: null,
         };
     };

@@ -128,6 +128,7 @@ function createFlowHarness(executor, profileStore = createProfileStore()) {
         ],
         "revoke-share-token": ["authorize-revocation"],
         "resolve-share-approval-targets": ["resolve-targets"],
+        "share:guestSessionStatus": ["resolve"],
     };
     const handlers = new Map();
     const flow = {
@@ -233,6 +234,28 @@ async function invokeRoute(handler, { method, url, claims, body }) {
         body: response.body ? JSON.parse(response.body) : null,
     };
 }
+
+test("the meeting share status closes after the last account participant leaves", async () => {
+    const executor = new MeetingExecutor();
+    const { ctx } = createFlowHarness(executor);
+    const status = async (resourceType = "meeting") =>
+        (
+            await ctx.flow.run("share:guestSessionStatus", {
+                resourceType,
+                resourceId: "meeting-1",
+            })
+        ).stageResults.resolve[0];
+    const current = { active: 1, last_seen_at: new Date().toISOString() };
+    assert.deepEqual(await status(), { closed: false });
+    executor.presenceRows = [
+        { ...current, username: "alice" },
+        { ...current, username: "guest:visitor" },
+    ];
+    assert.deepEqual(await status(), { closed: false });
+    executor.presenceRows.shift();
+    assert.deepEqual(await status(), { closed: true });
+    assert.equal(await status("calendar"), null);
+});
 
 test("jitsi share hooks let participants mint and revoke meeting shares", async () => {
     const { ctx } = createFlowHarness(new MeetingExecutor());

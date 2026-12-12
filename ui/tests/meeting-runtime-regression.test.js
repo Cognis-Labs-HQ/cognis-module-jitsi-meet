@@ -166,7 +166,7 @@ test("limited share mounts never request account profile or participant data", (
 
     assert.match(
         appSource,
-        /limitedShareView \? Promise\.resolve\(\[\]\) : fetchParticipants\(""\)/,
+        /limitedShareView\s*\? Promise\.resolve\(\[\]\)\s*: loadParticipantDirectory\(apiFetch, \{ signal \}\)/,
     );
     assert.match(
         appSource,
@@ -174,7 +174,7 @@ test("limited share mounts never request account profile or participant data", (
     );
     assert.match(
         helperSource,
-        /if \(shareAccessToken\) return fetchShareGuestProfile\(\);[\s\S]*profileClient\(\)\.getCurrentProfile\(\)/,
+        /if \(shareAccessToken\)\s+return fetchShareGuestProfile\(\{ i18n, profileFileNamespace \}\);[\s\S]*profileClient\(\)\.getCurrentProfile\(\)/,
     );
 });
 

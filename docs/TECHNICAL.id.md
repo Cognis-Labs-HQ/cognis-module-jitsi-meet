@@ -147,7 +147,7 @@ Langkah chat rapat dihilangkan dari alur dan jumlah langkah selama chat tidak te
 
 Panduan persiapan hanya tersedia saat lobi terlihat dan sematan rapat tidak aktif. Tautan langsung ke rapat tidak menawarkan target khusus lobi. Setelah meninggalkan panggilan, panduan lobi tersedia kembali. Panduan panggilan memakai akar rute modul sebagai batas bersama dan memeriksa visibilitas rapat secara terpisah, sehingga bingkai, aksi berbagi, dan obrolan opsional tetap terjangkau. Obrolan yang dinonaktifkan atau disembunyikan dikeluarkan dari alur dan jumlah langkah.
 
-Direktori peserta kosong tidak boleh menghalangi rapat mandiri. Pencari peserta tetap terpasang saat direktori kosong agar render berulang dapat memperbarui tombol Mulai setelah pemeriksaan awal. Pemeriksaan berhasil mengizinkan pembuatan tanpa peserta terpilih; pemeriksaan gagal tetap mencegah mulai. Panduan persiapan menjelaskan Mulai tanpa peserta dan membagikan tautan setelah bergabung.
+Direktori peserta kosong tidak boleh menghalangi rapat mandiri. Lobi memuat seluruh daftar peserta yang dapat dipilih dan menampilkan hingga 50 avatar. Pencarian mengembalikan hingga 50 hasil setelah mengecualikan pemohon dan peserta yang sudah dipesan. Tombol pencarian tetap terpasang dan disembunyikan jika semua peserta yang memenuhi syarat sudah dipilih. Panduan persiapan menampilkan langkah pencarian hanya saat tombol terlihat. Pemeriksaan berhasil mengizinkan pembuatan tanpa peserta terpilih; pemeriksaan gagal tetap mencegah mulai. Panduan persiapan menjelaskan Mulai tanpa peserta dan membagikan tautan setelah bergabung.
 
 ### Pemulihan referensi rapat dan kanvas yang dihapus
 
@@ -165,9 +165,27 @@ Hook `jitsi-meet:delete-user-activity` pada `deprovision-user` / `cleanup-depend
 
 Akun yang telah dikonfirmasi tetap memakai penghapusan spasi di tepi dan resolusi handle Profile yang ada. Penghapusan peserta rapat, pemilihan pemilik yang tersisa, penghapusan Whiteboard, ruang percakapan, pembagian akses, dan catatan turunan sebelum catatan rapat mempertahankan urutan serta penanganan kesalahannya. Sumber daya eksternal yang sudah tidak ada dicatat dan pembersihan berlanjut; kesalahan lain diteruskan. Perubahan eksternal yang sudah selesai tidak dibatalkan jika langkah berikutnya gagal. Masa aktif penyedia diperiksa sebelum pembersihan dimulai, bukan sebagai otorisasi akun baru di antara perubahan yang sudah dijalankan.
 
+### Sesi Langsung untuk Tamu
+
+Penyedia memeriksa kehadiran terkini dan melaporkan akhir sesi bersama saat hanya tamu yang tersisa. Cognis Share menampilkan pilihan masuk atau mendaftar.
+
+Obrolan rapat menggunakan nama tamu yang dihasilkan untuk sesi berbagi. Pesan baru mempertahankan nama tersebut setelah profil sementara kedaluwarsa.
+
+### Avatar konferensi
+
+Jika peserta tidak memiliki gambar profil, sematan Jitsi menerima PNG dengan inisial dan warna dari perender profil Cognis. Nama akun menentukan warna untuk pengguna terdaftar, sedangkan nama tampilan yang dihasilkan menentukan warna untuk tamu. Jitsi menerima PNG berukuran 384 × 384 piksel untuk avatar yang dibuat otomatis. Untuk nama tamu seperti `Guest #854000`, inisialnya adalah `G8` karena tanda nomor dilewati. Label di rapat tetap menampilkan nama lengkap. Sematan menginisialisasi avatar tamu dari profil Share yang aktif sebelum bergabung, sehingga peserta lain menerima gambar yang sesuai dengan nama tampilan.
+
+### Kelayakan percakapan langsung
+
+Obrolan rapat menawarkan percakapan langsung dengan peserta yang terlihat dalam direktori akun. Tamu dengan tautan berbagi dapat menggunakan obrolan ruang tanpa melihat atau muncul sebagai kandidat percakapan langsung.
+
 ## Keamanan
 
 Rute sumber daya memperoleh klaim tamu terverifikasi melalui `share:getGuestClaims`, lalu memeriksa izin untuk target dan tindakan yang diminta. Rute akun dan administrasi memerlukan sesi akun. Host harus menyediakan kontrak penerimaan tamu Share. Rapat bersama memuat sumber daya dan ketersediaan papan tulis untuk rapat yang disahkan. Permintaan membawa kredensial tamu dalam konteks permintaan.
+
+Setelah Share memberi akses tamu, respons detail dan gabung rapat memasok sandi ruang ke sematan Jitsi. Modul mengotorisasi chat rapat yang terikat melalui `social:messages:authorizeExternalRoom`. Klien mengambil kunci dengan kredensial tamu dan menyimpannya di memori. Panggilan yang terkait dengan percakapan yang ada tidak mengungkap kunci percakapan itu.
+
+Profil tamu menggunakan namespace avatar yang sudah dimuat untuk rapat yang diotorisasi dan tidak meminta ulang sumber daya UI rapat.
 
 Operasi rapat mempertahankan pemeriksaan akun terautentikasi dan peserta tersimpan. Rapat berbagi tetap mengikuti token serta kata sandi; kontrol peramban tidak memberi otoritas. Konfigurasi dan pemulihan administratif tetap dilindungi administrator. Log tidak memuat kata sandi ruang, token, atau obrolan pribadi.
 

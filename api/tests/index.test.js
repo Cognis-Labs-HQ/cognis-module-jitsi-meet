@@ -225,15 +225,6 @@ test("meeting share guests receive the Jitsi meeting password", () => {
     );
 });
 
-test("jitsi authorizes its scoped guest chat through a neutral Messages contract", () => {
-    const source = readJitsiApiBundle();
-
-    assert.match(source, /social:messages:registerExternalRoomAuthorizer/);
-    assert.match(source, /getMeetingByChatRoomId\(roomId\)/);
-    assert.match(source, /requiredCapability/);
-    assert.match(source, /social:messages:membership/);
-});
-
 test("participant-free meetings delete their identity, shares, and chat when closed", () => {
     const source = readJitsiApiBundle();
 
@@ -269,7 +260,10 @@ test("jitsi participant lookup delegates follow filtering to profile search", ()
     const source = readJitsiApiBundle();
 
     assert.match(source, /includeHidden = hasMinRole\(claims\.role, "admin"\)/);
-    assert.match(source, /profileStore\.searchProfiles\(query, 50, \{/);
+    assert.match(
+        source,
+        /profileStore\.searchProfiles\(\s*query,\s*candidateLimit,\s*\{/,
+    );
     assert.match(source, /followingAccountId: claims\.sub/);
     assert.match(source, /candidateHandles: activeParticipantHandles/);
     assert.match(source, /activeParticipantHandles\.length > 0/);

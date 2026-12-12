@@ -67,7 +67,7 @@ test("meeting participant search preserves follow filtering and omits the curren
     assert.deepEqual(searchCalls, [
         {
             query: "ali",
-            limit: 50,
+            limit: 51,
             options: {
                 includeHidden: false,
                 requesterAccountId: "bob-account",
@@ -208,4 +208,62 @@ test("participant search excludes an authorized meeting using the requester Prof
     );
 
     assert.deepEqual(exclusions, ["authorized-meeting"]);
+});
+
+test("directory and bounded search find eligible users beyond reserved profiles", async () => {
+    const reserved = Array.from(
+        { length: 50 },
+        (_, index) => `reserved-${index}`,
+    );
+    const eligible = Array.from(
+        { length: 53 },
+        (_, index) => `eligible-${index}`,
+    );
+    const profiles = [...reserved, "requester", ...eligible].map((handle) => ({
+        accountId: handle,
+        handle,
+    }));
+    let handler;
+    let payload;
+    registerMeetingParticipantRoutes({
+        router: {
+            get: (_path, callback) => {
+                handler = callback;
+            },
+        },
+        requireAuth: () => ({ sub: "requester", role: "user" }),
+        profileStore: {
+            searchProfiles: async (_query, limit) => profiles.slice(0, limit),
+        },
+        store: {
+            async ensureSchema() {},
+            async listReservedParticipantUsernames() {
+                return reserved;
+            },
+        },
+        normalizeHandleKey: String,
+        hasMinRole: () => false,
+        resolveShareGuestMeetingAccess: async () => ({ isGuest: false }),
+        sendJson: (_response, status, result) => {
+            assert.equal(status, 200);
+            payload = result.data;
+        },
+    });
+
+    await handler(
+        { url: "/api/v1/modules/jitsi-meet/participants?directory=1" },
+        {},
+    );
+    assert.deepEqual(
+        payload.map(({ handle }) => handle),
+        eligible,
+    );
+    await handler(
+        { url: "/api/v1/modules/jitsi-meet/participants?q=eligible" },
+        {},
+    );
+    assert.deepEqual(
+        payload.map(({ handle }) => handle),
+        eligible.slice(0, 50),
+    );
 });

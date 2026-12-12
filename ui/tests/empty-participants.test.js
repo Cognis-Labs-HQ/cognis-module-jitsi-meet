@@ -13,7 +13,7 @@ globalThis[Symbol.for("cognis.uiCtx")] = {
             if (id === "ui:reuse")
                 return { importModule: async (path) => resources[path] };
             if (id === "ui:profileAvatarRenderer")
-                return { hydrate: async () => {} };
+                return { buildMarkup: () => "", hydrate: async () => {} };
             if (id === "ui:log") return () => {};
         },
     },
@@ -22,6 +22,10 @@ class Element {
     children = [];
     disabled = false;
     classList = { toggle() {} };
+    setAttribute() {}
+    appendChild(child) {
+        this.children.push(child);
+    }
     replaceChildren(...children) {
         this.children = children;
     }
@@ -52,10 +56,12 @@ for (const alive of [true, false]) {
                     : controls.get(selector),
         };
         const state = {
+            allParticipants: [],
             availableParticipants: [],
             selectedParticipants: [],
             preflightPassed: false,
         };
+        let directory = [];
         const overlays = [];
         const controller = new AbortController();
         const handlers = createPreflightHandlers({
@@ -63,7 +69,10 @@ for (const alive of [true, false]) {
             state,
             signal: controller.signal,
             i18n: { t: (key) => key },
-            apiFetch: async () => Response.json({ data: { alive } }),
+            apiFetch: async (path) =>
+                Response.json({
+                    data: path.includes("directory=1") ? directory : { alive },
+                }),
             callbacks: {
                 lobbyMessageKey: () =>
                     "module.jitsi.meet.overlay.select.participants",
@@ -88,8 +97,35 @@ for (const alive of [true, false]) {
         );
         handlers.renderParticipants();
         assert.equal(overlays.at(-1).canStart, alive);
+        assert.equal(finder.hidden, true);
+        assert.equal(
+            pool.children[1].textContent,
+            "module.jitsi.meet.participants.available.none",
+        );
+
+        directory = Array.from({ length: 51 }, (_, index) => ({
+            handle: `person-${String(index).padStart(2, "0")}`,
+        }));
+        await handlers.refreshAvailableParticipants();
+        assert.equal(
+            pool.children.length,
+            51,
+            "The preview is capped at 50 people plus the finder",
+        );
+        state.selectedParticipants = state.availableParticipants.slice(0, 50);
+        state.availableParticipants = state.availableParticipants.slice(50);
+        handlers.renderParticipants({ updateStage: false });
+        assert.equal(finder.hidden, false);
         assert.equal(finder.disabled, false);
-        assert.equal(pool.children.length, 2);
+        assert.deepEqual(
+            pool.children.map((child) => child.className),
+            [undefined, "jitsi-participant-avatar"],
+        );
+
+        state.availableParticipants = [];
+        handlers.renderParticipants();
+        assert.equal(finder.hidden, true);
+        assert.equal(overlays.at(-1).canStart, alive);
         controller.abort();
     });
 }

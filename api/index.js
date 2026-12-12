@@ -34,6 +34,7 @@ import { registerPersistedMeetingRoutes } from "./routes/persisted-meeting/index
 import { createGetMeetingChatCapability } from "./meeting-chat-capability.js";
 import { registerJitsiConfigurationApi } from "./reuse/configuration-api.js";
 import { deleteMeetingResources } from "./reuse/meeting-resource-cleanup.js";
+import { registerMeetingChatAccess } from "./reuse/meeting-chat-access.js";
 
 const LIVELINESS_TIMEOUT_MS = 5000;
 const JITSI_PIP_MINIMUM_SIZE = Object.freeze({ width: 400, height: 225 });
@@ -473,24 +474,13 @@ export function registerApiRoutes(router, ctx) {
             log,
         }),
     );
-    const registerExternalRoomAuthorizer = ctx.capabilities?.get?.(
-        "social:messages:registerExternalRoomAuthorizer",
-    );
-    registerExternalRoomAuthorizer?.(
-        async ({ claims, roomId, requiredCapability }) => {
-            const meeting = await store.getMeetingByChatRoomId(roomId);
-            if (!meeting) return { external: false, authorized: false };
-            const access = await resolveShareGuestMeetingAccess({
-                claims,
-                meetingId: meeting.id,
-                requiredCapability,
-            });
-            return {
-                external: access.isGuest === true,
-                authorized: access.allowed === true,
-            };
-        },
-    );
+    registerMeetingChatAccess({
+        ctx,
+        store,
+        getGuestClaims,
+        resolveShareGuestMeetingAccess,
+        log,
+    });
     registerJitsiUiResourcesRoute({
         requireAuth,
         getGuestClaims,

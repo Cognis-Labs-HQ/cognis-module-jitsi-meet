@@ -1,3 +1,4 @@
+import { loadParticipantDirectory } from "./reuse/participant-directory.js";
 import {
     bindMeetingPolling,
     isMeetingOffline,
@@ -29,6 +30,8 @@ export function bindDragCleanup({ signal, cancel }) {
         { signal },
     );
 }
+
+const PARTICIPANT_PREVIEW_LIMIT = 50;
 
 const { normalizeUsername } = await importReuseModule("value-normalizers.js");
 
@@ -127,20 +130,23 @@ export function createPreflightHandlers({
             return;
         }
 
-        if (state.availableParticipants.length === 0) {
+        findButton.hidden = state.availableParticipants.length === 0;
+        if (findButton.hidden) {
             const emptyMessage = document.createElement("p");
             emptyMessage.className =
                 "jitsi-active-meetings-empty jitsi-participants-empty";
             emptyMessage.textContent = i18n.t(
-                "module.jitsi.meet.participants.available.none",
+                state.participantDirectoryUnavailable
+                    ? "ui.reuse.load_failed"
+                    : "module.jitsi.meet.participants.available.none",
             );
             availablePool.replaceChildren(findButton, emptyMessage);
         } else {
             availablePool.replaceChildren(
                 findButton,
-                ...state.availableParticipants.map((entry) =>
-                    createParticipantAvatarElement(entry),
-                ),
+                ...state.availableParticipants
+                    .slice(0, PARTICIPANT_PREVIEW_LIMIT)
+                    .map((entry) => createParticipantAvatarElement(entry)),
             );
         }
         void hydrateProfileAvatars(availablePool).catch((error) =>
@@ -177,9 +183,7 @@ export function createPreflightHandlers({
                 participantSelectionLocked,
             );
         }
-        if (findButton instanceof HTMLButtonElement) {
-            findButton.disabled = utils.isMeetingActive();
-        }
+        findButton.disabled = utils.isMeetingActive();
 
         const participantCount = state.selectedParticipants.length;
         if (updateStage && !utils.isMeetingActive() && !state.meeting?.id) {
@@ -195,16 +199,13 @@ export function createPreflightHandlers({
         if (signal?.aborted || state.shareAccessToken) return;
         const requestSequence = ++participantRefreshSequence;
         const meetingId = String(state.meeting?.id ?? "").trim();
-        const query = meetingId
-            ? `?meetingId=${encodeURIComponent(meetingId)}`
-            : "";
-        const response = await apiFetch(
-            `/api/v1/modules/jitsi-meet/participants${query}`,
-        );
-        if (!response.ok) return;
-        const payload = await response.json().catch(() => ({ data: [] }));
+        const refreshedParticipants = await loadParticipantDirectory(apiFetch, {
+            meetingId,
+            signal,
+        });
         if (
             signal?.aborted ||
+            !refreshedParticipants ||
             requestSequence !== participantRefreshSequence ||
             state.meeting?.id !== (meetingId || undefined)
         )
@@ -212,19 +213,6 @@ export function createPreflightHandlers({
         const selectedByUsername = new Map(
             state.selectedParticipants.map((entry) => [entry.username, entry]),
         );
-        const refreshedParticipants = (
-            Array.isArray(payload?.data) ? payload.data : []
-        )
-            .map((entry) => ({
-                username: normalizeUsername(entry?.handle ?? entry?.username),
-                displayName: String(entry?.displayName ?? entry?.handle ?? ""),
-                avatarKey:
-                    typeof entry?.avatarKey === "string"
-                        ? entry.avatarKey
-                        : null,
-            }))
-            .filter((entry) => entry.username)
-            .sort((left, right) => left.username.localeCompare(right.username));
         const participantSignature = (entries) =>
             entries
                 .map(
@@ -233,11 +221,13 @@ export function createPreflightHandlers({
                 )
                 .join("\u0001");
         if (
+            !state.participantDirectoryUnavailable &&
             participantSignature(refreshedParticipants) ===
-            participantSignature(state.allParticipants)
+                participantSignature(state.allParticipants)
         ) {
             return;
         }
+        state.participantDirectoryUnavailable = false;
         state.allParticipants = refreshedParticipants;
         state.selectedParticipants = state.selectedParticipants.map(
             (entry) =>

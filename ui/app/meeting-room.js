@@ -62,46 +62,12 @@ export function createEmbedHandlers({
             return;
         }
 
-        let jitsiStorage = null;
-        try {
-            jitsiStorage = window.localStorage;
-        } catch (error) {
-            await logUi(
-                "error",
-                "Jitsi session cleanup continued without browser storage.",
-                {
-                    component: "module:jitsi-meet",
-                    operation: "access_jitsi_authentication_session_storage",
-                    meetingId: state.meeting.id,
-                    errorName: error?.name,
-                },
-            );
-        }
-        const sessionCleanup = clearJitsiAuthenticationSession(jitsiStorage);
-        if (sessionCleanup.unavailable && jitsiStorage) {
-            await logUi(
-                "error",
-                "Jitsi session cleanup continued without browser storage.",
-                {
-                    component: "module:jitsi-meet",
-                    operation: "read_jitsi_authentication_session_storage",
-                    meetingId: state.meeting.id,
-                },
-            );
-        } else if (sessionCleanup.malformed) {
-            await logUi("error", "Invalid Jitsi local storage was ignored.", {
-                component: "module:jitsi-meet",
-                operation: "clear_stale_jitsi_authentication_session",
-                meetingId: state.meeting.id,
-            });
-        }
-
         const createKeyringScope = uiCtx.capabilities.get(
             "keyring:forComponent",
         );
-        const meetingKeyring = createKeyringScope?.(
-            i18n.t("ui.reuse.meetings"),
-        );
+        const meetingKeyring = state.shareAccessToken
+            ? null
+            : createKeyringScope?.(i18n.t("ui.reuse.meetings"));
         const meetingKeyringId = `meeting:${state.meeting.id}:password`;
         const meetingProcess = i18n
             .t("module.jitsi.meet.keyring.request.process")
@@ -112,19 +78,22 @@ export function createEmbedHandlers({
         const suppliedMeetingPassword = String(
             state.meeting.meetingPassword ?? "",
         ).trim();
-        let meetingPassword = String(
-            (await meetingKeyring?.resolve(meetingKeyringId, {
-                fallback: () => suppliedMeetingPassword || null,
-                request: {
-                    action: i18n.t("ui.reuse.join"),
-                    process: meetingProcess,
-                },
-                metadata: {
-                    label:
-                        state.meeting.meetingName || i18n.t("ui.reuse.meeting"),
-                },
-            })) || suppliedMeetingPassword,
-        ).trim();
+        let meetingPassword = state.shareAccessToken
+            ? suppliedMeetingPassword
+            : String(
+                  (await meetingKeyring?.resolve(meetingKeyringId, {
+                      fallback: () => suppliedMeetingPassword || null,
+                      request: {
+                          action: i18n.t("ui.reuse.join"),
+                          process: meetingProcess,
+                      },
+                      metadata: {
+                          label:
+                              state.meeting.meetingName ||
+                              i18n.t("ui.reuse.meeting"),
+                      },
+                  })) || suppliedMeetingPassword,
+              ).trim();
         if (!isCurrent()) return;
         if (
             meetingKeyring &&
@@ -151,10 +120,43 @@ export function createEmbedHandlers({
         let submittedStoredPassword = false;
         const themeMode = resolveThemeMode();
         const defaultBackground = resolveJitsiDefaultBackground(themeMode);
+        let jitsiStorage = null;
+        try {
+            jitsiStorage = window.localStorage;
+        } catch (error) {
+            void logUi("error", "jitsi_embed_storage_unavailable", {
+                component: "module:jitsi-meet",
+                operation: "access_jitsi_authentication_session_storage",
+                meetingId: state.meeting.id,
+                errorName: error?.name,
+            });
+        }
+        const sessionCleanup = clearJitsiAuthenticationSession(
+            jitsiStorage,
+            state.shareAccessToken ? (state.currentProfile ?? {}) : null,
+        );
+        if (sessionCleanup.unavailable && jitsiStorage) {
+            void logUi("error", "jitsi_embed_storage_unavailable", {
+                component: "module:jitsi-meet",
+                operation: "read_jitsi_authentication_session_storage",
+                meetingId: state.meeting.id,
+            });
+        } else if (sessionCleanup.malformed) {
+            void logUi("error", "jitsi_embed_storage_invalid", {
+                component: "module:jitsi-meet",
+                operation: "clear_stale_jitsi_authentication_session",
+                meetingId: state.meeting.id,
+            });
+        }
+
+        if (!isCurrent()) return;
         const apiInstance = new window.JitsiMeetExternalAPI(meetingHost, {
             roomName,
             parentNode: frame,
             configOverwrite: {
+                ...(state.shareAccessToken
+                    ? { useHostPageLocalStorage: true }
+                    : {}),
                 prejoinConfig: {
                     enabled: false,
                 },
@@ -405,6 +407,21 @@ export function createEmbedHandlers({
         });
         apiInstance.addEventListener("passwordRequired", async () => {
             utils.deferAloneParticipantPrompt();
+            if (
+                state.shareAccessToken &&
+                (submittedStoredPassword || !meetingPassword)
+            ) {
+                void logUi("error", "jitsi_guest_meeting_password_rejected", {
+                    component: "module:jitsi-meet",
+                    operation: "submitGuestMeetingPassword",
+                    meetingId,
+                    credentialSupplied: Boolean(meetingPassword),
+                });
+                showToast(i18n.t("module.jitsi.meet.overlay.join.failed"), {
+                    variant: "error",
+                });
+                return;
+            }
             if (submittedStoredPassword) {
                 const replacement = await meetingKeyring.resolve(
                     meetingKeyringId,

@@ -7,11 +7,13 @@ let previousDocument;
 let lobby;
 let frame;
 let lobbyRendered;
+let finderVisible;
 beforeEach(() => {
     previousDocument = globalThis.document;
     lobby = true;
     frame = false;
     lobbyRendered = true;
+    finderVisible = true;
     globalThis.document = {
         querySelector: (selector) =>
             selector.includes("#jitsi-overlay")
@@ -21,7 +23,11 @@ beforeEach(() => {
                 : frame
                   ? {}
                   : null,
-        querySelectorAll: () => [{ id: "visible-target" }],
+        querySelectorAll: (selector) =>
+            selector.includes("#jitsi-find-participants-btn:not([hidden])") &&
+            !finderVisible
+                ? []
+                : [{ id: "visible-target" }],
     };
 });
 afterEach(() => {
@@ -247,5 +253,21 @@ test("a visible reconnect overlay does not offer lobby guidance during a call", 
     const dispose = await mountProvider(state.ctx);
     assert.equal(state.play.available(), false);
     assert.equal(state.resolvers.get("meetings")(), null);
+    dispose();
+});
+
+test("preparation includes participant search only while the finder is visible", async () => {
+    const state = fixture();
+    const dispose = await mountProvider(state.ctx);
+    const step = state.play.steps.find(({ id }) => id === "participants");
+    const targetAvailable = () =>
+        Boolean(state.resolvers.get("participants")());
+    assert.equal(step.when({ targetAvailable: targetAvailable() }), true);
+    finderVisible = false;
+    assert.equal(step.when({ targetAvailable: targetAvailable() }), false);
+    assert.equal(state.play.available(), true);
+    assert.ok(state.resolvers.get("start")());
+    finderVisible = true;
+    assert.equal(step.when({ targetAvailable: targetAvailable() }), true);
     dispose();
 });
