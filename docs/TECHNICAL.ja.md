@@ -15,7 +15,7 @@ cognisctl modules:jitsi-meet:meetings:upcoming
 cognisctl modules:jitsi-meet:participants <meeting-id>
 ```
 
-ログイン後の一覧は `/meetings`、選択した会議は `/meeting` を使い、通常のユーザー役割が必要です。リンク共有での表示はShare契約でアクセスを確認します。
+ログイン後の一覧は `/meetings`、選択した会議は `/meeting` を使い、通常のユーザー役割が必要です。リンク共有での表示はShare契約でアクセスを確認します。ナビゲーションの `ui:navbarLinks` は表示言語に応じてホストの `ui.reuse.meetings` を参照します。
 
 ## 設定
 

@@ -19,7 +19,7 @@ cognisctl modules:jitsi-meet:meetings:upcoming
 cognisctl modules:jitsi-meet:participants <meeting-id>
 ```
 
-Signed-in pages use `/meetings` for the collection and `/meeting` for a selected conference. These routes require the normal user role; link-share rendering resolves access through the Share contract.
+Signed-in pages use `/meetings` for the collection and `/meeting` for a selected conference. These routes require the normal user role; link-share rendering resolves access through the Share contract. The `ui:navbarLinks` contribution uses the host key `ui.reuse.meetings` for the active interface locale.
 
 ## Configuration
 
