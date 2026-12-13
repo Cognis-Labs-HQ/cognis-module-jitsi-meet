@@ -15,7 +15,7 @@ cognisctl modules:jitsi-meet:meetings:upcoming
 cognisctl modules:jitsi-meet:participants <meeting-id>
 ```
 
-Halaman pengguna masuk memakai `/meetings` untuk koleksi dan `/meeting` untuk konferensi pilihan. Rute ini memerlukan peran pengguna biasa; tampilan berbagi tautan mengotorisasi melalui kontrak Share.
+Halaman pengguna masuk memakai `/meetings` untuk koleksi dan `/meeting` untuk konferensi pilihan. Rute ini memerlukan peran pengguna biasa; tampilan berbagi tautan mengotorisasi melalui kontrak Share. Entri `ui:navbarLinks` menggunakan kunci `ui.reuse.meetings` sesuai bahasa antarmuka.
 
 ## Konfigurasi
 

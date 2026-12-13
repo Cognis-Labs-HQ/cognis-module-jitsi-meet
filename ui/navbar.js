@@ -6,7 +6,7 @@ const [{ apiFetch }, { createI18n }] = await Promise.all([
     importReuseModule("i18n.js"),
 ]);
 const i18n = await createI18n({
-    componentStringBaseUrls: ["/static/modules/jitsi-meet/languages"],
+    persistLocale: false,
 });
 const MEETINGS_PATHS = new Set(["/meeting", "/meetings"]);
 
@@ -16,6 +16,7 @@ export function mountProvider(ctx) {
         throw new Error("Required UI capability unavailable: ui:navbarLinks");
     const link = {
         href: "/meetings",
+        labelKey: "ui.reuse.meetings",
         label: i18n.t("ui.reuse.meetings"),
         visible: true,
     };

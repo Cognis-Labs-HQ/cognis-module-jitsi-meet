@@ -15,7 +15,7 @@ cognisctl modules:jitsi-meet:meetings:upcoming
 cognisctl modules:jitsi-meet:participants <meeting-id>
 ```
 
-Angemeldete Nutzer verwenden `/meetings` für die Übersicht und `/meeting` für eine ausgewählte Konferenz. Diese Routen verlangen die normale Nutzerrolle; Linkfreigaben lösen den Zugriff über den Share-Vertrag auf.
+Angemeldete Nutzer verwenden `/meetings` für die Übersicht und `/meeting` für eine ausgewählte Konferenz. Diese Routen verlangen die normale Nutzerrolle; Linkfreigaben lösen den Zugriff über den Share-Vertrag auf. Der Eintrag in `ui:navbarLinks` verwendet den Schlüssel `ui.reuse.meetings` in der Sprache der Oberfläche.
 
 ## Konfiguration
 

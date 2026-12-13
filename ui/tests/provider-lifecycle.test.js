@@ -52,6 +52,10 @@ test("navbar provider releases its link and cancels listeners before re-enable",
     };
     const release = mountProvider(ctx);
     assert.equal(links.get("jitsi-meet:meetings").href, "/meetings");
+    assert.equal(
+        links.get("jitsi-meet:meetings").labelKey,
+        "ui.reuse.meetings",
+    );
     window.location.pathname = "/meetings";
     window.dispatchEvent(new Event("popstate"));
     await new Promise((resolve) => setImmediate(resolve));
