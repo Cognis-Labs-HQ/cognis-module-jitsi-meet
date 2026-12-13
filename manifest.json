@@ -2,7 +2,7 @@
     "id": "jitsi-meet",
     "uuid": "f055f2e5-227a-5fb4-b934-5397ec32cf2d",
     "name": "module.jitsi.meet.name",
-    "version": "1.6.37",
+    "version": "1.6.38",
     "class": "extension",
     "coreApiVersion": "v1",
     "capabilities": [
@@ -619,11 +619,11 @@
         },
         {
             "path": "package-lock.json",
-            "sha256": "90a40ac496fa3432a996481cac917b22d94b78282dd97d9c2be81a629c8b2b2a"
+            "sha256": "49f95de1414b5b3ef657144cc075d4803f534b5f65305e8c396fb8464ab94b9c"
         },
         {
             "path": "package.json",
-            "sha256": "c7c1d2559708dd50a340db13cd3d17f3a3792fd7de1d86a6db06ebf35127a95f"
+            "sha256": "7e77ce1bc4b608260e94699ae2aa7933fec1b2c3157cdc74de7287472d099b59"
         },
         {
             "path": "routes.json",
@@ -819,7 +819,7 @@
         },
         {
             "path": "ui/reuse/feedback.js",
-            "sha256": "934e3aeab3815ffac1a7174aef35f55864c32621d4e2a8d60f13cdac0a00fb22"
+            "sha256": "d0dc70b4632ad29b53799439efdafcb956e20e22d2c675a9f1dcc4aff9147082"
         },
         {
             "path": "ui/reuse/gateway-clients.js",
@@ -903,7 +903,7 @@
         },
         {
             "path": "ui/tests/localization-quality.test.js",
-            "sha256": "fba31d4c1ef5e38790f7210dcefa9a44f44cf3b5bd46ce2d5b100b523ced6af4"
+            "sha256": "47ce79437538dec7bb7fdbe2bdc0200bd406237f5648157ab1a24cc22b5b4182"
         },
         {
             "path": "ui/tests/meeting-overlay.test.js",
