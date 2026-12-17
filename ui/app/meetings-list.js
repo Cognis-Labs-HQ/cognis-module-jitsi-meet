@@ -931,7 +931,7 @@ export function createMeetingHandlers({
         if (state.preflightPassed && participantCount === 0) {
             return "module.jitsi.meet.overlay.ready.without.participants";
         }
-        if (state.preflightPassed || participantCount > 0) {
+        if (state.preflightPassed && participantCount > 0) {
             return "module.jitsi.meet.overlay.ready.to.start";
         }
         return "module.jitsi.meet.overlay.select.participants";

@@ -188,7 +188,9 @@ export function createPreflightHandlers({
         const participantCount = state.selectedParticipants.length;
         if (updateStage && !utils.isMeetingActive() && !state.meeting?.id) {
             utils.updateOverlay({
-                message: i18n.t(callbacks.lobbyMessageKey(participantCount)),
+                message: i18n
+                    .t(callbacks.lobbyMessageKey(participantCount))
+                    .replace("{{count}}", String(participantCount)),
                 canStart: state.preflightPassed && !state.meeting?.id,
             });
         }

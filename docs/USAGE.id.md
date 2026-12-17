@@ -11,7 +11,7 @@ Administrator harus mengonfigurasi server Jitsi yang dapat dijangkau dan mengakt
 ## Contoh
 
 1. Sebagai administrator, buka pengaturan Jitsi Meet, masukkan alamat HTTP(S) instansinya, jalankan uji aktivasi lalu aktifkan modul. Mengganti instansi yang sudah tersimpan menghapus data pertemuan milik modul ini; pertimbangkan akibatnya sebelum menyimpan pengganti.
-2. Buka Pertemuan. Pilih peserta untuk pertemuan tersimpan atau kosongkan pilihan untuk pertemuan mandiri. Tunggu pemeriksaan koneksi sebelum memilih Mulai.
+2. Buka halaman rapat dan tunggu hingga pemeriksaan koneksi berhasil. Untuk rapat tersimpan, pilih peserta dan periksa jumlahnya sebelum memulai. Untuk rapat mandiri, kosongkan pilihan dan undang orang lewat tautan.
 3. Bergabung dengan izin peramban yang diminta. Gunakan aksi berbagi untuk mengundang orang lain; tamu harus memenuhi persyaratan kata sandi dan akses tautan.
 4. Jika tersedia, buka Whiteboard dari pertemuan aktif. Penyelenggara dapat membukanya langsung; peserta lain mungkin memerlukan persetujuan. Berbagi layar mencegah pembukaan papan. Tamu tautan mengikuti keadaan papan penyelenggara.
 5. Keluar setelah selesai. Pertemuan tersimpan beserta percakapannya dapat dibuka kembali; pertemuan sementara dibersihkan saat diakhiri.

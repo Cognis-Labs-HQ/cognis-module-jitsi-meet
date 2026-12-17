@@ -15,7 +15,7 @@ export function buildStageMarkup(i18n) {
         <div id="jitsi-overlay" class="jitsi-overlay">
           <div id="jitsi-staged-participants" class="jitsi-staged-participants" role="list"></div>
           <h3 class="jitsi-overlay-title">${escapeHtml(i18n.t("module.jitsi.meet.overlay.title"))}</h3>
-          <p id="jitsi-overlay-message" class="jitsi-overlay-message">${escapeHtml(i18n.t("module.jitsi.meet.overlay.select.participants"))}</p>
+          <p id="jitsi-overlay-message" role="status" class="jitsi-overlay-message">${escapeHtml(i18n.t("module.jitsi.meet.overlay.select.participants"))}</p>
           <section class="jitsi-overlay-active-meetings" aria-label="${escapeHtml(i18n.t("module.jitsi.meet.participants.active.meetings"))}">
             <p class="jitsi-overlay-active-meetings-label">${escapeHtml(i18n.t("module.jitsi.meet.participants.active.meetings"))}</p>
             <div id="jitsi-active-meetings" class="jitsi-active-meetings" role="grid"></div>

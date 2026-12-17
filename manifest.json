@@ -2,7 +2,7 @@
     "id": "jitsi-meet",
     "uuid": "f055f2e5-227a-5fb4-b934-5397ec32cf2d",
     "name": "module.jitsi.meet.name",
-    "version": "1.6.40",
+    "version": "1.6.41",
     "class": "extension",
     "coreApiVersion": "v1",
     "capabilities": [
@@ -611,27 +611,27 @@
         },
         {
             "path": "docs/USAGE.de.md",
-            "sha256": "eb035c3c363a9112c4819f0ada4b2d3cc1e2984e2226239d15c52452c26deb5f"
+            "sha256": "0262c75adec552949116a99d27d5edcd482b06bfc01230326a05e053574dbc15"
         },
         {
             "path": "docs/USAGE.en.md",
-            "sha256": "82562dff249b95793289395978f191d506af3fdf90a8394fe314ed081ab92005"
+            "sha256": "0118b29a3fe84d51ec64dcc4c91ba5630e1e5e223816ca53df90d30709178b6b"
         },
         {
             "path": "docs/USAGE.id.md",
-            "sha256": "b7b42ea45db6a745b06d5c1ff6074ec6563842f78efa955b47b22f31254f27ea"
+            "sha256": "c72fc917a8f3d9daaff8fa9e9cf182f15167f6da35d042fc2d66c4f757fcc2b0"
         },
         {
             "path": "docs/USAGE.ja.md",
-            "sha256": "207e13c0fc20ff747402c56bd34b82f58037556d572f3df48cbb497ccd009747"
+            "sha256": "02c97d8687112dba35fcdd547d47b1a960e37c6a5d797489f5027d9e2043ef5f"
         },
         {
             "path": "package-lock.json",
-            "sha256": "b48be9366ec2ef8fce38a761711ba5077ebde25141fc9e0e3cec7f59a054079c"
+            "sha256": "b31d356998967fe9945ff71776dd3c9cdf8c6b7e3836fc8de67d70bc3c25863e"
         },
         {
             "path": "package.json",
-            "sha256": "6b7e174ac86ab39201af4a7153201ba660ef5b2780606afe04a7de8960e7f646"
+            "sha256": "510cbb616c05e12ee903eced922201391d4b9bf3dfb3c6957a69046c2b354f7d"
         },
         {
             "path": "routes.json",
@@ -735,7 +735,7 @@
         },
         {
             "path": "ui/app/meetings-list.js",
-            "sha256": "3641aae89b846857d0a9e5f2cef6cda64da28fb8bb5321f4c5f319c71d7827ba"
+            "sha256": "776df130beb618e44e8446909d6971982eb3a7e311ac85ba33eea203a2983cab"
         },
         {
             "path": "ui/app/mount-surface.js",
@@ -743,7 +743,7 @@
         },
         {
             "path": "ui/app/participants.js",
-            "sha256": "3313e16ad76af066dfff723907931e878d6d15b77d3ee32fec27d1cd349ff4c3"
+            "sha256": "cb799313760642009af3291d2f2864f26020c8ac536a605487003a72ec94a9e8"
         },
         {
             "path": "ui/app/profile-avatars.js",
@@ -791,19 +791,19 @@
         },
         {
             "path": "ui/languages/de/strings.xml",
-            "sha256": "587ae3def971c830f413493072a689650b0c3869bb145e3494981ca58866fed2"
+            "sha256": "fccd6f790f13ae76f206a8489f4b079e4e5b438c0520dec85b86d1ff90a0d80b"
         },
         {
             "path": "ui/languages/en/strings.xml",
-            "sha256": "84d51b9c4af20ca3a48538c6c197c55017fb20122084a8cb4ed1ed226fc891ff"
+            "sha256": "c55937ec96318718f3c3a316e0de0cd9784efde9c8fed7a5e6dcf4a59191bff4"
         },
         {
             "path": "ui/languages/id/strings.xml",
-            "sha256": "05e217cdc77444fe065816b7ea059da2822fc857c607251554ef419a9dad6337"
+            "sha256": "3fa41757f0342b8bb28a64aa6b3406cd4c379036e332c5dfb242bbcb161b4a42"
         },
         {
             "path": "ui/languages/ja/strings.xml",
-            "sha256": "31af4c593e9b191a7d3bd4467b3614bbd70ff788d51ab9b2257cb1b5d5a30c37"
+            "sha256": "97d2791f08cb7e1edada06e2a27c536217da392764a8117a22c3ec332c28a9b8"
         },
         {
             "path": "ui/meeting-embed.js",
@@ -867,7 +867,7 @@
         },
         {
             "path": "ui/templates/markup.js",
-            "sha256": "ca12ffea91417725a269b7b104ef679d08191428cd878fd3e8951d46153a301e"
+            "sha256": "6cd576c6ad40fd8f0814f6931f7c703bc6b1a4cd4da899af15125958a1b1cba8"
         },
         {
             "path": "ui/tests/abortable-delay.test.js",
@@ -895,7 +895,7 @@
         },
         {
             "path": "ui/tests/empty-participants.test.js",
-            "sha256": "3fe6745ec38991c3c219ab591f3775a54ad7c809ee66ae6c15e1d0f3f002c5de"
+            "sha256": "32c6e8204b44c01f96f790f205b3413909c3931defb691a4a149d4611ae13fcd"
         },
         {
             "path": "ui/tests/fixtures/scoped-provider-host.js",
