@@ -11,7 +11,7 @@ An administrator must configure a reachable Jitsi server and enable Meetings. Al
 ## Examples
 
 1. As an administrator, open Jitsi Meet Settings, enter the HTTP(S) address of your Jitsi instance, run its enablement check and enable the module. Changing an existing instance clears this module's saved meeting data, so review that consequence before saving a replacement.
-2. Open Meetings. Choose participants for a retained meeting, or leave the selection empty for a standalone meeting. Wait for the connection check before choosing Start.
+2. Open Meetings and wait for the connection check to pass. Select people for a retained meeting and check the count before you start. Leave the selection empty for a standalone meeting and invite people by link.
 3. Join with the requested browser permissions. Use the meeting's sharing action to invite others; guests must satisfy the link's password and access requirements.
 4. If Whiteboard is available, choose it from the active meeting. The organizer can open it directly; other participants may need approval. Screen sharing prevents opening a board. Link guests follow the organizer's board state.
 5. Leave when finished. The retained meeting and its conversation can be reopened; disposable meetings are cleaned up when ended.

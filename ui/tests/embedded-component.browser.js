@@ -246,6 +246,36 @@ try {
             });
             const fullSizeAlone = fullSizeAppearance();
             frame.hidden = false;
+            const { guides } = await import(`${base}/ui/tutorials/guides.js`);
+            const plays = guides
+                .flatMap((guide) => guide.definitions)
+                .filter(
+                    (play) =>
+                        typeof play.page === "function" &&
+                        play.page({ pathname: "/meetings" }),
+                );
+            const visible = (element) =>
+                Boolean(
+                    element?.getClientRects().length &&
+                    !element.matches(":disabled"),
+                );
+            const available = () =>
+                plays.filter(
+                    (play) =>
+                        visible(document.querySelector(play.scope)) &&
+                        visible(document.querySelector(play.visibleWhen)),
+                );
+            const shell = root.querySelector(
+                ".jitsi-whiteboard-component-shell",
+            );
+            const closeBoard = document.createElement("button");
+            closeBoard.setAttribute("aria-pressed", "false");
+            root.querySelector("#jitsi-whiteboard-button-slot").append(
+                closeBoard,
+            );
+            shell.hidden = true;
+            const regularGuides = available().map((play) => play.id);
+            shell.hidden = false;
             let suppliedOptions;
             const release = floatMeetingWindow(
                 frame,
@@ -275,6 +305,62 @@ try {
                 message: aloneMessage,
                 showAlonePrompt: true,
             });
+            const pendingGuides = available().map((play) => play.id);
+            closeBoard.setAttribute("aria-pressed", "true");
+            const manualGuides = available().map((play) => play.id);
+            const automaticGuides = available().filter(
+                (play) => play.automatic !== false,
+            );
+            const [guide] = available();
+            const targets = () => {
+                const scope = document.querySelector(guide.scope);
+                return guide.steps.flatMap((step) => {
+                    const targetAvailable = visible(
+                        scope.querySelector(step.selector),
+                    );
+                    if (step.when && !step.when({ targetAvailable })) return [];
+                    if (!targetAvailable) throw new Error(step.id);
+                    return [step.id];
+                });
+            };
+            const fullGuide = targets();
+            const practice = guide.steps.find(
+                (step) => step.id === "floating-meeting",
+            );
+            const target = document
+                .querySelector(guide.scope)
+                .querySelector(practice.selector);
+            const controller = new AbortController();
+            const cleanup = practice.enter({
+                target,
+                signal: controller.signal,
+            });
+            const resize = frame.querySelector(".jitsi-pip-resize");
+            const targetsMeeting =
+                target === frame && frame.matches(":popover-open");
+            const beforeResize = frame.getBoundingClientRect().width;
+            resize.click();
+            const changed =
+                frame.getBoundingClientRect().width !== beforeResize;
+            resize.click();
+            const restored =
+                frame.getBoundingClientRect().width === beforeResize;
+            controller.abort();
+            cleanup();
+            const practiceResult = {
+                interaction: practice.interaction,
+                layer: practice.layer,
+                targetsMeeting,
+                changed,
+                restored,
+                removed: !resize.isConnected,
+            };
+            closeBoard.hidden = true;
+            const guestGuide = targets();
+            closeBoard.hidden = false;
+            shell.hidden = true;
+            const noBoard = available().length;
+            shell.hidden = false;
             const aloneButtons = visibleButtons();
             const afterStyle = styleValues();
             const frameRectangle = frame.getBoundingClientRect();
@@ -294,12 +380,26 @@ try {
                 typeof release.updateMinimumSize === "function";
             release();
             parent.append(overlay);
+            shell.hidden = true;
+            closeBoard.remove();
+            const restoredGuides = available().map((play) => play.id);
             const restoredAlone = fullSizeAppearance();
             utilities.updateOverlay({
                 message: "Select participants",
                 canStart: true,
             });
             return {
+                practiceResult,
+                tutorial: {
+                    regularGuides,
+                    pendingGuides,
+                    manualGuides,
+                    automaticCount: automaticGuides.length,
+                    fullGuide,
+                    guestGuide,
+                    noBoard,
+                    restoredGuides,
+                },
                 initialButtons,
                 fullSizeAlone,
                 restoredAlone,
@@ -320,6 +420,24 @@ try {
             aloneMessage: labels.get("module.jitsi.meet.overlay.alone.prompt"),
         },
     );
+    assert.deepEqual(result.practiceResult, {
+        interaction: "free",
+        layer: "overlay",
+        targetsMeeting: true,
+        changed: true,
+        restored: true,
+        removed: true,
+    });
+    assert.deepEqual(result.tutorial, {
+        regularGuides: ["meeting"],
+        pendingGuides: [],
+        manualGuides: ["whiteboard-pip"],
+        automaticCount: 0,
+        fullGuide: ["board", "floating-meeting", "return-to-meeting"],
+        guestGuide: ["board", "floating-meeting"],
+        noBoard: 0,
+        restoredGuides: ["meeting"],
+    });
     assert.deepEqual(result.initialButtons, ["jitsi-start-btn"]);
     assert.deepEqual(result.fullSizeAlone, {
         title: true,

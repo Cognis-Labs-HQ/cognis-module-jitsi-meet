@@ -36,6 +36,8 @@ globalThis.window = new EventTarget();
 globalThis.document = { createElement: () => new Element() };
 const { createPreflightHandlers } = await import("../app/participants.js");
 
+const { createMeetingHandlers } = await import("../app/meetings-list.js");
+
 for (const alive of [true, false]) {
     test(`empty participants retain the finder and update Start after preflight (${alive})`, async () => {
         const pool = new Element();
@@ -64,18 +66,26 @@ for (const alive of [true, false]) {
         let directory = [];
         const overlays = [];
         const controller = new AbortController();
+        const { lobbyMessageKey } = createMeetingHandlers({
+            state,
+            signal: controller.signal,
+        });
         const handlers = createPreflightHandlers({
             root,
             state,
             signal: controller.signal,
-            i18n: { t: (key) => key },
+            i18n: {
+                t: (key) =>
+                    key.endsWith(".ready.to.start")
+                        ? "Selected: {{count}}"
+                        : key,
+            },
             apiFetch: async (path) =>
                 Response.json({
                     data: path.includes("directory=1") ? directory : { alive },
                 }),
             callbacks: {
-                lobbyMessageKey: () =>
-                    "module.jitsi.meet.overlay.select.participants",
+                lobbyMessageKey,
                 renderActiveMeetings() {},
             },
             utils: {
@@ -89,7 +99,17 @@ for (const alive of [true, false]) {
         });
         handlers.renderParticipants();
         assert.equal(overlays.at(-1).canStart, false);
+        assert.equal(
+            lobbyMessageKey(1),
+            "module.jitsi.meet.overlay.select.participants",
+        );
         assert.equal(await handlers.runPreflightCheck(), alive);
+        assert.equal(
+            overlays.at(-1).message,
+            alive
+                ? "module.jitsi.meet.overlay.ready.without.participants"
+                : "module.jitsi.meet.overlay.preflight.required",
+        );
         assert.equal(overlays.at(-1).canStart, alive);
         assert.equal(
             root.querySelector("#jitsi-find-participants-btn"),
@@ -120,6 +140,14 @@ for (const alive of [true, false]) {
         assert.deepEqual(
             pool.children.map((child) => child.className),
             [undefined, "jitsi-participant-avatar"],
+        );
+
+        handlers.renderParticipants();
+        assert.equal(
+            overlays.at(-1).message,
+            alive
+                ? "Selected: 50"
+                : "module.jitsi.meet.overlay.preflight.required",
         );
 
         state.availableParticipants = [];

@@ -11,7 +11,7 @@ Ein Administrator muss einen erreichbaren Jitsi-Server einrichten und Meetings a
 ## Beispiele
 
 1. Als Administrator die Jitsi-Einstellungen öffnen, die HTTP(S)-Adresse der Instanz eintragen, den Aktivierungstest ausführen und das Modul aktivieren. Das Ändern einer bestehenden Instanz löscht gespeicherte Meetingdaten dieses Moduls; diese Folge vor dem Speichern prüfen.
-2. Meetings öffnen. Teilnehmer für ein gespeichertes Meeting wählen oder für ein eigenständiges Meeting keine Teilnehmer auswählen. Vor Start auf den Verbindungstest warten.
+2. Öffnen Sie Meetings und warten Sie auf die erfolgreiche Verbindungsprüfung. Wählen Sie für ein gespeichertes Meeting Teilnehmer aus und prüfen Sie vor dem Start die Anzahl. Lassen Sie die Auswahl für ein eigenständiges Meeting leer und laden Sie Personen per Link ein.
 3. Mit den angeforderten Browserberechtigungen beitreten. Über die Freigabe weitere Personen einladen; Gäste müssen Passwort und Zugriffsbedingungen des Links erfüllen.
 4. Falls Whiteboard verfügbar ist, im laufenden Meeting öffnen. Organisatoren öffnen direkt; andere Teilnehmer benötigen gegebenenfalls Zustimmung. Bildschirmfreigabe verhindert das Öffnen. Linkgäste folgen dem Whiteboard-Zustand des Organisators.
 5. Abschließend verlassen. Gespeicherte Meetings und ihre Unterhaltung lassen sich erneut öffnen; temporäre Meetings werden beim Beenden bereinigt.

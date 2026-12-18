@@ -1,10 +1,17 @@
+import { enableMeetingResizePractice } from "../meeting-window.js";
+
+const meetingPage = ({ pathname }) => /^\/meetings?$/.test(pathname);
+const floatingMeeting = "#jitsi-meeting-frame.floating-window:not([hidden])";
+const openWhiteboard =
+    '#jitsi-whiteboard-button-slot button[aria-pressed="true"]';
+
 export const guides = [
     {
         owner: "module.jitsi-meet.details",
         definitions: [
             {
                 id: "meeting",
-                page: ({ pathname }) => /^\/meetings?$/.test(pathname),
+                page: meetingPage,
                 titleKey: "module.jitsi.meet.tutorial.more.meeting.title",
                 steps: [
                     {
@@ -37,7 +44,44 @@ export const guides = [
                     },
                 ],
                 scope: ".jitsi-route-root",
-                visibleWhen: "#jitsi-meeting-frame:not([hidden])",
+                visibleWhen:
+                    "#jitsi-meeting-frame:not([hidden], .floating-window)",
+            },
+            {
+                id: "whiteboard-pip",
+                page: meetingPage,
+                automatic: false,
+                titleKey: "module.jitsi.meet.tutorial.pip.title",
+                scope: `.jitsi-route-root:has(${openWhiteboard}):has(.jitsi-whiteboard-component-shell:not([hidden]))`,
+                visibleWhen: floatingMeeting,
+                steps: [
+                    {
+                        id: "board",
+                        selector: ".jitsi-whiteboard-component-host",
+                        highlightNext: true,
+                        titleKey: "module.jitsi.meet.tutorial.pip.board.title",
+                        bodyKey: "module.jitsi.meet.tutorial.pip.board.body",
+                    },
+                    {
+                        id: "floating-meeting",
+                        selector: floatingMeeting,
+                        layer: "overlay",
+                        // The live frame contains an iframe, which cannot use target-only interaction.
+                        interaction: "free",
+                        enter: enableMeetingResizePractice,
+                        highlightNext: true,
+                        titleKey: "module.jitsi.meet.tutorial.pip.window.title",
+                        bodyKey: "module.jitsi.meet.tutorial.pip.window.body",
+                    },
+                    {
+                        id: "return-to-meeting",
+                        selector: openWhiteboard,
+                        when: ({ targetAvailable }) => targetAvailable,
+                        highlightNext: true,
+                        titleKey: "module.jitsi.meet.tutorial.pip.return.title",
+                        bodyKey: "module.jitsi.meet.tutorial.pip.return.body",
+                    },
+                ],
             },
         ],
     },
