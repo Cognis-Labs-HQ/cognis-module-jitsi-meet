@@ -8,7 +8,7 @@ Periksa jumlah peserta terpilih sebelum memulai atau mulai sendiri untuk mengund
 
 ## Jelajahi papan tulis saat rapat
 
-Saat papan tulis terbuka dan rapat aktif dalam mode gambar dalam gambar, tombol tutorial membuka panduan khusus. Panduan ini menjelaskan papan tulis dan jendela mengambang, lalu menyoroti tombol untuk menutup papan jika tersedia. Panduan hanya dimulai atas permintaan Anda. Langkah kedua menyorot jendela rapat mengambang. Coba Ubah Ukuran atau seret sudutnya, lalu pilih Berikutnya. Pulihkan Ukuran mengembalikan ukuran dan posisi sebelumnya.
+Saat papan tulis terbuka dan rapat aktif dalam mode gambar dalam gambar, tombol tutorial membuka panduan khusus. Panduan ini menjelaskan papan tulis dan jendela mengambang, lalu menyoroti tombol untuk menutup papan jika tersedia. Panduan hanya dimulai atas permintaan Anda. Langkah kedua menyorot jendela rapat mengambang. Coba Ubah Ukuran atau seret sudutnya, lalu pilih Berikutnya. Pulihkan Ukuran mengembalikan ukuran dan posisi sebelumnya. Sorotan mengikuti perubahan ukuran jendela rapat.
 
 ## Komit
 

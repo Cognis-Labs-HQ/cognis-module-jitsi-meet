@@ -2,7 +2,7 @@
     "id": "jitsi-meet",
     "uuid": "f055f2e5-227a-5fb4-b934-5397ec32cf2d",
     "name": "module.jitsi.meet.name",
-    "version": "1.6.43",
+    "version": "1.6.44",
     "class": "extension",
     "coreApiVersion": "v1",
     "capabilities": [
@@ -595,19 +595,19 @@
         },
         {
             "path": "docs/TECHNICAL.de.md",
-            "sha256": "ed43ae1148d4be1cdb7608fcd25d9ecc11e0c79725b133a8d555742782ea5522"
+            "sha256": "78cc1ed0865b95573da731e57f13570058d57af00de4305acfc13956114509ba"
         },
         {
             "path": "docs/TECHNICAL.en.md",
-            "sha256": "5baf0c0b71babc97934c1ced0a43078b3d7b1f49def41b6fff46a921d6e0c9cb"
+            "sha256": "561d5826a1969a8c97170df2489ee61ba98277214c94a91b4febe4e789f1c0ac"
         },
         {
             "path": "docs/TECHNICAL.id.md",
-            "sha256": "85f52770cdbc258f939b2df9b4565e31e826bea9622a54cfc91ed425bcd2a24a"
+            "sha256": "f96892257adbaf253474c149c6df9aca6df43c1f3505535bd0672b8f1dade235"
         },
         {
             "path": "docs/TECHNICAL.ja.md",
-            "sha256": "9a1a9f6ebd176b7f96b8234bf51585f41e466c9fe44f8295f64be9dc0c860f26"
+            "sha256": "2be6342e94158ee5a13656c7453601444e9d2d304b5c1d1c6b92500fb9ef15cf"
         },
         {
             "path": "docs/USAGE.de.md",
@@ -627,11 +627,11 @@
         },
         {
             "path": "package-lock.json",
-            "sha256": "a9709369bb0e349014e84c31d8470f849dd0167e962cdc6d4f85ab11454ef2d1"
+            "sha256": "9040abc9b8d897808c1fe7db71c5ae52672345f87b148900674286b88bbd1bb6"
         },
         {
             "path": "package.json",
-            "sha256": "fdd54236bb2142f06e1be64ed8952afdc6a129a9068a61afe0dd6960fdf32c22"
+            "sha256": "7610d62fba8fbbaf521150b81ca15a6365b23c9ee84a9731c7c8e2b04fdfed00"
         },
         {
             "path": "routes.json",
@@ -859,7 +859,7 @@
         },
         {
             "path": "ui/styles/meeting-stage.css",
-            "sha256": "f0b8ce5b1da41a2626f7dbce36c134869ef1463995ed21386813faec65d78b5f"
+            "sha256": "6c69f36e072995d747e22545eddf19da4abfaac725b38c3da81ab3fd3c82b8c3"
         },
         {
             "path": "ui/templates/admin-meetings.js",
@@ -891,7 +891,7 @@
         },
         {
             "path": "ui/tests/embedded-component.browser.js",
-            "sha256": "864e78741ade6a2abe116e14301f8b76817d44609f4ed7e367ff81b3cb4e1a08"
+            "sha256": "cb1723a4293bff4f37a97dc97a7c28406c0d4d24d805c0f7cce11adaf541d3c5"
         },
         {
             "path": "ui/tests/empty-participants.test.js",

@@ -141,7 +141,7 @@ The meeting guide highlights the full Participants panel first and the Available
 
 The meeting-chat stage is omitted from the path and count while chat is unavailable.
 
-The tutorial button opens a dedicated guide while the shared board is open and the live meeting is in picture-in-picture. It explains the board and floating window, then highlights Close Whiteboard when available. Opening the board does not start the guide. Step 2 highlights the floating meeting itself. Try Resize or drag a corner, then choose Next. Restore Size returns the window to its previous size and position.
+The manual `whiteboard-pip` guide requires an active meeting, an open whiteboard and a visible floating meeting frame. The `floating-meeting` step targets the frame on the overlay layer with free interaction. Cognis renders the spotlight. The resize and restore control exists only for the duration of this step. The final step requires a visible Close Whiteboard control.
 
 The preparation guide is available only while the lobby is rendered and no meeting embed is active. Direct meeting links do not offer lobby-only targets. Leaving the call restores the lobby guide. The live guide uses the module route root as its shared boundary, with a separate visible-meeting condition, so the frame wrapper, sharing actions and optional chat remain reachable. Disabled or hidden chat is excluded from the path and count.
 

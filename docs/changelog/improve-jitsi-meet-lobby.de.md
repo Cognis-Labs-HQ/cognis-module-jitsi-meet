@@ -8,7 +8,7 @@ Prüfen Sie vor dem Start die Anzahl der ausgewählten Teilnehmer oder starten S
 
 ## Whiteboard während des Meetings erkunden
 
-Wenn das Whiteboard geöffnet und das laufende Meeting im Bild-in-Bild-Modus ist, öffnet die Tutorial-Schaltfläche eine eigene Anleitung. Sie erklärt das Whiteboard und das schwebende Fenster und zeigt, sofern verfügbar, die Schaltfläche zum Schließen des Whiteboards. Die Anleitung startet nur auf Wunsch. Schritt 2 hebt das schwebende Meeting-Fenster hervor. Klicken Sie auf „Größe ändern“ oder ziehen Sie an einer Ecke und wählen Sie dann „Weiter“. „Größe wiederherstellen“ stellt die vorherige Größe und Position wieder her.
+Wenn das Whiteboard geöffnet und das laufende Meeting im Bild-in-Bild-Modus ist, öffnet die Tutorial-Schaltfläche eine eigene Anleitung. Sie erklärt das Whiteboard und das schwebende Fenster und zeigt, sofern verfügbar, die Schaltfläche zum Schließen des Whiteboards. Die Anleitung startet nur auf Wunsch. Schritt 2 hebt das schwebende Meeting-Fenster hervor. Klicken Sie auf „Größe ändern“ oder ziehen Sie an einer Ecke und wählen Sie dann „Weiter“. „Größe wiederherstellen“ stellt die vorherige Größe und Position wieder her. Die Hervorhebung folgt der Größe des Meeting-Fensters.
 
 ## Commits
 

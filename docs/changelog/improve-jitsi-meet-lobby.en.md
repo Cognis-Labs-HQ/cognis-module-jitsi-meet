@@ -8,7 +8,7 @@ Check the selected participant count before starting, or start alone to invite p
 
 ## Explore the whiteboard during a call
 
-The tutorial button opens a dedicated guide while the shared board is open and the live meeting is in picture-in-picture. It explains the board and floating window, then highlights Close Whiteboard when available. Opening the board does not start the guide. Step 2 highlights the floating meeting itself. Try Resize or drag a corner, then choose Next. Restore Size returns the window to its previous size and position.
+The tutorial button opens a dedicated guide while the shared board is open and the live meeting is in picture-in-picture. It explains the board and floating window, then highlights Close Whiteboard when available. Opening the board does not start the guide. Step 2 highlights the floating meeting itself. Try Resize or drag a corner, then choose Next. Restore Size returns the window to its previous size and position. The tutorial highlight follows the meeting window as it changes size.
 
 ## Commits
 

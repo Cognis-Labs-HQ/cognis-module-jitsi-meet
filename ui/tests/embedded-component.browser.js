@@ -336,7 +336,8 @@ try {
                 signal: controller.signal,
             });
             const resize = frame.querySelector(".jitsi-pip-resize");
-            const highlighted = getComputedStyle(frame).outlineStyle;
+            const targetsMeeting =
+                target === frame && frame.matches(":popover-open");
             const beforeResize = frame.getBoundingClientRect().width;
             resize.click();
             const changed =
@@ -349,12 +350,10 @@ try {
             const practiceResult = {
                 interaction: practice.interaction,
                 layer: practice.layer,
-                highlighted,
+                targetsMeeting,
                 changed,
                 restored,
-                removed:
-                    !resize.isConnected &&
-                    getComputedStyle(frame).outlineStyle !== highlighted,
+                removed: !resize.isConnected,
             };
             closeBoard.hidden = true;
             const guestGuide = targets();
@@ -424,7 +423,7 @@ try {
     assert.deepEqual(result.practiceResult, {
         interaction: "free",
         layer: "overlay",
-        highlighted: "solid",
+        targetsMeeting: true,
         changed: true,
         restored: true,
         removed: true,
