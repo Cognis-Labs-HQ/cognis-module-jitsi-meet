@@ -184,8 +184,10 @@
     <string name="module.jitsi.meet.tutorial.pip.title">Papan Tulis dan Gambar dalam Gambar</string>
     <string name="module.jitsi.meet.tutorial.pip.board.title">Papan Tulis Bersama</string>
     <string name="module.jitsi.meet.tutorial.pip.board.body">Ikuti diskusi di papan tulis. Jika memiliki izin menyunting, gunakan alat gambar untuk menambahkan ide Anda.</string>
-    <string name="module.jitsi.meet.tutorial.pip.window.title">Pindahkan Jendela Rapat</string>
-    <string name="module.jitsi.meet.tutorial.pip.window.body">Seret bilah atas jendela rapat kecil agar papan terlihat. Seret sudut jendela untuk mengubah ukurannya.</string>
+    <string name="module.jitsi.meet.tutorial.pip.resize">Ubah Ukuran</string>
+    <string name="module.jitsi.meet.tutorial.pip.restore">Pulihkan Ukuran</string>
+    <string name="module.jitsi.meet.tutorial.pip.window.title">Ubah Ukuran Jendela Rapat</string>
+    <string name="module.jitsi.meet.tutorial.pip.window.body">Klik Ubah Ukuran atau seret sudut kiri atas atau kanan bawah. Seret bilah atas untuk memindahkan jendela. Pilih Berikutnya jika sudah siap.</string>
     <string name="module.jitsi.meet.tutorial.pip.return.title">Kembali ke Rapat</string>
     <string name="module.jitsi.meet.tutorial.pip.return.body">Pilih Tutup Papan Tulis untuk mengembalikan rapat ke ukuran penuh tanpa keluar dari panggilan.</string>
     <string name="module.jitsi.meet.tutorial.more.meeting.title">Kontrol Pertemuan</string>

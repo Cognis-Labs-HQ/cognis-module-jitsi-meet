@@ -151,7 +151,7 @@ Die Besprechungsanleitung hebt zuerst den gesamten Teilnehmerbereich und bei der
 
 Der Besprechungschat entfällt aus Ablauf und Schrittzahl, solange er nicht verfügbar ist.
 
-Wenn das Whiteboard geöffnet und das laufende Meeting im Bild-in-Bild-Modus ist, öffnet die Tutorial-Schaltfläche eine eigene Anleitung. Sie erklärt das Whiteboard und das schwebende Fenster und zeigt, sofern verfügbar, die Schaltfläche zum Schließen des Whiteboards. Die Anleitung startet nur auf Wunsch.
+Wenn das Whiteboard geöffnet und das laufende Meeting im Bild-in-Bild-Modus ist, öffnet die Tutorial-Schaltfläche eine eigene Anleitung. Sie erklärt das Whiteboard und das schwebende Fenster und zeigt, sofern verfügbar, die Schaltfläche zum Schließen des Whiteboards. Die Anleitung startet nur auf Wunsch. Schritt 2 hebt das schwebende Meeting-Fenster hervor. Klicken Sie auf „Größe ändern“ oder ziehen Sie an einer Ecke und wählen Sie dann „Weiter“. „Größe wiederherstellen“ stellt die vorherige Größe und Position wieder her.
 
 Die Vorbereitungsanleitung ist nur bei sichtbarer Lobby ohne aktiven Besprechungsrahmen verfügbar. Direkte Besprechungslinks bieten keine reinen Lobbyziele an. Nach Verlassen des Anrufs ist die Lobbyanleitung wieder verfügbar. Die Anrufanleitung verwendet den Routenbereich des Moduls als gemeinsame Grenze und prüft die Sichtbarkeit der Besprechung getrennt. Dadurch bleiben Rahmen, Freigabeaktionen und optionaler Chat erreichbar. Deaktivierter oder ausgeblendeter Chat entfällt aus Ablauf und Schrittzahl.
 

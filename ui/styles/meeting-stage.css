@@ -222,3 +222,19 @@
     position: absolute;
     inset: 0;
 }
+
+.jitsi-route-root .jitsi-stage-frame:has(> .jitsi-pip-resize) {
+    outline: 3px solid var(--accent-2, #46b69b);
+    outline-offset: 0;
+}
+
+.jitsi-route-root .jitsi-pip-resize {
+    position: absolute;
+    top: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+    max-width: 65%;
+    background: var(--surface, #fff);
+    color: var(--text, #111827);
+}

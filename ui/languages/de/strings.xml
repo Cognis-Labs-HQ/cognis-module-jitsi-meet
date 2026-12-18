@@ -184,8 +184,10 @@
     <string name="module.jitsi.meet.tutorial.pip.title">Whiteboard und Bild-in-Bild</string>
     <string name="module.jitsi.meet.tutorial.pip.board.title">Gemeinsames Whiteboard</string>
     <string name="module.jitsi.meet.tutorial.pip.board.body">Verfolgen Sie die Diskussion auf dem Whiteboard. Mit Schreibzugriff können Sie Ihre Ideen mit den Zeichenwerkzeugen ergänzen.</string>
-    <string name="module.jitsi.meet.tutorial.pip.window.title">Meeting-Fenster verschieben</string>
-    <string name="module.jitsi.meet.tutorial.pip.window.body">Ziehen Sie das kleine Fenster an der oberen Leiste zur Seite, um das Whiteboard zu sehen. Ziehen Sie an einer Ecke, um die Größe zu ändern.</string>
+    <string name="module.jitsi.meet.tutorial.pip.resize">Größe ändern</string>
+    <string name="module.jitsi.meet.tutorial.pip.restore">Größe wiederherstellen</string>
+    <string name="module.jitsi.meet.tutorial.pip.window.title">Meeting-Fenster anpassen</string>
+    <string name="module.jitsi.meet.tutorial.pip.window.body">Klicken Sie auf „Größe ändern“ oder ziehen Sie an der Ecke oben links oder unten rechts. Verschieben Sie das Fenster an der oberen Leiste. Wählen Sie anschließend „Weiter“.</string>
     <string name="module.jitsi.meet.tutorial.pip.return.title">Zurück zum Meeting</string>
     <string name="module.jitsi.meet.tutorial.pip.return.body">Wählen Sie „Whiteboard schließen“, um das Meeting wieder in voller Größe zu sehen. Sie bleiben im Gespräch.</string>
     <string name="module.jitsi.meet.tutorial.more.meeting.title">Besprechungssteuerung</string>

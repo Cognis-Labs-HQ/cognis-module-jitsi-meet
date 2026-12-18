@@ -1,3 +1,5 @@
+import { enableMeetingResizePractice } from "../meeting-window.js";
+
 const meetingPage = ({ pathname }) => /^\/meetings?$/.test(pathname);
 const floatingMeeting = "#jitsi-meeting-frame.floating-window:not([hidden])";
 const openWhiteboard =
@@ -63,6 +65,10 @@ export const guides = [
                     {
                         id: "floating-meeting",
                         selector: floatingMeeting,
+                        layer: "overlay",
+                        // The live frame contains an iframe, which cannot use target-only interaction.
+                        interaction: "free",
+                        enter: enableMeetingResizePractice,
                         highlightNext: true,
                         titleKey: "module.jitsi.meet.tutorial.pip.window.title",
                         bodyKey: "module.jitsi.meet.tutorial.pip.window.body",

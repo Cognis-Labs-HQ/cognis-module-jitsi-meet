@@ -184,8 +184,10 @@
     <string name="module.jitsi.meet.tutorial.pip.title">Whiteboard And Picture-In-Picture</string>
     <string name="module.jitsi.meet.tutorial.pip.board.title">Shared Whiteboard</string>
     <string name="module.jitsi.meet.tutorial.pip.board.body">Follow the discussion on the board. If you can edit, use the drawing tools to add your ideas.</string>
-    <string name="module.jitsi.meet.tutorial.pip.window.title">Move The Meeting Window</string>
-    <string name="module.jitsi.meet.tutorial.pip.window.body">Drag the small meeting window by its top bar to uncover the board. Drag a corner to resize it.</string>
+    <string name="module.jitsi.meet.tutorial.pip.resize">Resize</string>
+    <string name="module.jitsi.meet.tutorial.pip.restore">Restore Size</string>
+    <string name="module.jitsi.meet.tutorial.pip.window.title">Resize The Meeting Window</string>
+    <string name="module.jitsi.meet.tutorial.pip.window.body">Click Resize to try a different size, or drag the top-left or bottom-right corner. Drag the top bar to move the window. Choose Next when you’re ready.</string>
     <string name="module.jitsi.meet.tutorial.pip.return.title">Return To The Meeting</string>
     <string name="module.jitsi.meet.tutorial.pip.return.body">Choose Close Whiteboard to bring the meeting back to full size and stay in the call.</string>
     <string name="module.jitsi.meet.tutorial.more.meeting.title">Meeting Controls</string>

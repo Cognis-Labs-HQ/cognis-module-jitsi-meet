@@ -184,8 +184,10 @@
     <string name="module.jitsi.meet.tutorial.pip.title">ホワイトボードとピクチャーインピクチャー</string>
     <string name="module.jitsi.meet.tutorial.pip.board.title">共有ホワイトボード</string>
     <string name="module.jitsi.meet.tutorial.pip.board.body">ボードで議論の内容を確認できます。編集権限があれば、描画ツールでアイデアを書き込めます。</string>
-    <string name="module.jitsi.meet.tutorial.pip.window.title">会議ウィンドウの移動</string>
-    <string name="module.jitsi.meet.tutorial.pip.window.body">小さな会議ウィンドウの上部バーをドラッグすると、隠れていたボードが見えます。角をドラッグするとサイズを変えられます。</string>
+    <string name="module.jitsi.meet.tutorial.pip.resize">サイズ変更</string>
+    <string name="module.jitsi.meet.tutorial.pip.restore">元のサイズに戻す</string>
+    <string name="module.jitsi.meet.tutorial.pip.window.title">会議ウィンドウのサイズ変更</string>
+    <string name="module.jitsi.meet.tutorial.pip.window.body">「サイズ変更」をクリックするか、左上または右下の角をドラッグします。上部バーをドラッグすると移動できます。準備ができたら「次へ」を選びます。</string>
     <string name="module.jitsi.meet.tutorial.pip.return.title">会議に戻る</string>
     <string name="module.jitsi.meet.tutorial.pip.return.body">「Whiteboard を閉じる」を選ぶと、通話を続けたまま会議が元の大きさに戻ります。</string>
     <string name="module.jitsi.meet.tutorial.more.meeting.title">会議中の操作</string>

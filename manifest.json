@@ -2,7 +2,7 @@
     "id": "jitsi-meet",
     "uuid": "f055f2e5-227a-5fb4-b934-5397ec32cf2d",
     "name": "module.jitsi.meet.name",
-    "version": "1.6.42",
+    "version": "1.6.43",
     "class": "extension",
     "coreApiVersion": "v1",
     "capabilities": [
@@ -595,19 +595,19 @@
         },
         {
             "path": "docs/TECHNICAL.de.md",
-            "sha256": "0122ff696ec9df815303f546cc3f1955a402f878df2cb078fab9c06f5b56f234"
+            "sha256": "ed43ae1148d4be1cdb7608fcd25d9ecc11e0c79725b133a8d555742782ea5522"
         },
         {
             "path": "docs/TECHNICAL.en.md",
-            "sha256": "587eb02c00d9e77a950f619fe3ea40dcdc87e75165cc970ef945469454148b3c"
+            "sha256": "5baf0c0b71babc97934c1ced0a43078b3d7b1f49def41b6fff46a921d6e0c9cb"
         },
         {
             "path": "docs/TECHNICAL.id.md",
-            "sha256": "3fa5dc401f376fcef2006a3bf7d6b4e802941fc643abb5fcfb140c5005553b95"
+            "sha256": "85f52770cdbc258f939b2df9b4565e31e826bea9622a54cfc91ed425bcd2a24a"
         },
         {
             "path": "docs/TECHNICAL.ja.md",
-            "sha256": "1a87eac1711d2eeeff3474e29f0d04be8ca081f1e786fda2bef95fe29ee45d0c"
+            "sha256": "9a1a9f6ebd176b7f96b8234bf51585f41e466c9fe44f8295f64be9dc0c860f26"
         },
         {
             "path": "docs/USAGE.de.md",
@@ -627,11 +627,11 @@
         },
         {
             "path": "package-lock.json",
-            "sha256": "31c410e72f6ce1726b7454684a44c94e4d365a783c6cdcbe7ea6e64b026368bb"
+            "sha256": "a9709369bb0e349014e84c31d8470f849dd0167e962cdc6d4f85ab11454ef2d1"
         },
         {
             "path": "package.json",
-            "sha256": "a9bb6bec1cb732e2f24eb16ca215728d92b10cc6c069f098e8ed355dbae2bb82"
+            "sha256": "fdd54236bb2142f06e1be64ed8952afdc6a129a9068a61afe0dd6960fdf32c22"
         },
         {
             "path": "routes.json",
@@ -791,19 +791,19 @@
         },
         {
             "path": "ui/languages/de/strings.xml",
-            "sha256": "071ac4a1facd2946c075b684d00ab6909d26a4143850c3d6bb8b202e42ec13f9"
+            "sha256": "b54e435e8e3be8fbdcd3dc5d06bfbe630a3f4714de548d97f1c218a4cd6adf63"
         },
         {
             "path": "ui/languages/en/strings.xml",
-            "sha256": "888620a67a1bb739de354d16316051e590ad113f9f7a20b0454d0bc29450d9eb"
+            "sha256": "c6b04d93492fda735a63e4f0152c086af84cbf5f9edaafa96f1fb290f5386f43"
         },
         {
             "path": "ui/languages/id/strings.xml",
-            "sha256": "e019045ba65c1d1c434fc6e8698d52c22fdddb4fa9c42e4b99a7e8b00abd19ef"
+            "sha256": "72a0f721f08364d0112a019b1e720867571eed5671e162e0468552af269bcfad"
         },
         {
             "path": "ui/languages/ja/strings.xml",
-            "sha256": "502084fc4b2c83d3f1a82edc793b91f7c0c2408c14e4ad1db0ad01ebc235ca76"
+            "sha256": "d20adc3ff830c75961ece1b7ad4b6ad62faf14d3589320ed3e87ca164f848c94"
         },
         {
             "path": "ui/meeting-embed.js",
@@ -811,7 +811,7 @@
         },
         {
             "path": "ui/meeting-window.js",
-            "sha256": "afe86eaf87686f0d38fb994e1bfc3f0078c6bf031f2f718066347c23786d9207"
+            "sha256": "544013e81ef5df9ecbc3fd24ec85a9f7511a87610b9fa4e65e7693245715ddf9"
         },
         {
             "path": "ui/navbar.js",
@@ -859,7 +859,7 @@
         },
         {
             "path": "ui/styles/meeting-stage.css",
-            "sha256": "621085b60d85a07997d0b72da0186c7e191a31082702b892721cd307ffad685f"
+            "sha256": "f0b8ce5b1da41a2626f7dbce36c134869ef1463995ed21386813faec65d78b5f"
         },
         {
             "path": "ui/templates/admin-meetings.js",
@@ -867,7 +867,7 @@
         },
         {
             "path": "ui/templates/markup.js",
-            "sha256": "6cd576c6ad40fd8f0814f6931f7c703bc6b1a4cd4da899af15125958a1b1cba8"
+            "sha256": "6f8c92694179a390d5cb9f84bea24cbf954963982ab29ea8a72b0977420bc083"
         },
         {
             "path": "ui/tests/abortable-delay.test.js",
@@ -891,7 +891,7 @@
         },
         {
             "path": "ui/tests/embedded-component.browser.js",
-            "sha256": "fc93fd42f0a8412d9a60ac4a69f0eec832ad524cbae4f76121a7616642e537b6"
+            "sha256": "864e78741ade6a2abe116e14301f8b76817d44609f4ed7e367ff81b3cb4e1a08"
         },
         {
             "path": "ui/tests/empty-participants.test.js",
@@ -991,7 +991,7 @@
         },
         {
             "path": "ui/tutorials/guides.js",
-            "sha256": "cbbd7021fe46d17cf6f88cbca9621f7f84036ca7a2fab3434e5b040f2958a131"
+            "sha256": "3f25c0c6a87871f2294038438c3466397531f1f20793f654c3ec7826e0fe3ed1"
         },
         {
             "path": "ui/tutorials/plays.js",

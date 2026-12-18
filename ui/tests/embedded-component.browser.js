@@ -324,6 +324,38 @@ try {
                 });
             };
             const fullGuide = targets();
+            const practice = guide.steps.find(
+                (step) => step.id === "floating-meeting",
+            );
+            const target = document
+                .querySelector(guide.scope)
+                .querySelector(practice.selector);
+            const controller = new AbortController();
+            const cleanup = practice.enter({
+                target,
+                signal: controller.signal,
+            });
+            const resize = frame.querySelector(".jitsi-pip-resize");
+            const highlighted = getComputedStyle(frame).outlineStyle;
+            const beforeResize = frame.getBoundingClientRect().width;
+            resize.click();
+            const changed =
+                frame.getBoundingClientRect().width !== beforeResize;
+            resize.click();
+            const restored =
+                frame.getBoundingClientRect().width === beforeResize;
+            controller.abort();
+            cleanup();
+            const practiceResult = {
+                interaction: practice.interaction,
+                layer: practice.layer,
+                highlighted,
+                changed,
+                restored,
+                removed:
+                    !resize.isConnected &&
+                    getComputedStyle(frame).outlineStyle !== highlighted,
+            };
             closeBoard.hidden = true;
             const guestGuide = targets();
             closeBoard.hidden = false;
@@ -358,6 +390,7 @@ try {
                 canStart: true,
             });
             return {
+                practiceResult,
                 tutorial: {
                     regularGuides,
                     pendingGuides,
@@ -388,6 +421,14 @@ try {
             aloneMessage: labels.get("module.jitsi.meet.overlay.alone.prompt"),
         },
     );
+    assert.deepEqual(result.practiceResult, {
+        interaction: "free",
+        layer: "overlay",
+        highlighted: "solid",
+        changed: true,
+        restored: true,
+        removed: true,
+    });
     assert.deepEqual(result.tutorial, {
         regularGuides: ["meeting"],
         pendingGuides: [],
