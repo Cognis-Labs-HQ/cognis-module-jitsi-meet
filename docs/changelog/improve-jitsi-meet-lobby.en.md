@@ -13,3 +13,4 @@ The tutorial button opens a dedicated guide while the shared board is open and t
 ## Commits
 
 - [3d58baa](https://github.com/Cognis-Labs-HQ/cognis-module-jitsi-meet/commit/3d58baa24192fd006f006bc1cd13f5d4683c63ed)
+- [ec4800a](https://github.com/Cognis-Labs-HQ/cognis-module-jitsi-meet/commit/ec4800acdf2045a3a3b25a335e342e52e44f8e54)
