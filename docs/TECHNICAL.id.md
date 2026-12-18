@@ -145,6 +145,8 @@ Panduan rapat menyorot seluruh panel peserta terlebih dahulu dan bagian peserta 
 
 Langkah chat rapat dihilangkan dari alur dan jumlah langkah selama chat tidak tersedia.
 
+Saat papan tulis terbuka dan rapat aktif dalam mode gambar dalam gambar, tombol tutorial membuka panduan khusus. Panduan ini menjelaskan papan tulis dan jendela mengambang, lalu menyoroti tombol untuk menutup papan jika tersedia. Panduan hanya dimulai atas permintaan Anda.
+
 Panduan persiapan hanya tersedia saat lobi terlihat dan sematan rapat tidak aktif. Tautan langsung ke rapat tidak menawarkan target khusus lobi. Setelah meninggalkan panggilan, panduan lobi tersedia kembali. Panduan panggilan memakai akar rute modul sebagai batas bersama dan memeriksa visibilitas rapat secara terpisah, sehingga bingkai, aksi berbagi, dan obrolan opsional tetap terjangkau. Obrolan yang dinonaktifkan atau disembunyikan dikeluarkan dari alur dan jumlah langkah.
 
 Direktori peserta kosong tidak boleh menghalangi rapat mandiri. Lobi memuat seluruh daftar peserta yang dapat dipilih dan menampilkan hingga 50 avatar. Pencarian mengembalikan hingga 50 hasil setelah mengecualikan pemohon dan peserta yang sudah dipesan. Tombol pencarian tetap terpasang dan disembunyikan jika semua peserta yang memenuhi syarat sudah dipilih. Panduan persiapan menampilkan langkah pencarian hanya saat tombol terlihat. Pemeriksaan berhasil mengizinkan pembuatan tanpa peserta terpilih; pemeriksaan gagal tetap mencegah mulai. Panduan persiapan menjelaskan Mulai tanpa peserta dan membagikan tautan setelah bergabung.

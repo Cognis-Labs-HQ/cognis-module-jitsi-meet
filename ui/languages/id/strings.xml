@@ -181,6 +181,13 @@
     <string name="module.jitsi.meet.tutorial.meetings.body">Lihat kartu rapat untuk menemukan sesi yang ingin diikuti.</string>
     <string name="module.jitsi.meet.tutorial.participants.title">Pilih Peserta</string>
     <string name="module.jitsi.meet.tutorial.participants.body">Gunakan Cari Peserta untuk menambahkan orang atau kosongkan pilihan untuk mengundang lewat tautan. Mulai Rapat tersedia setelah pemeriksaan koneksi berhasil.</string>
+    <string name="module.jitsi.meet.tutorial.pip.title">Papan Tulis dan Gambar dalam Gambar</string>
+    <string name="module.jitsi.meet.tutorial.pip.board.title">Papan Tulis Bersama</string>
+    <string name="module.jitsi.meet.tutorial.pip.board.body">Ikuti diskusi di papan tulis. Jika memiliki izin menyunting, gunakan alat gambar untuk menambahkan ide Anda.</string>
+    <string name="module.jitsi.meet.tutorial.pip.window.title">Pindahkan Jendela Rapat</string>
+    <string name="module.jitsi.meet.tutorial.pip.window.body">Seret bilah atas jendela rapat kecil agar papan terlihat. Seret sudut jendela untuk mengubah ukurannya.</string>
+    <string name="module.jitsi.meet.tutorial.pip.return.title">Kembali ke Rapat</string>
+    <string name="module.jitsi.meet.tutorial.pip.return.body">Pilih Tutup Papan Tulis untuk mengembalikan rapat ke ukuran penuh tanpa keluar dari panggilan.</string>
     <string name="module.jitsi.meet.tutorial.more.meeting.title">Kontrol Pertemuan</string>
     <string name="module.jitsi.meet.tutorial.more.meeting.in.call.controls.title">Kontrol dalam Panggilan</string>
     <string name="module.jitsi.meet.tutorial.more.meeting.in.call.controls.body">Gunakan kontrol mikrofon dan kamera selama panggilan, lalu Keluar untuk meninggalkannya.</string>

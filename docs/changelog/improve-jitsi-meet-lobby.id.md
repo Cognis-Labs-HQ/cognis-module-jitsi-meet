@@ -6,6 +6,10 @@
 
 Periksa jumlah peserta terpilih sebelum memulai atau mulai sendiri untuk mengundang orang lewat tautan.
 
+## Jelajahi papan tulis saat rapat
+
+Saat papan tulis terbuka dan rapat aktif dalam mode gambar dalam gambar, tombol tutorial membuka panduan khusus. Panduan ini menjelaskan papan tulis dan jendela mengambang, lalu menyoroti tombol untuk menutup papan jika tersedia. Panduan hanya dimulai atas permintaan Anda.
+
 ## Komit
 
 - [3d58baa](https://github.com/Cognis-Labs-HQ/cognis-module-jitsi-meet/commit/3d58baa24192fd006f006bc1cd13f5d4683c63ed)

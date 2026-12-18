@@ -31,7 +31,15 @@ test("page tutorials preserve scoped publication, administrator boundaries and f
     };
     const dispose = await mountProvider(ctx);
     const plays = contribution.guides.flatMap((guide) => guide.definitions);
-    assert.equal(plays.length, 2);
+    assert.deepEqual(
+        plays.map((play) => play.id),
+        ["meeting", "whiteboard-pip", "administration"],
+    );
+    const pictureInPicture = plays.find((play) => play.id === "whiteboard-pip");
+    assert.equal(pictureInPicture.automatic, false);
+    assert.equal(pictureInPicture.page({ pathname: "/meetings" }), true);
+    assert.equal(pictureInPicture.page({ pathname: "/meeting" }), true);
+    assert.equal(pictureInPicture.page({ pathname: "/administration" }), false);
     assert.ok(
         contribution.guides
             .filter((guide) =>

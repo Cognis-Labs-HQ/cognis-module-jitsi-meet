@@ -6,6 +6,10 @@
 
 Check the selected participant count before starting, or start alone to invite people by link.
 
+## Explore the whiteboard during a call
+
+The tutorial button opens a dedicated guide while the shared board is open and the live meeting is in picture-in-picture. It explains the board and floating window, then highlights Close Whiteboard when available. Opening the board does not start the guide.
+
 ## Commits
 
 - [3d58baa](https://github.com/Cognis-Labs-HQ/cognis-module-jitsi-meet/commit/3d58baa24192fd006f006bc1cd13f5d4683c63ed)

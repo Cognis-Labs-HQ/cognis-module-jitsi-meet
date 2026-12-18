@@ -181,6 +181,13 @@
     <string name="module.jitsi.meet.tutorial.meetings.body">Sehen Sie sich die Meeting-Karten an, um eine Sitzung zum Beitreten zu finden.</string>
     <string name="module.jitsi.meet.tutorial.participants.title">Teilnehmer auswählen</string>
     <string name="module.jitsi.meet.tutorial.participants.body">Fügen Sie über „Teilnehmer Suchen“ Personen hinzu oder lassen Sie die Auswahl leer, um per Link einzuladen. Nach erfolgreicher Verbindungsprüfung können Sie das Meeting starten.</string>
+    <string name="module.jitsi.meet.tutorial.pip.title">Whiteboard und Bild-in-Bild</string>
+    <string name="module.jitsi.meet.tutorial.pip.board.title">Gemeinsames Whiteboard</string>
+    <string name="module.jitsi.meet.tutorial.pip.board.body">Verfolgen Sie die Diskussion auf dem Whiteboard. Mit Schreibzugriff können Sie Ihre Ideen mit den Zeichenwerkzeugen ergänzen.</string>
+    <string name="module.jitsi.meet.tutorial.pip.window.title">Meeting-Fenster verschieben</string>
+    <string name="module.jitsi.meet.tutorial.pip.window.body">Ziehen Sie das kleine Fenster an der oberen Leiste zur Seite, um das Whiteboard zu sehen. Ziehen Sie an einer Ecke, um die Größe zu ändern.</string>
+    <string name="module.jitsi.meet.tutorial.pip.return.title">Zurück zum Meeting</string>
+    <string name="module.jitsi.meet.tutorial.pip.return.body">Wählen Sie „Whiteboard schließen“, um das Meeting wieder in voller Größe zu sehen. Sie bleiben im Gespräch.</string>
     <string name="module.jitsi.meet.tutorial.more.meeting.title">Besprechungssteuerung</string>
     <string name="module.jitsi.meet.tutorial.more.meeting.in.call.controls.title">Steuerung im Anruf</string>
     <string name="module.jitsi.meet.tutorial.more.meeting.in.call.controls.body">Steuern Sie während eines Anrufs Mikrofon und Kamera. Mit Verlassen beenden Sie die Teilnahme.</string>

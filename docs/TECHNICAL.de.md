@@ -151,6 +151,8 @@ Die Besprechungsanleitung hebt zuerst den gesamten Teilnehmerbereich und bei der
 
 Der Besprechungschat entfällt aus Ablauf und Schrittzahl, solange er nicht verfügbar ist.
 
+Wenn das Whiteboard geöffnet und das laufende Meeting im Bild-in-Bild-Modus ist, öffnet die Tutorial-Schaltfläche eine eigene Anleitung. Sie erklärt das Whiteboard und das schwebende Fenster und zeigt, sofern verfügbar, die Schaltfläche zum Schließen des Whiteboards. Die Anleitung startet nur auf Wunsch.
+
 Die Vorbereitungsanleitung ist nur bei sichtbarer Lobby ohne aktiven Besprechungsrahmen verfügbar. Direkte Besprechungslinks bieten keine reinen Lobbyziele an. Nach Verlassen des Anrufs ist die Lobbyanleitung wieder verfügbar. Die Anrufanleitung verwendet den Routenbereich des Moduls als gemeinsame Grenze und prüft die Sichtbarkeit der Besprechung getrennt. Dadurch bleiben Rahmen, Freigabeaktionen und optionaler Chat erreichbar. Deaktivierter oder ausgeblendeter Chat entfällt aus Ablauf und Schrittzahl.
 
 Ein leeres Teilnehmerverzeichnis darf eine eigenständige Besprechung nicht blockieren. Die Lobby lädt das vollständige Verzeichnis der auswählbaren Teilnehmer und zeigt bis zu 50 Avatare an. Die Suche liefert bis zu 50 Treffer nach Ausschluss des eigenen Kontos und reservierter Teilnehmer. Die Suche bleibt eingebunden und wird ausgeblendet, wenn nach der aktuellen Auswahl keine Teilnehmer mehr verfügbar sind. Die Vorbereitungsanleitung zeigt den Suchschritt nur bei sichtbarer Suche. Eine erfolgreiche Vorprüfung erlaubt das Erstellen ohne ausgewählte Teilnehmer; eine fehlgeschlagene verhindert den Start weiterhin. Die Vorbereitungsanleitung erklärt das Starten ohne Teilnehmer und das Teilen des Links nach dem Beitritt.

@@ -141,6 +141,8 @@ The meeting guide highlights the full Participants panel first and the Available
 
 The meeting-chat stage is omitted from the path and count while chat is unavailable.
 
+The tutorial button opens a dedicated guide while the shared board is open and the live meeting is in picture-in-picture. It explains the board and floating window, then highlights Close Whiteboard when available. Opening the board does not start the guide.
+
 The preparation guide is available only while the lobby is rendered and no meeting embed is active. Direct meeting links do not offer lobby-only targets. Leaving the call restores the lobby guide. The live guide uses the module route root as its shared boundary, with a separate visible-meeting condition, so the frame wrapper, sharing actions and optional chat remain reachable. Disabled or hidden chat is excluded from the path and count.
 
 An empty participant directory must not block a standalone meeting. The lobby reads the full eligible directory and renders up to 50 avatars. Search returns up to 50 matches after excluding the requester and reserved participants. The finder stays mounted and is hidden when the eligible directory is empty after current selections. The preparation tutorial only offers the search step when the finder is visible. A successful preflight permits creation without selected participants; failed preflight still prevents starting. The preparation tutorial explains choosing Start without participants and sharing the link after joining.
