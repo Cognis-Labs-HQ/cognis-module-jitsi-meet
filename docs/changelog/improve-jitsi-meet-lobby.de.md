@@ -14,3 +14,4 @@ Wenn das Whiteboard geöffnet und das laufende Meeting im Bild-in-Bild-Modus ist
 
 - [3d58baa](https://github.com/Cognis-Labs-HQ/cognis-module-jitsi-meet/commit/3d58baa24192fd006f006bc1cd13f5d4683c63ed)
 - [ec4800a](https://github.com/Cognis-Labs-HQ/cognis-module-jitsi-meet/commit/ec4800acdf2045a3a3b25a335e342e52e44f8e54)
+- [d196f82](https://github.com/Cognis-Labs-HQ/cognis-module-jitsi-meet/commit/d196f82b7bc4629e008c0478aec81a51b2f5179e)
