@@ -4,19 +4,20 @@ export function createMeetingAdminTemplates({
     formatDateTime,
     createCollapsibleSectionComposer,
 }) {
-    const text = (key) => escapeHtml(i18n.t(key));
+    const text = (key) => escapeHtml(i18n.translate(key));
     const label = (key) => text(`module.jitsi.meet.admin.${key}`);
     const date = (value) =>
-        escapeHtml(formatDateTime(value, i18n.t("ui.reuse.unknown")));
+        escapeHtml(formatDateTime(value, i18n.translate("ui.reuse.unknown")));
 
     const referencesComposer = createCollapsibleSectionComposer({
         escapeHtml,
-        detailsLabel: i18n.t("module.jitsi.meet.admin.references"),
+        detailsLabel: i18n.translate("module.jitsi.meet.admin.references"),
     });
 
     function meetingDetails(row, openReferences) {
         const url = String(row.meetingUrl ?? "");
-        const name = row.meetingName || url || i18n.t("ui.reuse.unknown");
+        const name =
+            row.meetingName || url || i18n.translate("ui.reuse.unknown");
         const references = [
             ["chatroom", row.chatRoomId],
             ["canvas", row.whiteboardId],
@@ -34,7 +35,7 @@ export function createMeetingAdminTemplates({
                     ? referencesComposer.render([
                           {
                               id: `references-${row.id}`,
-                              title: i18n.t(
+                              title: i18n.translate(
                                   "module.jitsi.meet.admin.references",
                               ),
                               className: "jitsi-admin-references",

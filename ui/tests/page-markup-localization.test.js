@@ -33,7 +33,7 @@ test("meeting page elements render with every real module locale", () => {
     for (const locale of ["en", "de", "id", "ja"]) {
         const strings = catalog(locale);
         const i18n = {
-            t(key) {
+            translate(key) {
                 if (key.startsWith("ui.reuse.")) return key;
                 const value = strings.get(key);
                 assert.ok(
@@ -61,7 +61,7 @@ test("meeting rendering propagates a missing authentication translation", () => 
     const key = "module.jitsi.meet.overlay.authenticate";
     strings.delete(key);
     const i18n = {
-        t(name) {
+        translate(name) {
             if (name === key) throw new Error(`missing_translation:${name}`);
             return strings.get(name) ?? name;
         },
@@ -81,7 +81,7 @@ test("meeting administration renders populated and empty tables with every real 
         const strings = catalog(locale);
         const templates = createMeetingAdminTemplates({
             i18n: {
-                t(key) {
+                translate(key) {
                     if (key.startsWith("ui.reuse.")) return key;
                     const value = strings.get(key);
                     assert.ok(
@@ -127,7 +127,7 @@ test("meeting administration renders populated and empty tables with every real 
 });
 
 test("meeting pane defaults fit a regular composer row with a two-to-one stage/chat split", () => {
-    const i18n = { t: (key) => key };
+    const i18n = { translate: (key) => key };
     for (const share of [false, true]) {
         const elements = createMeetingPageElements(i18n, share);
         const stage = elements.find((element) => element.id === "jitsi-stage");
@@ -145,7 +145,7 @@ test("meeting pane defaults fit a regular composer row with a two-to-one stage/c
 });
 
 test("a meeting without chat declares a full-width stage for both ordinary and share views", () => {
-    const i18n = { t: (key) => key };
+    const i18n = { translate: (key) => key };
     for (const share of [false, true]) {
         const stage = createMeetingPageElements(i18n, share, {
             includeChat: false,

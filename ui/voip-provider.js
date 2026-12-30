@@ -1,11 +1,14 @@
+import { normalizeTranslationResolver } from "./reuse/translation-resolver.js";
 import { importReuseModule } from "./reuse/resources.js";
 import { JITSI_PIP_MINIMUM_SIZE } from "./constants.js";
 
 const { apiFetch } = await importReuseModule("api-client.js");
 const { createI18n } = await importReuseModule("i18n.js");
-const i18n = await createI18n({
-    componentStringBaseUrls: ["/static/modules/jitsi-meet/languages"],
-});
+const i18n = normalizeTranslationResolver(
+    await createI18n({
+        componentStringBaseUrls: ["/static/modules/jitsi-meet/languages"],
+    }),
+);
 
 const CAPABILITY = "voip:startCall";
 const COMPONENT_UUID = "f055f2e5-227a-5fb4-b934-5397ec32cf2d";
@@ -77,7 +80,7 @@ export async function resolveVoipCallAction(input = {}) {
             meetingId,
             meetingSubject:
                 String(input.meetingSubject ?? "").trim() ||
-                i18n.t("module.jitsi.meet.voip.subject"),
+                i18n.translate("module.jitsi.meet.voip.subject"),
             allParticipantsRequired: true,
             allowNavigation: true,
         },

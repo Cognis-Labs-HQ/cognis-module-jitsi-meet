@@ -88,21 +88,21 @@ export function createMeetingHandlers({
     async function confirmPersistedMeetingRemoval(meeting, card) {
         card.classList.add("jitsi-persisted-meeting-card-held");
         const action = await openPopup({
-            title: i18n.t(
+            title: i18n.translate(
                 "module.jitsi.meet.participants.previous.remove.title",
             ),
-            body: `<p>${escapeHtml(i18n.t("module.jitsi.meet.participants.previous.remove.body"))}</p>`,
+            body: `<p>${escapeHtml(i18n.translate("module.jitsi.meet.participants.previous.remove.body"))}</p>`,
             actions: [
                 {
                     id: "remove",
-                    label: i18n.t(
+                    label: i18n.translate(
                         "module.jitsi.meet.participants.previous.remove.confirm",
                     ),
                     variant: "cancel",
                 },
                 {
                     id: "cancel",
-                    label: i18n.t("ui.reuse.cancel"),
+                    label: i18n.translate("ui.reuse.cancel"),
                     variant: "neutral",
                 },
             ],
@@ -118,7 +118,7 @@ export function createMeetingHandlers({
             },
         );
         showToast(
-            i18n.t(
+            i18n.translate(
                 response.ok
                     ? "module.jitsi.meet.participants.previous.remove.success"
                     : "module.jitsi.meet.participants.previous.remove.failed",
@@ -146,7 +146,7 @@ export function createMeetingHandlers({
         );
 
         if (!state.persistedMeetings.length) {
-            persistedMeetingsElement.innerHTML = `<p class="jitsi-active-meetings-empty">${escapeHtml(i18n.t("module.jitsi.meet.participants.persisted.none"))}</p>`;
+            persistedMeetingsElement.innerHTML = `<p class="jitsi-active-meetings-empty">${escapeHtml(i18n.translate("module.jitsi.meet.participants.persisted.none"))}</p>`;
             return;
         }
         persistedMeetingsElement.replaceChildren(
@@ -171,7 +171,7 @@ export function createMeetingHandlers({
                 );
                 card.setAttribute(
                     "aria-label",
-                    `${meeting.meetingName}. ${i18n.t("module.jitsi.meet.participants.previous.select")}`,
+                    `${meeting.meetingName}. ${i18n.translate("module.jitsi.meet.participants.previous.select")}`,
                 );
                 const title = document.createElement("h4");
                 title.className = "jitsi-persisted-meeting-title";
@@ -282,8 +282,10 @@ export function createMeetingHandlers({
             state.activeMeetings.length === 0
         ) {
             const emptyMessage = loading
-                ? i18n.t("module.jitsi.meet.participants.active.loading")
-                : i18n.t("module.jitsi.meet.participants.active.none");
+                ? i18n.translate(
+                      "module.jitsi.meet.participants.active.loading",
+                  )
+                : i18n.translate("module.jitsi.meet.participants.active.none");
             activeMeetingsElement.innerHTML = `<p class="jitsi-active-meetings-empty">${escapeHtml(emptyMessage)}</p>`;
             return;
         }
@@ -296,7 +298,7 @@ export function createMeetingHandlers({
                         "",
                 ).trim();
                 const fallbackLabel = String(
-                    meeting?.meetingName ?? i18n.t("ui.reuse.meeting"),
+                    meeting?.meetingName ?? i18n.translate("ui.reuse.meeting"),
                 ).trim();
                 const badgeLabel = startedByDisplayName || fallbackLabel;
                 const badgeColor = pickInitialsColor(meetingId || badgeLabel);
@@ -333,7 +335,7 @@ export function createMeetingHandlers({
           <span class="jitsi-active-meeting-avatar" style="--initials-bg: ${escapeHtml(badgeColor)}">${escapeHtml(badgeInitials)}</span>
           <span class="jitsi-active-meeting-meta">
             <span class="jitsi-active-meeting-title">${escapeHtml(fallbackLabel)}</span>
-            <span class="jitsi-active-meeting-owner">${escapeHtml(startedByDisplayName || i18n.t("ui.reuse.system"))}</span>
+            <span class="jitsi-active-meeting-owner">${escapeHtml(startedByDisplayName || i18n.translate("ui.reuse.system"))}</span>
           </span>
         `;
                 return button;
@@ -388,7 +390,7 @@ export function createMeetingHandlers({
             renderPersistedMeetings();
             renderActiveMeetings();
             utils.updateOverlay({
-                message: i18n.t("module.jitsi.meet.overlay.joining"),
+                message: i18n.translate("module.jitsi.meet.overlay.joining"),
                 loading: false,
                 canStart: false,
                 showAuth: false,
@@ -448,7 +450,7 @@ export function createMeetingHandlers({
                           .json()
                           .catch(() => ({ error: null }))));
                 utils.updateOverlay({
-                    message: i18n.t(
+                    message: i18n.translate(
                         getResponse.status === 404 ||
                             errorPayload?.error?.code === "meeting_closed"
                             ? "module.jitsi.meet.overlay.meeting.closed"
@@ -464,9 +466,12 @@ export function createMeetingHandlers({
                     errorPayload?.error?.code === "not_found"
                 ) {
                     clearRequestedMeetingParameters();
-                    showToast(i18n.t("module.jitsi.meet.meeting.not.found"), {
-                        variant: "warning",
-                    });
+                    showToast(
+                        i18n.translate("module.jitsi.meet.meeting.not.found"),
+                        {
+                            variant: "warning",
+                        },
+                    );
                 }
                 return;
             }
@@ -483,7 +488,9 @@ export function createMeetingHandlers({
             ) {
                 state.meeting = null;
                 utils.updateOverlay({
-                    message: i18n.t("module.jitsi.meet.overlay.meeting.closed"),
+                    message: i18n.translate(
+                        "module.jitsi.meet.overlay.meeting.closed",
+                    ),
                     canStart: false,
                     showAuth: false,
                     showReclaim: false,
@@ -493,7 +500,9 @@ export function createMeetingHandlers({
             }
             if (recovered) {
                 showToast(
-                    i18n.t("module.jitsi.meet.overlay.meeting.recreated"),
+                    i18n.translate(
+                        "module.jitsi.meet.overlay.meeting.recreated",
+                    ),
                     { variant: "success" },
                 );
             }
@@ -640,9 +649,12 @@ export function createMeetingHandlers({
                 activeStatus: response.status,
                 persistedStatus: persistedResponse.status,
             });
-            showToast(i18n.t("module.jitsi.meet.meetings.load.failed"), {
-                variant: "error",
-            });
+            showToast(
+                i18n.translate("module.jitsi.meet.meetings.load.failed"),
+                {
+                    variant: "error",
+                },
+            );
             return;
         }
         activeMeetingsPollingSuspended = false;
@@ -687,7 +699,9 @@ export function createMeetingHandlers({
         );
         if (!requestedMeeting) {
             utils.updateOverlay({
-                message: i18n.t("module.jitsi.meet.overlay.meeting.closed"),
+                message: i18n.translate(
+                    "module.jitsi.meet.overlay.meeting.closed",
+                ),
                 canStart: false,
                 showAuth: false,
                 showReclaim: false,
@@ -773,7 +787,7 @@ export function createMeetingHandlers({
         callbacks.renderParticipants();
         if (overlayMessageKey) {
             utils.updateOverlay({
-                message: i18n.t(overlayMessageKey),
+                message: i18n.translate(overlayMessageKey),
                 canStart: state.preflightPassed,
                 showAuth: false,
                 showReclaim: false,
@@ -790,7 +804,7 @@ export function createMeetingHandlers({
             }
         });
         if (toastMessageKey) {
-            showToast(i18n.t(toastMessageKey), {
+            showToast(i18n.translate(toastMessageKey), {
                 variant: toastVariant,
             });
         }
@@ -844,7 +858,9 @@ export function createMeetingHandlers({
             leaveState?.meetingClosed
         ) {
             utils.updateOverlay({
-                message: i18n.t("module.jitsi.meet.overlay.meeting.closed"),
+                message: i18n.translate(
+                    "module.jitsi.meet.overlay.meeting.closed",
+                ),
                 canStart: state.preflightPassed,
                 showAuth: false,
                 showReclaim: false,
@@ -888,7 +904,9 @@ export function createMeetingHandlers({
             if (state.alonePromptMeetingId === state.meeting.id) {
                 state.alonePromptMeetingId = "";
                 utils.updateOverlay({
-                    message: i18n.t("module.jitsi.meet.overlay.in.meeting"),
+                    message: i18n.translate(
+                        "module.jitsi.meet.overlay.in.meeting",
+                    ),
                     canStart: false,
                     showAuth: false,
                     showReclaim: false,
@@ -908,7 +926,7 @@ export function createMeetingHandlers({
         }
         state.alonePromptMeetingId = state.meeting.id;
         utils.updateOverlay({
-            message: i18n.t("module.jitsi.meet.overlay.alone.prompt"),
+            message: i18n.translate("module.jitsi.meet.overlay.alone.prompt"),
             canStart: false,
             showAuth: false,
             showReclaim: false,

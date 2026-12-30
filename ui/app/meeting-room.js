@@ -50,13 +50,13 @@ export function createEmbedHandlers({
         );
         const roomName = resolveRoomName(state.meeting);
         if (!meetingHost || !roomName) {
-            showToast(i18n.t("module.jitsi.meet.overlay.join.failed"), {
+            showToast(i18n.translate("module.jitsi.meet.overlay.join.failed"), {
                 variant: "error",
             });
             return;
         }
         if (typeof window.JitsiMeetExternalAPI !== "function") {
-            showToast(i18n.t("module.jitsi.meet.overlay.join.failed"), {
+            showToast(i18n.translate("module.jitsi.meet.overlay.join.failed"), {
                 variant: "error",
             });
             return;
@@ -67,10 +67,10 @@ export function createEmbedHandlers({
         );
         const meetingKeyring = state.shareAccessToken
             ? null
-            : createKeyringScope?.(i18n.t("ui.reuse.meetings"));
+            : createKeyringScope?.(i18n.translate("ui.reuse.meetings"));
         const meetingKeyringId = `meeting:${state.meeting.id}:password`;
         const meetingProcess = i18n
-            .t("module.jitsi.meet.keyring.request.process")
+            .translate("module.jitsi.meet.keyring.request.process")
             .replace(
                 "{{meeting}}",
                 state.meeting.meetingName || state.meeting.id,
@@ -84,13 +84,13 @@ export function createEmbedHandlers({
                   (await meetingKeyring?.resolve(meetingKeyringId, {
                       fallback: () => suppliedMeetingPassword || null,
                       request: {
-                          action: i18n.t("ui.reuse.join"),
+                          action: i18n.translate("ui.reuse.join"),
                           process: meetingProcess,
                       },
                       metadata: {
                           label:
                               state.meeting.meetingName ||
-                              i18n.t("ui.reuse.meeting"),
+                              i18n.translate("ui.reuse.meeting"),
                       },
                   })) || suppliedMeetingPassword,
               ).trim();
@@ -111,9 +111,12 @@ export function createEmbedHandlers({
             );
             if (!isCurrent()) return;
             if (!acknowledgeResponse.ok) {
-                showToast(i18n.t("module.jitsi.meet.overlay.join.failed"), {
-                    variant: "error",
-                });
+                showToast(
+                    i18n.translate("module.jitsi.meet.overlay.join.failed"),
+                    {
+                        variant: "error",
+                    },
+                );
                 return;
             }
         }
@@ -209,17 +212,17 @@ export function createEmbedHandlers({
         const promptForCurrentMeetingPassword = async ({ invalid }) => {
             let passwordInput = null;
             const result = await openPopup({
-                title: i18n.t("module.jitsi.meet.keyring.prompt.title"),
-                body: `<label class="stack"><span>${escapeHtml(i18n.t(invalid ? "module.jitsi.meet.keyring.invalid" : "module.jitsi.meet.keyring.prompt"))}</span><input id="jitsi-keyring-password" type="password" autocomplete="off" required></label>`,
+                title: i18n.translate("module.jitsi.meet.keyring.prompt.title"),
+                body: `<label class="stack"><span>${escapeHtml(i18n.translate(invalid ? "module.jitsi.meet.keyring.invalid" : "module.jitsi.meet.keyring.prompt"))}</span><input id="jitsi-keyring-password" type="password" autocomplete="off" required></label>`,
                 actions: [
                     {
                         id: "save",
-                        label: i18n.t("ui.reuse.save"),
+                        label: i18n.translate("ui.reuse.save"),
                         variant: "confirm",
                     },
                     {
                         id: "cancel",
-                        label: i18n.t("ui.reuse.cancel"),
+                        label: i18n.translate("ui.reuse.cancel"),
                         variant: "cancel",
                     },
                 ],
@@ -291,7 +294,9 @@ export function createEmbedHandlers({
             if (!response.ok) {
                 state.kickReportedMeetingId = "";
                 showToast(
-                    i18n.t("module.jitsi.meet.overlay.kick.sync.failed"),
+                    i18n.translate(
+                        "module.jitsi.meet.overlay.kick.sync.failed",
+                    ),
                     {
                         variant: "error",
                     },
@@ -417,9 +422,12 @@ export function createEmbedHandlers({
                     meetingId,
                     credentialSupplied: Boolean(meetingPassword),
                 });
-                showToast(i18n.t("module.jitsi.meet.overlay.join.failed"), {
-                    variant: "error",
-                });
+                showToast(
+                    i18n.translate("module.jitsi.meet.overlay.join.failed"),
+                    {
+                        variant: "error",
+                    },
+                );
                 return;
             }
             if (submittedStoredPassword) {
@@ -429,7 +437,7 @@ export function createEmbedHandlers({
                         validate: () => false,
                         prompt: promptForCurrentMeetingPassword,
                         request: {
-                            action: i18n.t(
+                            action: i18n.translate(
                                 "module.jitsi.meet.keyring.request.action.update",
                             ),
                             process: meetingProcess,
@@ -437,7 +445,7 @@ export function createEmbedHandlers({
                         metadata: {
                             label:
                                 state.meeting.meetingName ||
-                                i18n.t("ui.reuse.meeting"),
+                                i18n.translate("ui.reuse.meeting"),
                         },
                     },
                 );
@@ -470,7 +478,7 @@ export function createEmbedHandlers({
 
         frame.hidden = false;
         utils.updateOverlay({
-            message: i18n.t("module.jitsi.meet.overlay.in.meeting"),
+            message: i18n.translate("module.jitsi.meet.overlay.in.meeting"),
             canStart: false,
             showAuth: false,
             showReclaim: false,
@@ -504,7 +512,7 @@ export function createEmbedHandlers({
         );
         if (!isCurrent()) return;
         if (!joinResponse.ok) {
-            showToast(i18n.t("module.jitsi.meet.overlay.join.failed"), {
+            showToast(i18n.translate("module.jitsi.meet.overlay.join.failed"), {
                 variant: "error",
             });
             return;
@@ -519,7 +527,9 @@ export function createEmbedHandlers({
         if (!isCurrent()) return;
         if (state.meeting.requiresReclaim) {
             utils.updateOverlay({
-                message: i18n.t("module.jitsi.meet.overlay.reclaim.prompt"),
+                message: i18n.translate(
+                    "module.jitsi.meet.overlay.reclaim.prompt",
+                ),
                 showReclaim: true,
                 visible: true,
             });
@@ -529,7 +539,9 @@ export function createEmbedHandlers({
         if (state.meeting.waitingForAuthentication) {
             callbacks.ensureMeetingTracking({ pendingAuthentication: true });
             utils.updateOverlay({
-                message: i18n.t("module.jitsi.meet.overlay.auth.waiting.other"),
+                message: i18n.translate(
+                    "module.jitsi.meet.overlay.auth.waiting.other",
+                ),
                 visible: true,
             });
             return { trackingAllowed: false };
@@ -541,7 +553,7 @@ export function createEmbedHandlers({
         ) {
             callbacks.ensureMeetingTracking({ pendingAuthentication: true });
             utils.updateOverlay({
-                message: i18n.t(
+                message: i18n.translate(
                     "module.jitsi.meet.overlay.auth.required.description",
                 ),
                 showAuth: Boolean(state.meeting.canAuthenticate),
@@ -584,7 +596,7 @@ export function createEmbedHandlers({
 
             const selected = utils.selectedUsernames();
             utils.updateOverlay({
-                message: i18n.t("module.jitsi.meet.overlay.creating"),
+                message: i18n.translate("module.jitsi.meet.overlay.creating"),
                 loading: true,
                 canStart: false,
                 visible: true,
@@ -607,8 +619,12 @@ export function createEmbedHandlers({
             if (!createResponse.ok) {
                 const message =
                     createResponse.status === 409
-                        ? i18n.t("module.jitsi.meet.overlay.config.required")
-                        : i18n.t("module.jitsi.meet.overlay.create.failed");
+                        ? i18n.translate(
+                              "module.jitsi.meet.overlay.config.required",
+                          )
+                        : i18n.translate(
+                              "module.jitsi.meet.overlay.create.failed",
+                          );
                 utils.updateOverlay({
                     message,
                     loading: false,
@@ -633,7 +649,7 @@ export function createEmbedHandlers({
             await callbacks.updateCognisChat();
 
             utils.updateOverlay({
-                message: i18n.t("module.jitsi.meet.overlay.joining"),
+                message: i18n.translate("module.jitsi.meet.overlay.joining"),
                 loading: false,
                 canStart: false,
                 visible: true,

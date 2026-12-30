@@ -62,7 +62,7 @@ test("an unnamed share guest uses the localized participant label", async (conte
     });
     const profile = await fetchCurrentProfile({
         i18n: {
-            t: (key) => {
+            translate: (key) => {
                 assert.equal(key, "module.jitsi.meet.chat.guest");
                 return "Gast";
             },
@@ -85,7 +85,7 @@ test("Meeting Chat opens direct conversations only for visible account participa
     const { activatePrivateChatForParticipant } = createChatHandlers({
         root: {},
         state,
-        i18n: { t: String },
+        i18n: { translate: String },
     });
     await activatePrivateChatForParticipant("guest:fixture");
     await activatePrivateChatForParticipant("absent");

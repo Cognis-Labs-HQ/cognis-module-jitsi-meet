@@ -1,3 +1,4 @@
+import { normalizeTranslationResolver } from "./reuse/translation-resolver.js";
 import { importReuseModule, uiCtx } from "./reuse/resources.js";
 
 const { formatDateTime } = await importReuseModule("timestamp.js");
@@ -19,7 +20,7 @@ const REFRESH_INTERVAL_MS = 2500;
  * const section = createAdminSection({ i18n, apiFetch, escapeHtml });
  *
  * @param {{
- *   i18n: { t: (key: string) => string },
+ *   i18n: { translate: (key: string) => string },
  *   apiFetch: (url: string, init?: RequestInit) => Promise<Response>,
  *   escapeHtml: (value: string) => string,
  * }} options
@@ -41,7 +42,8 @@ const REFRESH_INTERVAL_MS = 2500;
  *   },
  * }}
  */
-export function createAdminSection({ i18n, escapeHtml }) {
+export function createAdminSection({ i18n: hostI18n, escapeHtml }) {
+    const i18n = normalizeTranslationResolver(hostI18n);
     const gateway = uiCtx.capabilities.get("jitsi-meet:administration");
     if (!gateway)
         throw new Error("Meeting administration gateway is unavailable.");
@@ -144,7 +146,7 @@ export function createAdminSection({ i18n, escapeHtml }) {
             operation: "admin_meetings",
             errorName: error?.name,
         });
-        showToast(i18n.t("module.jitsi.meet.meetings.load.failed"), {
+        showToast(i18n.translate("module.jitsi.meet.meetings.load.failed"), {
             variant: "error",
         });
     }
@@ -173,17 +175,19 @@ export function createAdminSection({ i18n, escapeHtml }) {
         const action = button.dataset.meetingAction;
         if (!action) return;
         const choice = await openPopup({
-            title: i18n.t(`module.jitsi.meet.admin.action.${action}`),
-            body: `<p>${escapeHtml(i18n.t(`module.jitsi.meet.admin.confirm.${action}`))}</p>`,
+            title: i18n.translate(`module.jitsi.meet.admin.action.${action}`),
+            body: `<p>${escapeHtml(i18n.translate(`module.jitsi.meet.admin.confirm.${action}`))}</p>`,
             actions: [
                 {
                     id: "proceed",
-                    label: i18n.t(`module.jitsi.meet.admin.action.${action}`),
+                    label: i18n.translate(
+                        `module.jitsi.meet.admin.action.${action}`,
+                    ),
                     variant: "cancel",
                 },
                 {
                     id: "cancel",
-                    label: i18n.t("ui.reuse.cancel"),
+                    label: i18n.translate("ui.reuse.cancel"),
                     variant: "neutral",
                 },
             ],
@@ -196,9 +200,12 @@ export function createAdminSection({ i18n, escapeHtml }) {
                     ? gateway.deleteAdminMeeting
                     : gateway.terminateAdminMeeting;
             await execute({ meetingId: button.dataset.meetingId });
-            showToast(i18n.t("module.jitsi.meet.admin.action.completed"), {
-                variant: "success",
-            });
+            showToast(
+                i18n.translate("module.jitsi.meet.admin.action.completed"),
+                {
+                    variant: "success",
+                },
+            );
             await refresh();
         } finally {
             button.disabled = false;
@@ -233,14 +240,14 @@ export function createAdminSection({ i18n, escapeHtml }) {
 
     return {
         id: "jitsi-meetings",
-        label: i18n.t("ui.reuse.meetings"),
+        label: i18n.translate("ui.reuse.meetings"),
         dataReady: ensurePageStylesheet(
             "/static/modules/jitsi-meet/styles/admin-meetings.css",
         ),
         subComposerOptions: {
             allowCustomization: false,
             preferenceKey: "administration-jitsi-meetings-layout",
-            heading: i18n.t("ui.reuse.meetings"),
+            heading: i18n.translate("ui.reuse.meetings"),
             onUnmount: () => {
                 stopPolling();
                 stopUpcomingPolling();
@@ -289,7 +296,7 @@ export function createAdminSection({ i18n, escapeHtml }) {
             elements: [
                 {
                     id: "jitsi-live-meetings",
-                    label: i18n.t(
+                    label: i18n.translate(
                         "module.jitsi.meet.admin.meetings.table.label",
                     ),
                     pinned: true,

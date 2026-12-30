@@ -148,7 +148,7 @@ export async function fetchCurrentProfile({
     const displayName =
         String(profile.displayName ?? profile.handle ?? "").trim() ||
         handle ||
-        i18n.t("module.jitsi.meet.profile.unnamed");
+        i18n.translate("module.jitsi.meet.profile.unnamed");
     const email = typeof profile.email === "string" ? profile.email.trim() : "";
     const avatarKey =
         typeof profile.avatarKey === "string" ? profile.avatarKey.trim() : "";
@@ -188,7 +188,7 @@ async function fetchShareGuestProfile({ i18n, profileFileNamespace }) {
     if (!profile) return null;
     const displayName =
         String(profile.displayName ?? "").trim() ||
-        i18n.t("module.jitsi.meet.chat.guest");
+        i18n.translate("module.jitsi.meet.chat.guest");
     const avatarKey =
         typeof profile.avatarKey === "string" ? profile.avatarKey.trim() : "";
     const avatarUrl =

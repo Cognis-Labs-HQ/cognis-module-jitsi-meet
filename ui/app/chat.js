@@ -51,7 +51,7 @@ export function createChatHandlers({
                 roomId,
                 errorName: error?.name,
             });
-            showToast(i18n.t("module.jitsi.meet.chat.unavailable"), {
+            showToast(i18n.translate("module.jitsi.meet.chat.unavailable"), {
                 variant: "error",
             });
             return null;
@@ -97,7 +97,7 @@ export function createChatHandlers({
         if (!(chatThread instanceof HTMLElement)) return;
         messageReactions.hideReactionHoverPopup();
         if (!Array.isArray(messages) || messages.length === 0) {
-            chatThread.innerHTML = `<p class="jitsi-chat-empty">${escapeHtml(i18n.t("module.jitsi.meet.chat.empty"))}</p>`;
+            chatThread.innerHTML = `<p class="jitsi-chat-empty">${escapeHtml(i18n.translate("module.jitsi.meet.chat.empty"))}</p>`;
             return;
         }
         chatThread.innerHTML = messages
@@ -112,13 +112,13 @@ export function createChatHandlers({
                     String(message?.senderDisplayName ?? "").trim() ||
                     String(message?.senderHandle ?? "").trim() ||
                     (String(message?.senderId ?? "").startsWith("share:")
-                        ? i18n.t("module.jitsi.meet.chat.guest")
+                        ? i18n.translate("module.jitsi.meet.chat.guest")
                         : String(message?.senderId ?? "").trim()) ||
-                    i18n.t("ui.reuse.unknown");
+                    i18n.translate("ui.reuse.unknown");
                 const createdAt = String(message?.createdAt ?? "").trim();
                 const safeTime = formatTime(createdAt, "");
                 const body = renderMarkdown(
-                    String(message?.text ?? i18n.t("ui.reuse.unknown")),
+                    String(message?.text ?? i18n.translate("ui.reuse.unknown")),
                     { softBreaks: true },
                 );
                 return `<article class="${messageClass}">
@@ -229,7 +229,7 @@ export function createChatHandlers({
         );
         if (heading instanceof HTMLElement) {
             if (state.chatMode === "private" && privateParticipant) {
-                const privateHeadingTemplate = i18n.t(
+                const privateHeadingTemplate = i18n.translate(
                     "module.jitsi.meet.chat.heading.private",
                 );
                 heading.textContent = privateHeadingTemplate.replace(
@@ -237,7 +237,9 @@ export function createChatHandlers({
                     privateParticipant.displayName,
                 );
             } else {
-                heading.textContent = i18n.t("module.jitsi.meet.chat.heading");
+                heading.textContent = i18n.translate(
+                    "module.jitsi.meet.chat.heading",
+                );
             }
         }
         strip.hidden = entries.length === 0;
@@ -361,7 +363,9 @@ export function createChatHandlers({
                 operation: "openPrivateChat",
             });
             showToast(
-                i18n.t("module.jitsi.meet.chat.private.open.unavailable"),
+                i18n.translate(
+                    "module.jitsi.meet.chat.private.open.unavailable",
+                ),
                 {
                     variant: "warning",
                 },
@@ -386,7 +390,7 @@ export function createChatHandlers({
                 status: response.status,
                 errorCode,
             });
-            showToast(i18n.t(errorMessageKey), {
+            showToast(i18n.translate(errorMessageKey), {
                 variant: "error",
             });
             return;
@@ -399,7 +403,9 @@ export function createChatHandlers({
                 operation: "openPrivateChat",
             });
             showToast(
-                i18n.t("module.jitsi.meet.chat.private.open.invalid.response"),
+                i18n.translate(
+                    "module.jitsi.meet.chat.private.open.invalid.response",
+                ),
                 {
                     variant: "error",
                 },

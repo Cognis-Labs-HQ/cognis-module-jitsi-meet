@@ -75,7 +75,7 @@ for (const alive of [true, false]) {
             state,
             signal: controller.signal,
             i18n: {
-                t: (key) =>
+                translate: (key) =>
                     key.endsWith(".ready.to.start")
                         ? "Selected: {{count}}"
                         : key,

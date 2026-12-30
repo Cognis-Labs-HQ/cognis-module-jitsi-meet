@@ -68,7 +68,7 @@ test("administration dynamic labels render against every real locale", () => {
     for (const language of LANGUAGES) {
         const catalog = strings(language);
         const i18n = {
-            t(key) {
+            translate(key) {
                 if (key.startsWith("ui.reuse.")) return key;
                 const value = catalog.get(key);
                 assert.ok(
@@ -108,7 +108,9 @@ test("administration dynamic labels render against every real locale", () => {
         assert.ok(templates.renderUpcomingRows([row]));
         for (const action of ["terminate", "delete"])
             for (const kind of ["action", "confirm"])
-                assert.ok(i18n.t(`module.jitsi.meet.admin.${kind}.${action}`));
+                assert.ok(
+                    i18n.translate(`module.jitsi.meet.admin.${kind}.${action}`),
+                );
     }
 });
 

@@ -40,7 +40,7 @@ function setButtonDisabled(button, disabled) {
 }
 
 function explainUnavailableWhiteboard(button, slot, i18n, signal) {
-    const message = i18n.t(
+    const message = i18n.translate(
         "module.jitsi.meet.whiteboard.provider.contract.unavailable",
     );
     setButtonDisabled(button, true);
@@ -119,10 +119,10 @@ async function handleWhiteboardLoadError(
     await logUi("error", "Meeting whiteboard loading failed.", metadata);
     showToast(
         trigger.i18n
-            .t("module.jitsi.meet.whiteboard.load.failed.detailed")
+            .translate("module.jitsi.meet.whiteboard.load.failed.detailed")
             .replace(
                 "{{stage}}",
-                trigger.i18n.t(
+                trigger.i18n.translate(
                     `module.jitsi.meet.whiteboard.stage.${stageKey}`,
                 ),
             ),
@@ -158,7 +158,7 @@ export function syncWhiteboardButtonAvailability({ root, state }) {
         const screenSharingActive =
             state.meeting?.state?.screenSharingActive === true;
         const screenSharingTooltip = screenSharingActive
-            ? trigger.i18n.t(
+            ? trigger.i18n.translate(
                   "module.jitsi.meet.whiteboard.screen.sharing.locked.tooltip",
               )
             : "";
@@ -320,8 +320,12 @@ export async function bindWhiteboardButton({
     button.type = "button";
     button.className = "btn-confirm btn-animated";
     button.setAttribute("aria-pressed", "false");
-    button.dataset.inactiveLabel = i18n.t("module.jitsi.meet.whiteboard.open");
-    button.dataset.activeLabel = i18n.t("module.jitsi.meet.whiteboard.close");
+    button.dataset.inactiveLabel = i18n.translate(
+        "module.jitsi.meet.whiteboard.open",
+    );
+    button.dataset.activeLabel = i18n.translate(
+        "module.jitsi.meet.whiteboard.close",
+    );
     button.textContent = button.dataset.inactiveLabel;
     if (state.shareAccessToken) {
         button.hidden = true;
@@ -463,7 +467,9 @@ export async function bindWhiteboardButton({
                             },
                         );
                         showToast(
-                            i18n.t("module.jitsi.meet.whiteboard.close.failed"),
+                            i18n.translate(
+                                "module.jitsi.meet.whiteboard.close.failed",
+                            ),
                             { variant: "error" },
                         );
                     } finally {
@@ -523,7 +529,7 @@ export async function bindWhiteboardButton({
                             },
                         );
                         showToast(
-                            i18n.t(
+                            i18n.translate(
                                 "module.jitsi.meet.whiteboard.provider.unavailable",
                             ),
                             { variant: "error" },
@@ -575,7 +581,7 @@ export async function bindWhiteboardButton({
                         closeComponentWindow(trigger);
                         state.meeting.state.whiteboardOpen = false;
                         showToast(
-                            i18n.t(
+                            i18n.translate(
                                 responseData?.approvalRequested === true
                                     ? "module.jitsi.meet.whiteboard.request.sent"
                                     : "module.jitsi.meet.whiteboard.consensus.pending",
@@ -610,7 +616,7 @@ export async function bindWhiteboardButton({
                             signal,
                             closeButton: {
                                 className: "btn-cancel",
-                                label: i18n.t(
+                                label: i18n.translate(
                                     "module.jitsi.meet.whiteboard.close",
                                 ),
                                 onClose: () => button.click(),

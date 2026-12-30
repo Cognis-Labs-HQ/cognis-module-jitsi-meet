@@ -86,14 +86,14 @@ export async function ensureWhiteboardKeyringUnlocked(trigger, state) {
     return Boolean(
         await trigger.requestKeyringUnlock({
             request: {
-                component: trigger.i18n.t(
+                component: trigger.i18n.translate(
                     "module.jitsi.meet.whiteboard.keyring.component",
                 ),
-                action: trigger.i18n.t(
+                action: trigger.i18n.translate(
                     "module.jitsi.meet.whiteboard.keyring.action",
                 ),
                 process: trigger.i18n
-                    .t("module.jitsi.meet.whiteboard.keyring.process")
+                    .translate("module.jitsi.meet.whiteboard.keyring.process")
                     .replace("{{meeting}}", meetingName),
             },
         }),
