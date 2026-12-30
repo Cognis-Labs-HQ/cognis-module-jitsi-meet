@@ -21,7 +21,9 @@ globalThis[Symbol.for("cognis.uiCtx")] = {
                     importModule(path) {
                         if (path === "i18n.js")
                             return {
-                                createI18n: async () => ({ t: (key) => key }),
+                                createI18n: async () => ({
+                                    translate: (key) => key,
+                                }),
                             };
                         if (path === "api-client.js")
                             return {

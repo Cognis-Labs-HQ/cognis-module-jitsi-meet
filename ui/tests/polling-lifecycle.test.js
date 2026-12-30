@@ -137,7 +137,7 @@ for (const outcome of ["auth", "failure", "cancel"]) {
             state,
             allowParticipantlessJoin: true,
             utils: { isMeetingActive: () => false, updateOverlay() {} },
-            i18n: { t: (key) => key },
+            i18n: { translate: (key) => key },
             callbacks: {
                 renderParticipants() {},
                 updateCognisChat: async () => {},
@@ -198,7 +198,7 @@ test("failed meeting discovery stops polling and preserves previous results", as
         state,
         callbacks: {},
         utils: {},
-        i18n: { t: (key) => key },
+        i18n: { translate: (key) => key },
         apiFetch: async () => ({ ok: false, status: 400 }),
     });
     handlers.startActiveMeetingsPolling();
@@ -238,7 +238,7 @@ function alonePromptFixture({
         state,
         callbacks: {},
         utils,
-        i18n: { t: (key) => key },
+        i18n: { translate: (key) => key },
     });
     return { state, utils, handlers, presentations };
 }
@@ -300,7 +300,7 @@ for (const auth of [
             root: {},
             state,
             utils,
-            i18n: { t: (key) => key },
+            i18n: { translate: (key) => key },
             apiFetch: async () => ({
                 ok: true,
                 json: async () => ({
@@ -366,7 +366,7 @@ test("an available-meeting join cannot accept a different ID or start a replacem
         root: { querySelector: () => null },
         state,
         allowParticipantlessJoin: true,
-        i18n: { t: (key) => key },
+        i18n: { translate: (key) => key },
         utils: { isMeetingActive: () => false, updateOverlay() {} },
         callbacks: {
             joinMeeting: async () => {
@@ -412,7 +412,7 @@ test("authorized authentication wait keeps its existing meeting alive and joins 
     const handlers = createPreflightHandlers({
         root: {},
         state,
-        i18n: { t: (key) => key },
+        i18n: { translate: (key) => key },
         utils: {},
         apiFetch: async () => ({
             ok: true,
@@ -454,7 +454,7 @@ test("an explicit deleted meeting selection recreates its known participant set 
     const handlers = createMeetingHandlers({
         root: { querySelector: () => null },
         state,
-        i18n: { t: (key) => key },
+        i18n: { translate: (key) => key },
         utils: { isMeetingActive: () => false, updateOverlay() {} },
         callbacks: {
             renderParticipants() {},
@@ -504,7 +504,7 @@ for (const status of [403, 503]) {
         const handlers = createMeetingHandlers({
             root: { querySelector: () => null },
             state,
-            i18n: { t: (key) => key },
+            i18n: { translate: (key) => key },
             utils: { isMeetingActive: () => false, updateOverlay() {} },
             callbacks: {},
             apiFetch: async () => {
@@ -554,7 +554,7 @@ for (const outcome of ["failure", "success", "abort-rejection"]) {
             state,
             callbacks: {},
             utils: {},
-            i18n: { t: (key) => key },
+            i18n: { translate: (key) => key },
             apiFetch: (_, options) => {
                 assert.equal(options.signal, controller.signal);
                 requests++;
@@ -598,7 +598,7 @@ test("a preflight failure arriving after page disposal cannot show feedback", as
         signal: controller.signal,
         state,
         callbacks: {},
-        i18n: { t: (key) => key },
+        i18n: { translate: (key) => key },
         utils: {
             setPreflightStatus: (...args) => presentations.push(args),
         },

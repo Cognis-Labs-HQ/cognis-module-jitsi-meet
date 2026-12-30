@@ -37,53 +37,71 @@ export async function openMeetingSharePopup({
             ],
             allowedMethodIds: ["link"],
             supportsReadOnly: false,
-            title: i18n.t("module.jitsi.meet.share.popup.title"),
+            title: i18n.translate("module.jitsi.meet.share.popup.title"),
             labels: {
-                empty: i18n.t("module.jitsi.meet.share.empty"),
-                untitled: i18n.t("module.jitsi.meet.share.untitled"),
-                copyLink: i18n.t("module.jitsi.meet.share.copy.link"),
-                revoke: i18n.t("module.jitsi.meet.share.revoke"),
-                shareOptions: i18n.t(
+                empty: i18n.translate("module.jitsi.meet.share.empty"),
+                untitled: i18n.translate("module.jitsi.meet.share.untitled"),
+                copyLink: i18n.translate("module.jitsi.meet.share.copy.link"),
+                revoke: i18n.translate("module.jitsi.meet.share.revoke"),
+                shareOptions: i18n.translate(
                     "module.jitsi.meet.share.share.options.label",
                 ),
-                mail: i18n.t("ui.reuse.mail"),
-                emailRecipients: i18n.t(
+                mail: i18n.translate("ui.reuse.mail"),
+                emailRecipients: i18n.translate(
                     "module.jitsi.meet.share.email.recipients",
                 ),
-                label: i18n.t("module.jitsi.meet.share.label"),
-                labelPlaceholder: i18n.t(
+                label: i18n.translate("module.jitsi.meet.share.label"),
+                labelPlaceholder: i18n.translate(
                     "module.jitsi.meet.share.label.placeholder",
                 ),
-                expiryLabel: i18n.t("module.jitsi.meet.share.expiry.label"),
-                password: i18n.t("module.jitsi.meet.share.password.optional"),
-                passwordPopupTitle: i18n.t(
+                expiryLabel: i18n.translate(
+                    "module.jitsi.meet.share.expiry.label",
+                ),
+                password: i18n.translate(
+                    "module.jitsi.meet.share.password.optional",
+                ),
+                passwordPopupTitle: i18n.translate(
                     "module.jitsi.meet.share.password.title",
                 ),
-                passwordPopupLabel: i18n.t(
+                passwordPopupLabel: i18n.translate(
                     "module.jitsi.meet.share.password.instruction",
                 ),
-                passwordPlaceholder: i18n.t(
+                passwordPlaceholder: i18n.translate(
                     "module.jitsi.meet.share.password.placeholder",
                 ),
-                statusActive: i18n.t("module.jitsi.meet.share.status.active"),
-                statusExpired: i18n.t("module.jitsi.meet.share.status.expired"),
-                expiresAtLabel: i18n.t(
+                statusActive: i18n.translate(
+                    "module.jitsi.meet.share.status.active",
+                ),
+                statusExpired: i18n.translate(
+                    "module.jitsi.meet.share.status.expired",
+                ),
+                expiresAtLabel: i18n.translate(
                     "module.jitsi.meet.share.expires.at.label",
                 ),
-                expiredAtLabel: i18n.t(
+                expiredAtLabel: i18n.translate(
                     "module.jitsi.meet.share.expired.at.label",
                 ),
-                generateLink: i18n.t("module.jitsi.meet.share.generate.link"),
-                close: i18n.t("ui.reuse.close"),
-                cancel: i18n.t("ui.reuse.cancel"),
-                confirm: i18n.t("module.jitsi.meet.share.revoke"),
-                deleteConfirmMessage: i18n.t(
+                generateLink: i18n.translate(
+                    "module.jitsi.meet.share.generate.link",
+                ),
+                close: i18n.translate("ui.reuse.close"),
+                cancel: i18n.translate("ui.reuse.cancel"),
+                confirm: i18n.translate("module.jitsi.meet.share.revoke"),
+                deleteConfirmMessage: i18n.translate(
                     "module.jitsi.meet.share.delete.prompt",
                 ),
-                createFailed: i18n.t("module.jitsi.meet.share.create.failed"),
-                copySuccess: i18n.t("module.jitsi.meet.share.copy.success"),
-                copyFailed: i18n.t("module.jitsi.meet.share.copy.failed"),
-                deleteFailed: i18n.t("module.jitsi.meet.share.delete.failed"),
+                createFailed: i18n.translate(
+                    "module.jitsi.meet.share.create.failed",
+                ),
+                copySuccess: i18n.translate(
+                    "module.jitsi.meet.share.copy.success",
+                ),
+                copyFailed: i18n.translate(
+                    "module.jitsi.meet.share.copy.failed",
+                ),
+                deleteFailed: i18n.translate(
+                    "module.jitsi.meet.share.delete.failed",
+                ),
             },
         });
     } finally {

@@ -72,7 +72,7 @@ function createMount() {
         root,
         slot,
         host,
-        i18n: { t: (key) => key },
+        i18n: { translate: (key) => key },
         state: {
             meeting: {
                 id: "meeting-1",

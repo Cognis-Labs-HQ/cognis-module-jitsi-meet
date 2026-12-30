@@ -89,13 +89,13 @@ export function createInteractiveHandlersBinder({
                         endpoint: "/api/v1/modules/jitsi-meet/participants",
                         category: "user",
                         typeFilter: "user",
-                        ariaLabel: i18n.t(
+                        ariaLabel: i18n.translate(
                             "module.jitsi.meet.participants.search",
                         ),
-                        noResultsText: i18n.t(
+                        noResultsText: i18n.translate(
                             "module.jitsi.meet.participants.none",
                         ),
-                        confirmLabel: i18n.t(
+                        confirmLabel: i18n.translate(
                             "module.jitsi.meet.participants.add.selected",
                         ),
                         multiSelect: true,
@@ -484,9 +484,12 @@ export function createInteractiveHandlersBinder({
                 if (currentPath === nextPath) return;
                 event.preventDefault();
                 event.stopPropagation();
-                showToast(i18n.t("module.jitsi.meet.overlay.leave.blocked"), {
-                    variant: "warning",
-                });
+                showToast(
+                    i18n.translate("module.jitsi.meet.overlay.leave.blocked"),
+                    {
+                        variant: "warning",
+                    },
+                );
             },
             { capture: true, signal: bindSignal },
         );
@@ -495,9 +498,12 @@ export function createInteractiveHandlersBinder({
             () => {
                 if (!isMeetingActive() || canNavigateDuringMeeting()) return;
                 history.pushState(history.state, "", window.location.href);
-                showToast(i18n.t("module.jitsi.meet.overlay.leave.blocked"), {
-                    variant: "warning",
-                });
+                showToast(
+                    i18n.translate("module.jitsi.meet.overlay.leave.blocked"),
+                    {
+                        variant: "warning",
+                    },
+                );
             },
             { signal: bindSignal },
         );
@@ -520,7 +526,7 @@ export function createInteractiveHandlersBinder({
                         },
                     );
                     updateOverlay({
-                        message: i18n.t(
+                        message: i18n.translate(
                             "module.jitsi.meet.overlay.auth.in.progress",
                         ),
                         showAuth: true,
@@ -563,7 +569,9 @@ export function createInteractiveHandlersBinder({
                         state.meeting?.id ?? "";
                     state.alonePromptMeetingId = "";
                     updateOverlay({
-                        message: i18n.t("module.jitsi.meet.overlay.in.meeting"),
+                        message: i18n.translate(
+                            "module.jitsi.meet.overlay.in.meeting",
+                        ),
                         canStart: false,
                         showAuth: false,
                         showReclaim: false,
@@ -593,7 +601,7 @@ export function createInteractiveHandlersBinder({
                         },
                     );
                     updateOverlay({
-                        message: i18n.t(
+                        message: i18n.translate(
                             "module.jitsi.meet.overlay.reclaim.done",
                         ),
                         showReclaim: false,
@@ -650,7 +658,9 @@ export function createInteractiveHandlersBinder({
                     );
                     if (!response.ok) {
                         showToast(
-                            i18n.t("module.jitsi.meet.chat.send.failed"),
+                            i18n.translate(
+                                "module.jitsi.meet.chat.send.failed",
+                            ),
                             {
                                 variant: "error",
                             },

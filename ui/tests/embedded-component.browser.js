@@ -131,7 +131,7 @@ try {
         .provider-surface { height: 100%; contain: size; display: grid; grid-template-rows: 60px minmax(0, 1fr); overflow: hidden; }
         .provider-canvas { height: 100%; overflow: hidden; }
         ${styles}
-    </style><div class="jitsi-route-root">${buildStageMarkup({ t: (key) => labels.get(key) ?? key })}</div>`);
+    </style><div class="jitsi-route-root">${buildStageMarkup({ translate: (key) => labels.get(key) ?? key })}</div>`);
     await page.evaluate(() => {
         const host = document.querySelector(".jitsi-whiteboard-component-host");
         host.classList.add("mount-host");

@@ -72,7 +72,7 @@ export function createPreflightHandlers({
         }
         utils.setPreflightStatus(
             "running",
-            i18n.t("module.jitsi.meet.overlay.loading"),
+            i18n.translate("module.jitsi.meet.overlay.loading"),
         );
         const response = await apiFetch(
             "/api/v1/modules/jitsi-meet/meetings/preflight",
@@ -85,8 +85,10 @@ export function createPreflightHandlers({
             state.preflightNeedsConfig = response.status === 409;
             const message =
                 response.status === 409
-                    ? i18n.t("module.jitsi.meet.overlay.config.required")
-                    : i18n.t("module.jitsi.meet.overlay.probe.failed");
+                    ? i18n.translate(
+                          "module.jitsi.meet.overlay.config.required",
+                      )
+                    : i18n.translate("module.jitsi.meet.overlay.probe.failed");
             utils.setPreflightStatus("failed", message);
             renderParticipants();
             if (showErrors) {
@@ -99,7 +101,9 @@ export function createPreflightHandlers({
         state.preflightNeedsConfig = false;
         const isAlive = payload?.data?.alive === true;
         if (!isAlive) {
-            const message = i18n.t("module.jitsi.meet.overlay.probe.failed");
+            const message = i18n.translate(
+                "module.jitsi.meet.overlay.probe.failed",
+            );
             utils.setPreflightStatus("failed", message);
             renderParticipants();
             if (showErrors) {
@@ -109,7 +113,7 @@ export function createPreflightHandlers({
         }
         utils.setPreflightStatus(
             "passed",
-            i18n.t("module.jitsi.meet.overlay.probe.done"),
+            i18n.translate("module.jitsi.meet.overlay.probe.done"),
         );
         renderParticipants();
         return true;
@@ -135,7 +139,7 @@ export function createPreflightHandlers({
             const emptyMessage = document.createElement("p");
             emptyMessage.className =
                 "jitsi-active-meetings-empty jitsi-participants-empty";
-            emptyMessage.textContent = i18n.t(
+            emptyMessage.textContent = i18n.translate(
                 state.participantDirectoryUnavailable
                     ? "ui.reuse.load_failed"
                     : "module.jitsi.meet.participants.available.none",
@@ -189,7 +193,7 @@ export function createPreflightHandlers({
         if (updateStage && !utils.isMeetingActive() && !state.meeting?.id) {
             utils.updateOverlay({
                 message: i18n
-                    .t(callbacks.lobbyMessageKey(participantCount))
+                    .translate(callbacks.lobbyMessageKey(participantCount))
                     .replace("{{count}}", String(participantCount)),
                 canStart: state.preflightPassed && !state.meeting?.id,
             });
@@ -287,7 +291,7 @@ export function createPreflightHandlers({
         if (visible) overlay.hidden = false;
         const message = overlay.querySelector("#jitsi-overlay-message");
         if (visible) {
-            overlay.dataset.dropLabel = i18n.t(
+            overlay.dataset.dropLabel = i18n.translate(
                 "module.jitsi.meet.participants.drop.to.invite",
             );
             if (message instanceof HTMLElement) {
@@ -376,7 +380,7 @@ export function createPreflightHandlers({
                     }
                     renderParticipants();
                     showToast(
-                        i18n.t(
+                        i18n.translate(
                             errorPayload?.error?.code ===
                                 "participant_addition_declined"
                                 ? "module.jitsi.meet.participants.invite.rejected"
@@ -404,7 +408,9 @@ export function createPreflightHandlers({
                 }
                 showToast(
                     i18n
-                        .t("module.jitsi.meet.participants.invite.success")
+                        .translate(
+                            "module.jitsi.meet.participants.invite.success",
+                        )
                         .replace(
                             "{{participant}}",
                             fromAvailable.displayName || normalized,
@@ -570,7 +576,9 @@ export function createPreflightHandlers({
             !latestState.authCompletedAt
         ) {
             utils.updateOverlay({
-                message: i18n.t("module.jitsi.meet.overlay.auth.waiting"),
+                message: i18n.translate(
+                    "module.jitsi.meet.overlay.auth.waiting",
+                ),
                 showAuth: true,
                 visible: true,
             });
@@ -578,7 +586,9 @@ export function createPreflightHandlers({
         }
         if (!state.jitsiConferenceJoined && latestState.authCompletedAt) {
             utils.updateOverlay({
-                message: i18n.t("module.jitsi.meet.overlay.auth.completed"),
+                message: i18n.translate(
+                    "module.jitsi.meet.overlay.auth.completed",
+                ),
                 canStart: false,
                 showAuth: false,
                 visible: true,
@@ -776,9 +786,12 @@ export function createPreflightHandlers({
         void callbacks
             .joinMeeting()
             .catch(() => {
-                showToast(i18n.t("module.jitsi.meet.overlay.join.failed"), {
-                    variant: "error",
-                });
+                showToast(
+                    i18n.translate("module.jitsi.meet.overlay.join.failed"),
+                    {
+                        variant: "error",
+                    },
+                );
             })
             .finally(() => {
                 state.recoveringMeetingSession = false;

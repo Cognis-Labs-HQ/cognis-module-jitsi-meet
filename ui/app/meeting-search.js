@@ -15,7 +15,7 @@ export function createMeetingSearchGroups(state, i18n) {
             if (!meetingId || seenIds.has(meetingId)) continue;
             seenIds.add(meetingId);
             const title = String(
-                meeting?.meetingName ?? i18n.t("ui.reuse.meeting"),
+                meeting?.meetingName ?? i18n.translate("ui.reuse.meeting"),
             ).trim();
             const owner = String(
                 meeting?.startedBy?.displayName ??

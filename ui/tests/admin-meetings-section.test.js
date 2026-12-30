@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { createCollapsibleSectionComposer } from "./reuse/admin-disclosure.js";
 import { createMeetingAdminTemplates } from "../templates/admin-meetings.js";
 
-const i18n = { t: (key) => key };
+const i18n = { translate: (key) => key };
 const templates = createMeetingAdminTemplates({
     i18n,
     escapeHtml: String,

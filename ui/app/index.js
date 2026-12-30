@@ -1,3 +1,4 @@
+import { normalizeTranslationResolver } from "../reuse/translation-resolver.js";
 import { loadParticipantDirectory } from "./reuse/participant-directory.js";
 import { logUi, openErrorPopup, showToast } from "../reuse/feedback.js";
 import { messagesClient } from "../reuse/gateway-clients.js";
@@ -100,9 +101,11 @@ export async function mount(
     const chatLoadingModule = messageUiResources.chatLoadingModuleUrl
         ? await import(messageUiResources.chatLoadingModuleUrl)
         : null;
-    const i18n = await createI18n({
-        componentStringBaseUrls: messageUiResources.languageBaseUrls,
-    });
+    const i18n = normalizeTranslationResolver(
+        await createI18n({
+            componentStringBaseUrls: messageUiResources.languageBaseUrls,
+        }),
+    );
     let refreshCognisChat = async () => undefined;
     let messageReactions = NULL_MESSAGE_REACTIONS_CONTROLLER;
     if (JITSI_MEET_CHAT_REACTIONS_ENABLED) {
@@ -424,8 +427,8 @@ export async function mount(
         preferenceKey: "meetings-layout-v4",
         i18n,
         pageContext: {
-            title: i18n.t("ui.reuse.meetings"),
-            subtitle: i18n.t("module.jitsi.meet.page.subtitle"),
+            title: i18n.translate("ui.reuse.meetings"),
+            subtitle: i18n.translate("module.jitsi.meet.page.subtitle"),
         },
         showTopbar: !focusState,
         showNavbar: !limitedShareView && !focusState,

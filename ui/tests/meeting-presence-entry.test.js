@@ -86,7 +86,7 @@ test("the actual conference-joined event starts recurring tracking after authent
     const handlers = createEmbedHandlers({
         root: { querySelector: () => frame },
         state,
-        i18n: { t: (key) => key },
+        i18n: { translate: (key) => key },
         utils: { syncShareButtonAvailability() {}, updateOverlay() {} },
         callbacks: {
             closeMeetingEmbed() {},
@@ -142,7 +142,7 @@ test("guest embeds publish the current avatar before Jitsi joins", async (contex
     const handlers = createEmbedHandlers({
         root: { querySelector: () => frame },
         state,
-        i18n: { t: String },
+        i18n: { translate: String },
         utils: { syncShareButtonAvailability() {}, updateOverlay() {} },
         callbacks: { closeMeetingEmbed() {}, renderParticipants() {} },
     });

@@ -16,7 +16,7 @@ const labels = new Map(
 );
 const templates = createMeetingAdminTemplates({
     createCollapsibleSectionComposer,
-    i18n: { t: (key) => labels.get(key) ?? key },
+    i18n: { translate: (key) => labels.get(key) ?? key },
     escapeHtml: (value) =>
         String(value)
             .replaceAll("&", "&amp;")
